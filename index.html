@@ -110,7 +110,7 @@ html[lang=vi] .bTxt h1{line-height:1.04}
 .paper{position:relative;padding:14px;width:calc(var(--sw) + 28px);max-width:100%;margin:0 auto}
 @supports not (height:100svh){.bR{--sw:min(400px,calc((100vh - 300px)/2.12))}}
 .lbl small{display:none}
-.paper::before{content:"";position:absolute;inset:0;background:#FBF8F1;filter:url(#rough);box-shadow:0 30px 60px -28px rgba(20,19,17,.55)}
+.paper::before{content:"";position:absolute;inset:0;background:var(--pbg,#FBF8F1);transition:background .4s;filter:url(#rough);box-shadow:0 30px 60px -28px rgba(20,19,17,.55)}
 .strip{position:relative;z-index:1;display:grid;gap:7px}
 .slot{position:relative;aspect-ratio:2/1;background:#151412;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;scroll-margin:120px}
 .slot::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(255,255,255,.22);z-index:3}
@@ -125,8 +125,8 @@ html[lang=vi] .bTxt h1{line-height:1.04}
 .strip[data-my=l] .slot.first .hr .ph,.strip[data-my=r] .slot.first .hl .ph{display:grid}
 .cd{position:absolute;inset:0;z-index:4;display:grid;place-items:center;font:900 72px var(--disp);font-stretch:70%;color:#fff;text-shadow:0 4px 22px rgba(0,0,0,.6);pointer-events:none;animation:pop .9s ease-out infinite}
 @keyframes pop{from{transform:scale(1.25);opacity:.4}30%{transform:scale(1);opacity:1}}
-.ptag{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:baseline;padding:10px 2px 0;font:800 12px var(--disp);font-stretch:90%;letter-spacing:.24em;color:var(--ink)}
-.ptag i{font:700 20px "Dancing Script",cursive;letter-spacing:0;color:var(--red)}
+.ptag{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:baseline;padding:10px 2px 0;font:800 12px var(--disp);font-stretch:90%;letter-spacing:.24em;color:var(--psub,var(--ink))}
+.ptag i{font:700 20px "Dancing Script",cursive;letter-spacing:0;color:var(--pink,var(--red))}
 .flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:60;transition:opacity .3s}
 .hold{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
 /* live stage */
@@ -384,6 +384,81 @@ body.adm [data-t]:hover,body.adm [data-th]:hover{outline:2px solid #A8322A;backg
 #admP .r{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 #admP .r button{color:#141311;border-color:#bbb3a2}#admP .r button.pri{color:#F5F1EA;background:#141311;border-color:#141311}
 #admP .dd{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}#admP .dd label{font-weight:400;display:flex;gap:4px;align-items:center;margin:0}
+
+/* ===== full-screen booth (up18) ===== */
+body.fs{overflow:hidden}body.fs .shut{display:none}
+.fsb{position:fixed;inset:0;z-index:55;display:none;flex-direction:column;background:radial-gradient(120% 70% at 50% 0%,#2E221B 0%,#141311 62%);color:#F5F1EA;overscroll-behavior:contain;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);font-family:var(--body)}
+.fsb.on{display:flex;animation:fsIn .35s ease-out}
+@keyframes fsIn{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
+.fTop{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:10px 14px 6px}
+.fTop>:last-child{justify-self:end}
+.fIc{width:42px;height:42px;border-radius:50%;border:1px solid rgba(245,241,234,.22);background:rgba(245,241,234,.06);color:inherit;font:600 16px var(--body);cursor:pointer;display:grid;place-items:center;padding:0}
+.fIc:hover{background:rgba(245,241,234,.14)}
+.fPl{padding:7px 18px 6px;border-radius:5px;background:linear-gradient(180deg,#DDBB75,#B08540);color:#2A1E10;text-align:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 0 0 4px rgba(42,30,16,.12),0 6px 18px rgba(0,0,0,.4);line-height:1}
+.fPl b{display:block;font:900 13px var(--disp);font-stretch:85%;letter-spacing:.34em;margin-right:-.34em}
+.fPl i{font:700 15px "Dancing Script",cursive}
+.fStep{flex:1;min-height:0;display:flex;flex-direction:column}
+.fStep[hidden]{display:none}
+.fH{text-align:center;padding:8px 16px 0}
+.fsb p{max-width:none}.fH h2{margin:0;text-transform:none;letter-spacing:0;font:italic 600 clamp(30px,6vw,44px)/1.05 "Playfair Display",serif;color:#F5F1EA}
+.fH p{margin:6px 0 0;font:500 13px var(--body);color:rgba(245,241,234,.6)}
+.fCar{--ch:min(50svh,460px);position:relative;flex:1;min-height:0;display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;align-items:center;padding:14px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.fCar::-webkit-scrollbar{display:none}
+.fCar::before,.fCar::after{content:"";flex:0 0 calc(50% - 60px)}
+.fCard{flex:0 0 auto;scroll-snap-align:center;border:0;background:none;padding:0;cursor:pointer;color:inherit;display:flex;flex-direction:column;align-items:center;gap:12px;transition:transform .3s,opacity .3s;opacity:.42;transform:scale(.88)}
+.fCard.cur{opacity:1;transform:none}
+.fCard canvas{display:block;height:var(--ch);width:auto;border-radius:3px;box-shadow:0 24px 50px -16px rgba(0,0,0,.85)}
+.fCar.card canvas{height:auto;width:min(78vw,calc(var(--ch)*1.15))}
+.fCard span{font:800 12px var(--disp);font-stretch:90%;letter-spacing:.2em;text-transform:uppercase}
+.fCard.on span::after{content:" ✓";color:#DDBB75}
+.fDots{display:flex;justify-content:center;gap:7px;padding:2px 0 12px}
+.fDots i{width:6px;height:6px;border-radius:4px;background:rgba(245,241,234,.28);transition:width .25s}.fDots i.on{background:#F5F1EA;width:20px}
+.fGo{align-self:center;margin:0 16px 18px;min-width:min(340px,88vw);padding:17px 28px;border:0;border-radius:999px;background:#A8322A;color:#fff;font:800 14px var(--disp);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;box-shadow:0 12px 30px -8px rgba(168,50,42,.75)}
+.fGo:hover{background:#B93B32}
+.fMain{flex:1;min-height:0;display:flex;gap:28px;align-items:center;justify-content:center;padding:8px 16px;width:100%;max-width:1180px;margin:0 auto}
+.fVW{flex:1;min-width:0;min-height:0;align-self:stretch;display:grid;place-items:center;container-type:size}
+.fView{position:relative;width:min(88vw,50svh);aspect-ratio:1;border-radius:4px;overflow:hidden;background:#0B0A09;box-shadow:0 0 0 7px #2B231D,0 0 0 8px rgba(221,187,117,.55),0 30px 60px -20px rgba(0,0,0,.9)}
+.fView.wide{aspect-ratio:2.05}.fView.duo{aspect-ratio:2}
+@supports (width:1cqh){.fView{width:min(100cqw - 18px,100cqh - 18px)}.fView.wide{width:min(100cqw - 18px,(100cqh - 18px)*2.05)}.fView.duo{width:min(100cqw - 18px,(100cqh - 18px)*2)}}
+.fView video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);filter:var(--vf,none)}
+.fView.duo video{width:50%}.fView.duo #vMe{left:0}.fView.duo.r #vMe{left:50%}
+.fView video.rem{transform:none;filter:var(--vfr,none)}.fView.duo video.rem{left:50%}.fView.duo.r video.rem{left:0}
+.fView:not(.duo) video.rem{display:none}
+.fView.duo::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:rgba(255,255,255,.5);z-index:2}
+.fLbl{position:absolute;top:10px;left:10px;z-index:3;padding:6px 10px;border-radius:3px;background:rgba(20,19,17,.72);font:800 11px var(--disp);font-stretch:90%;letter-spacing:.2em;color:#F5F1EA}
+.fTh{position:absolute;right:10px;top:10px;z-index:3;width:27%;aspect-ratio:1;border:2px solid #fff;border-radius:3px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.5);background:#222}
+.fTh img{width:100%;height:100%;object-fit:cover;display:block}.fTh span{position:absolute;left:0;right:0;bottom:0;padding:3px;background:rgba(0,0,0,.55);font:600 9.5px var(--body);text-align:center}
+.fTh[hidden],.fDone[hidden]{display:none}
+.fDone{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;background:#0B0A09;padding:10px}
+.fDone canvas{max-width:100%;max-height:100%;width:auto;height:auto;box-shadow:0 10px 30px rgba(0,0,0,.6);animation:fDrop .7s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes fDrop{from{transform:translateY(-30%);opacity:0}to{transform:none;opacity:1}}
+.fCd{position:absolute;inset:0;z-index:5;display:grid;place-items:center;font:900 clamp(96px,24vw,190px)/1 var(--disp);font-stretch:70%;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.6);pointer-events:none}
+.fCd:empty{display:none}.fCd span{animation:pop .9s ease-out}
+.fMsg{position:absolute;left:50%;bottom:12%;z-index:5;transform:translateX(-50%) rotate(-5deg);font:700 clamp(36px,8vw,60px) "Dancing Script",cursive;color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.65);pointer-events:none;white-space:nowrap;opacity:0;transition:opacity .3s}
+.fMsg.on{opacity:1}
+.fStrip{display:flex;flex-direction:column;gap:6px;padding:8px 8px 22px;background:#F5F1EA;border-radius:2px;box-shadow:0 16px 30px -10px rgba(0,0,0,.75);transform:rotate(2deg);flex:0 0 auto;position:relative}
+.fStrip::after{content:"TUNIA";position:absolute;left:0;right:0;bottom:5px;text-align:center;font:900 8px var(--disp);letter-spacing:.3em;color:#141311}
+.fStrip button{position:relative;width:76px;aspect-ratio:1;border:0;padding:0;background:#2B231D;border-radius:1px;overflow:hidden;cursor:pointer;color:rgba(245,241,234,.55);font:800 15px var(--disp)}
+.fStrip.wide button{width:118px;aspect-ratio:2.05}
+.fStrip button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fStrip button.cur{outline:3px solid #A8322A;outline-offset:1px}
+.fPose{margin:4px 16px 0;text-align:center;font:italic 500 17px/1.3 "Playfair Display",serif;min-height:1.3em}
+.fStat{margin:2px 16px 0;text-align:center;font:600 13px var(--body);color:#E9B27A;min-height:1.2em}
+.fFlt{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 4px;justify-content:flex-start;justify-content:safe center;scrollbar-width:none}
+.fFlt::-webkit-scrollbar{display:none}
+.fFlt button{flex:0 0 auto;padding:8px 14px;border-radius:999px;border:1px solid rgba(245,241,234,.24);background:transparent;color:inherit;font:600 12.5px var(--body);cursor:pointer}
+.fFlt button[aria-pressed=true]{background:#F5F1EA;color:#141311;border-color:#F5F1EA}
+.fBar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:10px 20px 18px}
+.fFr{justify-self:start;display:flex;align-items:center;gap:9px;background:none;border:0;color:inherit;font:700 11px var(--disp);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;padding:4px}
+.fFr i{display:block;width:24px;height:46px;border-radius:2px;border:2px solid #F5F1EA;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.fTm{justify-self:end;width:auto;padding:0 14px;border-radius:999px;font-size:13px}
+.fShot{width:80px;height:80px;border-radius:50%;border:4px solid #F5F1EA;background:#A8322A;box-shadow:0 0 0 7px rgba(168,50,42,.28);cursor:pointer;color:#fff;font:800 13px var(--disp);letter-spacing:.14em;transition:transform .15s,width .25s;padding:0}
+.fShot:hover{background:#B93B32}.fShot:active{transform:scale(.93)}.fShot:disabled{opacity:.55;cursor:wait}
+.fShot.bx{background:#141311;font-size:24px;letter-spacing:0}
+.fShot.print{width:auto;height:66px;border-radius:999px;padding:0 30px;font-size:15px;animation:fPulse 1.6s ease-in-out infinite}
+@keyframes fPulse{50%{box-shadow:0 0 0 12px rgba(168,50,42,.18)}}
+@media (max-width:860px),(orientation:portrait){.fMain{flex-direction:column;gap:12px;padding:6px 14px}.fStrip{flex-direction:row;transform:none;padding:5px;gap:5px}.fStrip::after{display:none}.fStrip button{width:54px}.fStrip.wide button{width:74px}}
+@media (max-height:560px) and (orientation:landscape){.fPose,.fStat{display:none}.fBar{padding:4px 20px 8px}.fShot{width:64px;height:64px}.fTop{padding:6px 14px 2px}.fH p{display:none}.fCar{--ch:min(56svh,400px)}}
 </style>
 </head>
 <body>
@@ -491,6 +566,20 @@ body.adm [data-t]:hover,body.adm [data-th]:hover{outline:2px solid #A8322A;backg
   </div>
 </div>
 <div class="shut" id="shut"><button class="sx" type="button" id="shCancel" hidden data-t="cancel"></button><button class="sb" type="button" id="shBtn" aria-label="Chụp / Shoot"></button><div class="si"><b id="shInfo"></b><span id="shPose"></span><small id="shHint"></small></div><button class="st" type="button" id="shTmr"></button></div>
+<div class="fsb" id="fsb" role="dialog" aria-modal="true" aria-label="TUNIA Booth">
+  <div class="fTop"><button class="fIc" type="button" id="fX" aria-label="Thoát / Close">✕</button><div class="fPl"><b>TUNIA</b><i>Christmas Booth</i></div><button class="fIc" type="button" id="fSnd" aria-label="Âm thanh / Sound"></button></div>
+  <div class="fStep" id="fS1">
+    <div class="fH"><h2 data-t="fsFrameH"></h2><p data-t="fsFrameP"></p></div>
+    <div class="fCar" id="fCar"></div><div class="fDots" id="fDots" aria-hidden="true"></div>
+    <button class="fGo" type="button" id="fPick" data-t="fsPick"></button>
+  </div>
+  <div class="fStep" id="fS2" hidden>
+    <div class="fMain"><div class="fVW"><div class="fView" id="fView"><div class="fLbl" id="fLbl"></div><div class="fTh" id="fTh" hidden><img alt=""><span data-t="phOther"></span></div><div class="fDone" id="fDone" hidden><canvas id="fDoneC" width="10" height="10"></canvas></div><div class="fCd" id="fCd"></div><div class="fMsg" id="fMsg"></div></div></div><div class="fStrip" id="fStrip"></div></div>
+    <p class="fPose" id="fPose"></p><p class="fStat" id="fStat" role="status"></p>
+    <div class="fFlt" id="fFlt" role="group"></div>
+    <div class="fBar"><button class="fFr" type="button" id="fFr"><i id="fFrI"></i><span data-t="fsFrame"></span></button><button class="fShot" type="button" id="fShot" aria-label="Chụp / Shoot"></button><button class="fIc fTm" type="button" id="fTm"></button></div>
+  </div>
+</div>
 <div class="hold" id="hold"><video id="vMe" autoplay playsinline muted></video><video id="vOther" class="rem" autoplay playsinline muted></video></div>
 </section>
 
@@ -634,11 +723,11 @@ const I={vi:{
  lNoRoom:'Không tìm thấy phòng này. Kiểm tra lại mã nhé.',lErr:'Chưa kết nối được. Thử đổi mạng (Wi-Fi hoặc 4G) rồi tạo phòng mới.',lNoLib:'Không tải được phần kết nối. Kiểm tra mạng rồi thử lại.',
  lNeed:'Tạo phòng hoặc vào phòng, chờ người ấy kết nối rồi bấm nút chụp.',lHostOnly:'Người tạo phòng sẽ bấm Bắt đầu. Bạn chỉ cần chuẩn bị tạo dáng.',lJoinHint:'Bạn được mời vào phòng chụp. Bấm Vào phòng để bắt đầu.',
  poseLive:'Tạo phòng hoặc nhập mã để chụp cùng lúc.',oTimer:'Hẹn giờ',oFilter:'Chọn style',
- fl_goc:'Gốc',fl_film:'Film ấm',fl_bw:'Đen trắng',fl_hk:'HK xưa',fl_noel:'Noel đỏ',fl_mo:'Mờ mộng',
+ fl_goc:'Gốc',fl_film:'Film ấm',fl_bw:'Đen trắng',fl_hk:'HK xưa',fl_noel:'Noel đỏ',fl_mo:'Mờ mộng',fsFrameH:'Chọn frame',fsFrameP:'Vuốt để xem · chạm để chọn',fsPick:'Chọn frame này',fsFrame:'Frame',fsPhoto:(a,b)=>`ẢNH ${a}/${b}`,fsLast:'Tấm cuối!',fsDone:'XONG ♥',fsPrint:'In ảnh ♥',fsNice:['Đẹp quá!','Xinh ghê!','Tuyệt!'],th_tuyet:'Đỏ Noel',th_thong:'Xanh thông',th_noir:'Đen',th_kem:'Kem',th_giay:'Trắng',th_caro:'Caro',th_beo:'Da báo',
  impBtn:'Chọn ảnh người ấy gửi',impNote:'Ảnh có tên dạng TUNIA-nua-cua-ban.jpg',impBad:'Ảnh này không phải nửa ảnh của TUNIA. Chọn đúng ảnh người ấy vừa gửi nhé.',impOk:'Đã nhận nửa của người ấy. Bấm Bắt đầu để chụp phần còn lại.',
  start:'Bắt đầu chụp',you:'Bạn',them:'Người ấy',stWait:'Đang chờ người ấy vào phòng…',cancel:'Hủy',shView:'Xem dải ảnh ♥',shOpen:'Mở camera',shNth:(a,b)=>`Chụp tấm ${a}/${b}`,shBusy:'Chuẩn bị…',shHint:'Chạm vào ảnh đã chụp để chụp lại tấm đó.',tOff:'Tắt',lWaitPhoto:'Đang chờ ảnh của người ấy…',oMir:'Ảnh lưu',mir0:'Giữ nguyên',mir1:'Lật gương',mirNote:'Khung xem trước vẫn lật như gương để dễ tạo dáng. Ảnh lưu giữ đúng chiều thật, chữ không bị ngược.',lN1:'Tên bạn',lN2:'Tên người ấy',lN2b:'Tên người thứ hai',lC1:'Bạn đang ở',lC2:'Người ấy ở',pN1:'Minh',pN2:'An',pC1:'Sài Gòn',pC2:'Hà Nội',
  noCam:'Không mở được camera?',noCamP:'Chọn tối đa 4 ảnh có sẵn của bạn, web sẽ ghép vào dải như bình thường.',yourPics:'Ảnh của bạn',
- phOther:'nửa của người ấy',poseIdle:'Chọn cách chụp, mở camera rồi bấm nút chụp tròn.',poseNeed:'Tải ảnh người ấy gửi, rồi mở camera.',poseLast:'Bấm nút chụp để chụp nửa còn lại.',poseAgain:'Bấm nút chụp để chụp lại.',
+ phOther:'nửa của người ấy',poseIdle:'Chọn cách chụp, bấm Bắt đầu, chọn frame rồi chụp 4 tấm.',poseNeed:'Tải ảnh người ấy gửi, rồi mở camera.',poseLast:'Bấm nút chụp để chụp nửa còn lại.',poseAgain:'Bấm nút chụp để chụp lại.',
  poseN:(i,n,p)=>`Kiểu dáng ${i}/${n} · ${p}`,poses:['Cười thật tươi, nhìn thẳng ống kính','Nghiêng đầu về phía giữa khung','Giơ tay thả tim hoặc chữ V','Gửi một nụ hôn gió qua vạch giữa'],
  poseHalf:'Nửa của bạn đã xong. Gửi cho người ấy nhé.',poseDone:'Xong rồi, dải ảnh của hai bạn đây.',
  needHalf:'Chọn ảnh người ấy gửi trước nhé.',camErr:'Không mở được camera. Hãy cho phép camera, hoặc mở trang bằng Chrome hay Safari. Bạn vẫn có thể chọn ảnh có sẵn ở mục bên dưới.',
@@ -685,11 +774,11 @@ const I={vi:{
  lNoRoom:'We could not find that room. Check the code.',lErr:'Could not connect. Try another network (Wi-Fi or mobile data) and create a new room.',lNoLib:'Could not load the connection module. Check your network and retry.',
  lNeed:'Create or join a room, wait until they connect, then press the shutter.',lHostOnly:'The room creator presses Start. You just get ready to pose.',lJoinHint:'You are invited to a booth room. Tap Join to begin.',
  poseLive:'Create a room or enter a code to shoot together.',oTimer:'Timer',oFilter:'Pick a style',
- fl_goc:'Natural',fl_film:'Warm film',fl_bw:'B&W',fl_hk:'Old HK',fl_noel:'Noel red',fl_mo:'Dreamy',
+ fl_goc:'Natural',fl_film:'Warm film',fl_bw:'B&W',fl_hk:'Old HK',fl_noel:'Noel red',fl_mo:'Dreamy',fsFrameH:'Choose your frame',fsFrameP:'Swipe to browse · tap to pick',fsPick:'Use this frame',fsFrame:'Frame',fsPhoto:(a,b)=>`PHOTO ${a} OF ${b}`,fsLast:'Last one!',fsDone:'DONE ♥',fsPrint:'Print ♥',fsNice:['Gorgeous!','So cute!','Love it!'],th_tuyet:'Noel red',th_thong:'Pine',th_noir:'Noir',th_kem:'Cream',th_giay:'White',th_caro:'Gingham',th_beo:'Leopard',
  impBtn:'Choose the photo they sent',impNote:'It is named like TUNIA-nua-cua-ban.jpg',impBad:'That is not a TUNIA half-strip. Pick the photo they just sent you.',impOk:'Got their half. Press Start to shoot yours.',
  start:'Start',you:'You',them:'Them',stWait:'Waiting for them to join…',cancel:'Cancel',shView:'View strip ♥',shOpen:'Open camera',shNth:(a,b)=>`Shoot ${a}/${b}`,shBusy:'Get ready…',shHint:'Tap a finished photo to retake it.',tOff:'Off',lWaitPhoto:'Waiting for their photo…',oMir:'Saved photo',mir0:'As is',mir1:'Mirrored',mirNote:'The preview stays mirrored so posing feels natural. Saved photos keep the true orientation, so text is not reversed.',lN1:'Your name',lN2:'Their name',lN2b:'Second name',lC1:'You are in',lC2:'They are in',pN1:'Minh',pN2:'Alex',pC1:'Saigon',pC2:'London',
  noCam:'Camera not working?',noCamP:'Pick up to 4 photos you already have and we will place them in the strip.',yourPics:'Your photos',
- phOther:'their half',poseIdle:'Pick a mode, open the camera, then press the round shutter.',poseNeed:'Upload the photo they sent, then open the camera.',poseLast:'Press the shutter to shoot the other half.',poseAgain:'Press the shutter to retake.',
+ phOther:'their half',poseIdle:'Pick a mode, hit Start, choose a frame, shoot four.',poseNeed:'Upload the photo they sent, then open the camera.',poseLast:'Press the shutter to shoot the other half.',poseAgain:'Press the shutter to retake.',
  poseN:(i,n,p)=>`Pose ${i}/${n} · ${p}`,poses:['Big smile, eyes on the lens','Lean in toward the middle','Hands up: a heart or a peace sign','Blow a kiss across the line'],
  poseHalf:'Your half is done. Send it over.',poseDone:'Done. Here is your strip together.',
  needHalf:'Choose the photo they sent first.',camErr:'We could not open the camera. Allow camera access, or open this page in Chrome or Safari. You can still pick photos below.',
@@ -769,13 +858,13 @@ document.addEventListener('keydown',e=>{const open=$('#modal').classList.contain
 
 /* ===== booth ===== */
 const N=4;
-let mode='first',stream=null,busy=false,theme='tuyet',poseState='poseIdle',statusKey='',statusOk=false;
+let mode='first',stream=null,busy=false,theme=store.get('tunia-theme')||'tuyet',poseState='poseIdle',statusKey='',statusOk=false;
 let mine=Array(N).fill(null),theirs=Array(N).fill(null);
 const strip=$('#strip'),vMe=$('#vMe'),vOther=$('#vOther');
 let role=null,peer=null,conn=null,rstream=null,liveKey='',tsec=[0,3,5,10].includes(store.get('tunia-timer'))?store.get('tunia-timer'):3,sc=0,abortTok=null,flip=store.get('tunia-flip')===1,curFilter=store.get('tunia-filter')||'goc';
 const isGuest=()=>mode==='live'&&role==='guest';
-const setStatus=(k,ok)=>{statusKey=k||'';statusOk=!!ok;$('#status').textContent=k?t(k):'';$('#status').classList.toggle('ok',statusOk)};
-const setPose=(k)=>{poseState=k;const tx=typeof k==='string'?t(k):k(),cut=tx.indexOf(' · ');$('#poseNo').textContent=cut>0?tx.slice(0,cut):'';$('#pose').textContent=cut>0?tx.slice(cut+3):tx;$('#shPose').textContent=$('#pose').textContent};
+const setStatus=(k,ok)=>{statusKey=k||'';statusOk=!!ok;$('#status').textContent=k?t(k):'';$('#fStat').textContent=k&&!ok?t(k):'';$('#status').classList.toggle('ok',statusOk)};
+const setPose=(k)=>{poseState=k;const tx=typeof k==='string'?t(k):k(),cut=tx.indexOf(' · ');$('#poseNo').textContent=cut>0?tx.slice(0,cut):'';$('#pose').textContent=cut>0?tx.slice(cut+3):tx;$('#shPose').textContent=$('#pose').textContent;$('#fPose').textContent=$('#pose').textContent};
 const myHalf=()=>(mode==='second'||isGuest())?'hr':'hl';
 const theirHalf=()=>myHalf()==='hl'?'hr':'hl';
 function buildStrip(){strip.innerHTML=Array.from({length:N},(_,i)=>`<div class="slot${i===0?' first':''}"><div class="h hl"><div class="ph">${i===0?esc(t('phOther')):''}</div><img alt="" hidden></div><div class="h hr"><div class="ph">${i===0?esc(t('phOther')):''}</div><img alt="" hidden></div></div>`).join('')}
@@ -801,13 +890,14 @@ $('#mFirst').onclick=()=>setMode('first');$('#mSecond').onclick=()=>setMode('sec
 function place(i){sc=i;[...strip.children].forEach(x=>x.classList.remove('live'));
   if(!stream){refreshStills();return}
   if(i<0){$('#hold').appendChild(vMe);$('#hold').appendChild(vOther);refreshStills();return}
+  if(fsOn){const fv=$('#fView');fv.prepend(vMe);vMe.play().catch(()=>{});if(mode==='live'&&rstream){fv.prepend(vOther);vOther.play().catch(()=>{})}else if(vOther.parentNode===fv)$('#hold').appendChild(vOther);refreshStills();return}
   const sl=slotEl(i);sl.classList.add('live');sl.querySelector('.'+myHalf()).prepend(vMe);vMe.play().catch(()=>{});
   if(mode==='live'&&rstream){sl.querySelector('.'+theirHalf()).prepend(vOther);vOther.play().catch(()=>{})}
   refreshStills()}
 async function camOn(){if(stream)return true;
   try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:960}},audio:false})}
   catch(e){setStatus('camErr');$('#booth details').open=true;return false}
-  vMe.srcObject=stream;$('#shoot').hidden=true;return true}
+  vMe.srcObject=stream;return true}
 function grab(aspect){const vw=vMe.videoWidth||640,vh=vMe.videoHeight||480;let sw=vw,sh=vw/aspect;if(sh>vh){sh=vh;sw=vh*aspect}
   const sx=(vw-sw)/2,sy=(vh-sh)/2,ow=aspect>1?1200:700,oh=Math.round(ow/aspect);
   const c=document.createElement('canvas');c.width=ow;c.height=oh;const x=c.getContext('2d'),F=FILTERS.find(f=>f.k===curFilter)||FILTERS[0];
@@ -824,23 +914,24 @@ function updStage(){const on=mode==='live'&&!!stream,st=$('#stage');st.hidden=!o
   if(rstream&&$('#sOt').srcObject!==rstream)$('#sOt').srcObject=rstream;
   $('#sWt').textContent=rstream?'':t('stWait');$('#sWt').hidden=!!rstream;
   $('#sMeN').textContent=$('#n1').value.trim()||t('you');$('#sOtN').textContent=$('#n2').value.trim()||t('them')}
-function updShut(){updStage();if(typeof shutVis!=='undefined')$('#shut').classList.toggle('on',shutVis&&(!!stream||MOB.matches)&&!$('#result').classList.contains('show'));const b=$('#shBtn');let st='on',info;
+function updShut(){updStage();if(typeof shutVis!=='undefined')$('#shut').classList.toggle('on',shutVis&&!fsOn&&(!!stream||MOB.matches)&&!$('#result').classList.contains('show'));const b=$('#shBtn');let st='on',info;
   if(!stream){st='off';info=t('shOpen')}
   else if(busy){st='wait';info=t('shBusy')}
   else if(mine.every(Boolean)&&sc<0){st='done';info=t('shView')}
   else info=t('shNth')((sc<0?0:sc)+1,N);
   b.dataset.s=st;$('#shInfo').textContent=info;$('#shCancel').hidden=!(busy&&abortTok);
   $('#shTmr').textContent='⏱ '+(tsec?tsec+'s':t('tOff'));$('#shTmr').disabled=busy;$('#shBtn').disabled=busy;
-  $('#shHint').textContent=stream&&mine.some(Boolean)?t('shHint'):'';strip.classList.toggle('can',!!stream&&!busy)}
+  $('#shHint').textContent=stream&&mine.some(Boolean)?t('shHint'):'';strip.classList.toggle('can',!!stream&&!busy);renderFs()}
 async function takeShot(i,sec){if(busy)return false;busy=true;const tok={c:false};abortTok=tok;sc=i;place(i);
   $('#result').classList.remove('show');setStatus('');mine[i]=null;if(mode==='live')theirs[i]=null;refreshStills();
-  slotEl(i).scrollIntoView({block:'center',behavior:'smooth'});
+  if(!fsOn)slotEl(i).scrollIntoView({block:'center',behavior:'smooth'});
+  const lastOne=mine.filter((m,j)=>m&&j!==i).length===N-1;fMsg(lastOne?t('fsLast'):'');
   setPose(()=>t('poseN')(i+1,N,t('poses')[i]));updShut();
   if(sec>0){const cd=document.createElement('div');cd.className='cd';slotEl(i).querySelector('.'+myHalf()).appendChild(cd);
-    for(let n=sec;n>0&&!tok.c;n--){cd.textContent=n;$('#scd').textContent=n;await sleepC(1000,tok)}cd.remove();$('#scd').textContent=''}
-  if(tok.c){busy=false;abortTok=null;updShut();return false}
+    for(let n=sec;n>0&&!tok.c;n--){cd.textContent=n;$('#scd').textContent=n;$('#fCd').innerHTML='<span>'+n+'</span>';await sleepC(1000,tok)}cd.remove();$('#scd').textContent='';$('#fCd').textContent=''}
+  if(tok.c){busy=false;abortTok=null;fMsg('');updShut();return false}
   sClick();$('#flash').style.opacity=.8;mine[i]=grab(mode==='both'?2.05:1);if(mode==='live')send({t:'photo',i,d:mine[i]});
-  await sleep(160);$('#flash').style.opacity=0;busy=false;abortTok=null;
+  await sleep(160);$('#flash').style.opacity=0;busy=false;abortTok=null;{const nc=t('fsNice');fMsg(lastOne||!fsOn?'':nc[i%nc.length]);if(fsOn&&!lastOne)setTimeout(()=>{if(!busy)fMsg('')},900);if(lastOne)fMsg('')}
   const n=nextIdx();place(n);
   setPose(n>=0?()=>t('poseN')(n+1,N,t('poses')[n]):'poseDone');updShut();return true}
 function cancelShot(){if(abortTok){abortTok.c=true;if(mode==='live')send({t:'cancel'})}}
@@ -852,11 +943,11 @@ async function onShutter(){if(busy)return;if(sndOn)ac();
   const i=sc<0?Math.max(0,nextIdx()):sc;
   if(mode==='live')send({t:'shot',i,timer:tsec});
   await takeShot(i,tsec)}
-window.__d=()=>[mine.filter(Boolean).length,theirs.filter(Boolean).length,sc,busy,flip];$('#shoot').onclick=onShutter;$('#shBtn').onclick=onShutter;$('#shCancel').onclick=cancelShot;
+window.__d=()=>[mine.filter(Boolean).length,theirs.filter(Boolean).length,sc,busy,flip];$('#shoot').onclick=()=>openFs(mine.some(Boolean)&&stream?2:1);$('#shBtn').onclick=()=>{if(fsOn||stream&&!MOB.matches)onShutter();else openFs(stream?2:1)};$('#shCancel').onclick=cancelShot;
 $('#shTmr').onclick=()=>{if(busy)return;const L=[0,3,5,10];setTimer(L[(L.indexOf(tsec)+1)%L.length])};
 strip.addEventListener('click',e=>{if(busy||!stream)return;const sl=e.target.closest('.slot');if(!sl)return;const j=[...strip.children].indexOf(sl);if(j<0)return;
-  $('#result').classList.remove('show');place(j);setPose(()=>t('poseN')(j+1,N,t('poses')[j]));updShut()});
-document.addEventListener('keydown',e=>{if(e.code==='Space'&&document.activeElement===document.body&&$('#shut').classList.contains('on')){e.preventDefault();onShutter()}});
+  $('#result').classList.remove('show');place(j);setPose(()=>t('poseN')(j+1,N,t('poses')[j]));updShut();openFs(2)});
+document.addEventListener('keydown',e=>{if(fsOn){if(e.key==='Escape'){e.preventDefault();cancelShot();closeFs();return}if(fsStep===1){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();stepCar(e.key==='ArrowRight'?1:-1)}else if(e.key==='Enter'&&document.activeElement===document.body){pickFrame()}return}if(e.code==='Space'&&(document.activeElement===document.body||document.activeElement.closest('#fsb'))){e.preventDefault();$('#fShot').click()}return}if(e.code==='Space'&&document.activeElement===document.body&&$('#shut').classList.contains('on')){e.preventDefault();onShutter()}});
 let shutVis=false;const MOB=matchMedia('(max-width:860px)');
 new IntersectionObserver(es=>es.forEach(en=>{shutVis=en.isIntersecting;updShut()}),{threshold:.12}).observe($('#booth'));MOB.addEventListener&&MOB.addEventListener('change',()=>updShut());
 const imgCache={};
@@ -894,7 +985,7 @@ function applyOps(d,ops){const cl=v=>v<0?0:v>255?255:v;
     d[i]=r;d[i+1]=g;d[i+2]=b}}
 const STY='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 104"><rect width="84" height="104" fill="#8E2A22"/><path d="M62 14l14 30H48z" fill="#2F5A2E"/><path d="M62 26l16 32H46z" fill="#3E7A3A"/><circle cx="56" cy="40" r="2.2" fill="#F3C14B"/><circle cx="68" cy="50" r="2.2" fill="#F3C14B"/><circle cx="14" cy="18" r="1.6" fill="#fff"/><circle cx="30" cy="10" r="1.2" fill="#fff"/><circle cx="40" cy="24" r="1.4" fill="#fff"/><path d="M10 104q0-34 26-34t26 34z" fill="#F1ECE1"/><circle cx="36" cy="52" r="15" fill="#E7B48F"/><path d="M20 50a16 17 0 0 1 32 0q-16-10-32 0z" fill="#2B2118"/><path d="M22 42q14-22 30 0z" fill="#C8312A"/><circle cx="52" cy="34" r="4" fill="#fff"/><circle cx="31" cy="53" r="1.5" fill="#2B2118"/><circle cx="41" cy="53" r="1.5" fill="#2B2118"/><path d="M31 59q5 4 10 0" stroke="#9E3B2C" stroke-width="1.6" fill="none"/></svg>');
 function renderFilters(){$('#flt').innerHTML=FILTERS.map(f=>`<button type="button" data-k="${f.k}" aria-pressed="${f.k===curFilter}"><img src="${STY}" alt="" style="filter:${cssOf(f)}${f.glow?' brightness(1.05) blur(.3px)':''}">${esc(t('fl_'+f.k))}</button>`).join('')}
-function setFilter(k,silent){curFilter=k;store.set('tunia-filter',k);$('#booth').style.setProperty('--vf',cssOf(FILTERS.find(f=>f.k===k)||FILTERS[0]));renderFilters();if(!silent)send({t:'filter',k})}
+function setFilter(k,silent){curFilter=k;store.set('tunia-filter',k);document.documentElement.style.setProperty('--vf',cssOf(FILTERS.find(f=>f.k===k)||FILTERS[0]));renderFilters();renderFFlt();if(!silent)send({t:'filter',k})}
 $('#flt').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!busy)setFilter(b.dataset.k)});
 function setTimer(n){tsec=n;store.set('tunia-timer',n);document.querySelectorAll('#tmr button').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.k)===n));if(typeof updShut==='function'&&$('#shTmr'))updShut()}
 function setFlip(v){flip=!!v;store.set('tunia-flip',flip?1:0);document.querySelectorAll('#mir button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.k==='1')===flip))}
@@ -913,9 +1004,9 @@ function bindConn(c){conn=c;const opened=()=>{send({t:'hello',n:$('#n1').value.t
   c.on('data',onMsg);c.on('close',()=>{conn=null;rstream=null;setLiveMsg('lLost');updateLiveUi()});c.on('error',()=>setLiveMsg('lErr'))}
 function onMsg(m){if(!m||typeof m!=='object')return;
   if(m.t==='hello'){if(m.n&&!$('#n2').value)$('#n2').value=m.n;if(m.c&&!$('#c2').value)$('#c2').value=m.c}
-  else if(m.t==='filter'){$('#booth').style.setProperty('--vfr',cssOf(FILTERS.find(f=>f.k===m.k)||FILTERS[0]))}
+  else if(m.t==='filter'){document.documentElement.style.setProperty('--vfr',cssOf(FILTERS.find(f=>f.k===m.k)||FILTERS[0]))}
   else if(m.t==='shot'&&m.i>=0&&m.i<N){(async()=>{if(busy){if(role==='host')return;abortTok&&(abortTok.c=true);for(let w=0;w<30&&busy;w++)await sleep(100)}
-      if(busy)return;const sec=[0,3,5,10].includes(m.timer)?m.timer:3;await takeShot(m.i,sec)})()}
+      if(busy)return;const sec=[0,3,5,10].includes(m.timer)?m.timer:3;if(!fsOn&&stream)openFs(2);await takeShot(m.i,sec)})()}
   else if(m.t==='cancel'){if(abortTok)abortTok.c=true}
   else if(m.t==='photo'&&typeof m.d==='string'&&m.i>=0&&m.i<N){theirs[m.i]=m.d;refreshStills();updShut();if(mine.every(Boolean)&&theirs.every(Boolean))setStatus('doneOk',true)}}
 async function liveStart(kind,code){
@@ -985,12 +1076,12 @@ function paintBg(x,W,H,T){x.fillStyle=T.bg;x.fillRect(0,0,W,H);
 function slotRects(W){if(layout==='card'){const cw=(W-120-40)/2,ch=cw/2,top=225;return[0,1,2,3].map(i=>[60+(i%2)*(cw+40),top+Math.floor(i/2)*(ch+30),cw,ch])}
   const Wd=W-120,rowH=(Wd-16)/2;return[0,1,2,3].map(i=>[60,220+i*(rowH+22),Wd,rowH])}
 let drawing=null;
-async function draw(cv,S){S=S||1;
+async function draw(cv,S,O){S=S||1;O=O||{};
   try{await Promise.all(['700 92px "Dancing Script"','800 40px "Playfair Display"','italic 500 34px "Playfair Display"','500 22px "Be Vietnam Pro"','900 60px Archivo'].map(f=>document.fonts.load(f)))}catch(e){}
-  const T=THEMES[theme],c=cv||$('#out'),x=c.getContext('2d'),{W,H}=LAY[layout],cw=Math.round(W*S),ch=Math.round(H*S);if(c.width!==cw)c.width=cw;if(c.height!==ch)c.height=ch;
+  const T=THEMES[O.th||theme],c=cv||$('#out'),x=c.getContext('2d'),{W,H}=LAY[layout],cw=Math.round(W*S),ch=Math.round(H*S);if(c.width!==cw)c.width=cw;if(c.height!==ch)c.height=ch;
   const me=$('#n1').value.trim(),ot=$('#n2').value.trim(),cm=$('#c1').value.trim(),co=$('#c2').value.trim();
   const sec=mode==='second'||isGuest(),left=sec?[ot,co]:[me,cm],right=sec?[me,cm]:[ot,co];
-  const As=sec?theirs:mine,Bs=mode==='second'?mine:mode==='live'?(sec?mine:theirs):[];
+  const As=O.demo?Array(N).fill(STY):sec?theirs:mine,Bs=O.demo?(mode==='both'?[]:Array(N).fill(STY)):mode==='second'?mine:mode==='live'?(sec?mine:theirs):[];
   const A=await Promise.all(As.map(loadImg)),B=await Promise.all(Bs.map(loadImg));
   x.setTransform(S,0,0,S,0,0);paintBg(x,W,H,T);
   let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
@@ -1028,13 +1119,69 @@ function sPrint(){if(!sndOn)return;const a=ac();if(!a)return;const t0=a.currentT
   const env=a.createGain();env.gain.setValueAtTime(0,t0);env.gain.linearRampToValueAtTime(1,t0+.1);env.gain.setValueAtTime(1,t0+2);env.gain.linearRampToValueAtTime(0,t0+2.2);
   s.connect(f).connect(g).connect(env).connect(a.destination);s.start(t0);l.start(t0);s.stop(t0+2.3);l.stop(t0+2.3);
   const o=a.createOscillator(),og=a.createGain(),t1=t0+2.25;o.frequency.setValueAtTime(160,t1);o.frequency.exponentialRampToValueAtTime(60,t1+.15);og.gain.setValueAtTime(.35,t1);og.gain.exponentialRampToValueAtTime(.001,t1+.2);o.connect(og).connect(a.destination);o.start(t1);o.stop(t1+.25)}
-const renderSnd=()=>{$('#snd').textContent=sndOn?'🔊':'🔇';$('#snd').setAttribute('aria-pressed',sndOn);$('#snd').setAttribute('aria-label',t(sndOn?'sndOff':'sndOn'))};
+const renderSnd=()=>{$('#snd').textContent=sndOn?'🔊':'🔇';$('#fSnd').textContent=sndOn?'🔊':'🔇';$('#snd').setAttribute('aria-pressed',sndOn);$('#snd').setAttribute('aria-label',t(sndOn?'sndOff':'sndOn'))};
 $('#snd').onclick=()=>{sndOn=!sndOn;store.set('tunia-snd',sndOn?1:0);renderSnd()};
-async function finish(){if(!mine.some(Boolean))return;sel=-1;await draw();const first=mode==='first';const pr=$('#printer');pr.classList.remove('printing');void pr.offsetWidth;pr.classList.add('printing');$('#vMsg').textContent='';
+async function finish(){if(!mine.some(Boolean))return;closeFs();sel=-1;await draw();const first=mode==='first';const pr=$('#printer');pr.classList.remove('printing');void pr.offsetWidth;pr.classList.add('printing');$('#vMsg').textContent='';
   $('#sendBox').hidden=!first;$('#doneBox').hidden=first;$('#result').classList.add('show');$('#result').scrollIntoView({behavior:'smooth',block:'start'});sPrint();
   $('#mHint').textContent='';setTimeout(()=>{if(!first)$('#mHint').textContent=t('mHint')},3000);
   setPose(first?'poseHalf':'poseDone');setStatus(first?'':'doneOk',true);updShut()}
-$('#sw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;theme=b.dataset.k;document.querySelectorAll('#sw button').forEach(k=>k.setAttribute('aria-pressed',k===b));redraw()});
+$('#sw').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTheme(b.dataset.k)});
+/* ===== màn chụp toàn màn hình (up18) ===== */
+var fsOn=false,fsStep=1,fCur=theme,fRaf=0,fDoneKey='';
+const TK=Object.keys(THEMES);
+function setTheme(k){if(!THEMES[k])return;theme=k;store.set('tunia-theme',k);document.querySelectorAll('#sw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));paintPaper();fDoneKey='';redraw();renderFs()}
+function paintPaper(){const T=THEMES[theme],p=document.querySelector('.paper');if(p){p.style.setProperty('--pbg',T.bg);p.style.setProperty('--pink',T.ink);p.style.setProperty('--psub',T.sub)}const i=$('#fFrI');i.style.background=T.bg;i.style.borderColor=T.lt?'#F5F1EA':T.line}
+function fMsg(s){const m=$('#fMsg');if(s)m.textContent=s;m.classList.toggle('on',!!s)}
+async function renderFrames(){const car=$('#fCar');car.classList.toggle('card',layout==='card');
+  car.innerHTML=TK.map(k=>`<button class="fCard${k===theme?' on':''}" type="button" data-k="${k}"><canvas width="10" height="10"></canvas><span>${esc(t('th_'+k))}</span></button>`).join('');
+  $('#fDots').innerHTML=TK.map(()=>'<i></i>').join('');setCur(theme);
+  requestAnimationFrame(()=>{const c=car.querySelector('.fCard.on');if(c)car.scrollLeft=c.offsetLeft+c.offsetWidth/2-car.clientWidth/2});
+  const cs=[...car.querySelectorAll('canvas')];for(let j=0;j<TK.length;j++){if(!fsOn||fsStep!==1)return;await draw(cs[j],.3,{th:TK[j],demo:1})}
+  const c=car.querySelector('.fCard.on');if(c)car.scrollLeft=c.offsetLeft+c.offsetWidth/2-car.clientWidth/2}
+function setCur(k){fCur=k;[...$('#fCar').children].forEach(c=>c.classList.toggle('cur',c.dataset.k===k));[...$('#fDots').children].forEach((d,i)=>d.classList.toggle('on',TK[i]===k));$('#fPick').textContent=t('fsPick')+' · '+t('th_'+k)}
+function stepCar(d){const i=Math.max(0,Math.min(TK.length-1,TK.indexOf(fCur)+d)),c=$('#fCar').querySelector(`[data-k="${TK[i]}"]`);setCur(TK[i]);if(c)c.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}
+$('#fCar').addEventListener('scroll',()=>{cancelAnimationFrame(fRaf);fRaf=requestAnimationFrame(()=>{const car=$('#fCar'),mid=car.scrollLeft+car.clientWidth/2;let best=null,bd=1e9;car.querySelectorAll('.fCard').forEach(c=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;best=c}});if(best&&best.dataset.k!==fCur)setCur(best.dataset.k)})},{passive:true});
+$('#fCar').addEventListener('click',e=>{const b=e.target.closest('.fCard');if(!b)return;if(b.dataset.k!==fCur){setCur(b.dataset.k);b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}else pickFrame()});
+function pickFrame(){setTheme(fCur);goCam()}
+$('#fPick').onclick=pickFrame;
+function openFs(step){if(busy&&!fsOn)return;
+  if(mode==='second'&&!theirs.every(Boolean)){setStatus('needHalf');$('#impBox').scrollIntoView({block:'center',behavior:'smooth'});return}
+  if(mode==='live'&&!(conn&&conn.open&&rstream)){setStatus('lNeed');$('#livePanel').scrollIntoView({block:'center',behavior:'smooth'});return}
+  if(sndOn)ac();
+  if(!fsOn){fsOn=true;document.body.classList.add('fs');$('#fsb').classList.add('on');$('#result').classList.remove('show');
+    try{history.scrollRestoration='manual';history.pushState({tfs:1},'')}catch(e){}
+    const de=document.documentElement;if(MOB.matches&&de.requestFullscreen&&!document.fullscreenElement)de.requestFullscreen({navigationUI:'hide'}).catch(()=>{})}
+  renderSnd();
+  if(step===2)goCam();else{fsStep=1;$('#fS1').hidden=false;$('#fS2').hidden=true;renderFrames();setTimeout(()=>{try{$('#fPick').focus({preventScroll:true})}catch(e){}},60)}
+  updShut()}
+async function goCam(){fsStep=2;$('#fS1').hidden=true;$('#fS2').hidden=false;renderFFlt();fMsg('');
+  if(!stream){$('#fLbl').textContent='…';if(!await camOn()){closeFs();$('#booth').scrollIntoView({behavior:'smooth'});return}}
+  if(!fsOn)return;
+  if(mine.every(Boolean)&&sc<0)place(-1);else{const i=sc<0?Math.max(0,nextIdx()):sc;place(i);setPose(()=>t('poseN')(i+1,N,t('poses')[i]))}
+  updShut();setTimeout(()=>{try{$('#fShot').focus({preventScroll:true})}catch(e){}},60)}
+function closeFs(fromPop){if(!fsOn)return;fsOn=false;document.body.classList.remove('fs');$('#fsb').classList.remove('on');$('#fCd').textContent='';fMsg('');
+  if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});
+  if(!fromPop){try{if(history.state&&history.state.tfs)history.back()}catch(e){}}
+  if(stream)place(sc);updShut()}
+window.addEventListener('popstate',()=>{if(fsOn){cancelShot();closeFs(1)}});
+$('#fX').onclick=()=>{cancelShot();closeFs();$('#booth').scrollIntoView({block:'start'})};
+$('#fFr').onclick=()=>{if(busy)return;fsStep=1;$('#fS1').hidden=false;$('#fS2').hidden=true;renderFrames()};
+$('#fShot').onclick=()=>{if(busy){cancelShot();return}onShutter()};
+$('#fTm').onclick=()=>{if(busy)return;const L=[0,3,5,10];setTimer(L[(L.indexOf(tsec)+1)%L.length])};
+$('#fSnd').onclick=()=>{sndOn=!sndOn;store.set('tunia-snd',sndOn?1:0);renderSnd()};
+$('#fStrip').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy||!stream)return;const j=+b.dataset.i;place(j);setPose(()=>t('poseN')(j+1,N,t('poses')[j]));fMsg('');updShut()});
+function renderFFlt(){const f=$('#fFlt');if(!f)return;f.innerHTML=FILTERS.map(x=>`<button type="button" data-k="${x.k}" aria-pressed="${x.k===curFilter}">${esc(t('fl_'+x.k))}</button>`).join('')}
+$('#fFlt').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!busy)setFilter(b.dataset.k)});
+function renderFs(){if(!fsOn||fsStep!==2)return;const wide=mode==='both',duo=mode==='live'&&!!rstream,fv=$('#fView'),done=sc<0&&mine.every(Boolean);
+  fv.classList.toggle('wide',wide);fv.classList.toggle('duo',duo);fv.classList.toggle('r',myHalf()==='hr');
+  const fs=$('#fStrip');fs.classList.toggle('wide',wide);if(fs.children.length!==N)fs.innerHTML=Array.from({length:N},(_,j)=>`<button type="button" data-i="${j}" aria-label="${j+1}"><b>${j+1}</b><img alt="" hidden></button>`).join('');
+  [...fs.children].forEach((b,j)=>{const im=b.querySelector('img');if(mine[j]){if(im.getAttribute('src')!==mine[j])im.src=mine[j];im.hidden=false}else{im.hidden=true;im.removeAttribute('src')}b.classList.toggle('cur',j===sc)});
+  $('#fLbl').textContent=done?t('fsDone'):t('fsPhoto')((sc<0?0:sc)+1,N);
+  const th=$('#fTh'),showTh=mode==='second'&&!done&&sc>=0&&!!theirs[sc];th.hidden=!showTh;if(showTh&&th.querySelector('img').getAttribute('src')!==theirs[sc])th.querySelector('img').src=theirs[sc];
+  $('#fDone').hidden=!done;if(done){const key=mine.join('').length+'|'+theirs.filter(Boolean).length+'|'+theme+'|'+layout;if(key!==fDoneKey){fDoneKey=key;draw($('#fDoneC'),.5)}}else fDoneKey='';
+  const b=$('#fShot');b.classList.toggle('print',done&&!busy);b.classList.toggle('bx',busy&&!!abortTok);b.textContent=busy&&abortTok?'✕':done?t('fsPrint'):'';b.disabled=busy&&!abortTok;
+  $('#fTm').textContent='⏱ '+(tsec?tsec+'s':t('tOff'));$('#fTm').disabled=busy;$('#fFr').disabled=busy}
+paintPaper();
 function renderCap(){$('#cap').innerHTML=t('caps').map((c,i)=>`<button type="button" data-k="${i}" aria-pressed="${!capOwn.trim()&&i===capIdx}">${esc(c)}</button>`).join('');$('#capTxt').value=capOwn;const pt=document.querySelector('.ptag i');if(pt)pt.textContent=capText();
   document.querySelectorAll('#xtra button').forEach(b=>b.setAttribute('aria-pressed',!!xtra[b.dataset.k]));
   document.querySelectorAll('#capF button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===capFont));
@@ -1126,7 +1273,7 @@ $('#sendHalf').onclick=async()=>{const c=document.createElement('canvas');c.widt
   const url=c.toDataURL('image/jpeg',.9),blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.9)),f=new File([blob],'TUNIA-nua-cua-ban.jpg',{type:'image/jpeg'});
   try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'TUNIA Christmas',text:t('shareText')+location.href.split('#')[0]});return}}catch(e){if(e&&e.name==='AbortError')return}
   dl(url,'TUNIA-nua-cua-ban.jpg');showSave(url);setStatus('halfMade',true)};
-const again=()=>{if(busy)return;$('#result').classList.remove('show');mine=Array(N).fill(null);if(mode!=='second')theirs=Array(N).fill(null);clearStills();sc=0;if(stream)place(0);else refreshStills();setPose('poseAgain');updShut();$('#booth').scrollIntoView({behavior:'smooth'})};
+const again=()=>{if(busy)return;fDoneKey='';$('#result').classList.remove('show');mine=Array(N).fill(null);if(mode!=='second')theirs=Array(N).fill(null);clearStills();sc=0;if(stream)place(0);else refreshStills();setPose('poseAgain');updShut();if(stream)openFs(2);else $('#booth').scrollIntoView({behavior:'smooth'})};
 $('#again').onclick=again;$('#again2').onclick=again;
 let attached=null;
 function renderAttach(){const a=$('#attach');if(!attached){a.textContent=t('noAttach');return}a.innerHTML='';const im=new Image();im.src=attached;im.alt='';const sp=document.createElement('span');sp.textContent=t('attached');a.append(im,sp)}
@@ -1193,7 +1340,7 @@ function applyLang(l){lang=l;document.documentElement.lang=l;store.set('tunia-la
   renderCap();renderUps();$('#hhPill').textContent=`${t('hhPill')} · ${SHOP.hhFrom}–${SHOP.hhTo}`;
   renderChips();renderSet();renderSamples();renderAttach();slots();renderTicket();setZalo();if(typeof admInfo==='function'&&isAdm)admInfo();
   if($('#modal').classList.contains('show')&&items.length)openItem(sc,true);
-  if($('#result').classList.contains('show')&&!busy)draw()}
+  if($('#result').classList.contains('show')&&!busy)draw();if(fsOn){if(fsStep===1)renderFrames();else{renderFFlt();renderFs()}}}
 document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)applyLang(b.dataset.l)});
 
 /* ===== Admin: sửa nội dung ===== */
