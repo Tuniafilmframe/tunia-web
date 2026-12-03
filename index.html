@@ -909,7 +909,7 @@ function mergeOV(o){if(!o||typeof o!=='object')return;['vi','en'].forEach(l=>{co
   const sh=o.shop||{};for(const k in sh)if(k in SHOP0&&typeof sh[k]===typeof SHOP0[k]){SHOP[k]=sh[k];OV.shop[k]=sh[k]}}
 mergeOV(store.get('tunia-draft'));
 fetch('content.json?'+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;const d=store.get('tunia-draft')||{};const keep=OV;OV={vi:{},en:{},shop:{}};mergeOV(j);mergeOV(d);applyLang(lang)}).catch(()=>{});
-const ADMH='869c33bf17bc8637a53ae6843575bc3edb4654e807980fd13f14b5e0b169f368';
+const ADMH='750da6929b7e2eb970f3c6d357bb49944df9b6c71613194572725118ea0fda71';
 const sha=async x=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(x)))].map(b=>b.toString(16).padStart(2,'0')).join('');
 const admP=$('#admP'),admBar=$('#adm');
 const saveDraft=()=>{store.set('tunia-draft',OV);admInfo()};
