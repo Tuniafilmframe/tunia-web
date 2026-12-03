@@ -120,7 +120,7 @@ html[lang=vi] .bTxt h1{line-height:1.04}
 .slot.live{box-shadow:inset 0 0 0 3px var(--red)}
 .h{position:relative;overflow:hidden}
 .h video,.h img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.h video{z-index:1;transform:scaleX(-1);filter:var(--vf,none)}.h video.rem{transform:none;filter:var(--vfr,none)}.h img{z-index:2}
+.h video{z-index:1;transform:scaleX(var(--mx,1));filter:var(--vf,none)}.h video.rem{transform:none;filter:var(--vfr,none)}.h img{z-index:2}
 .ph{position:absolute;inset:10%;z-index:0;display:none;place-items:center;text-align:center;border:1px dashed rgba(255,255,255,.4);font:600 11.5px/1.3 var(--body);color:#E9E2D0;padding:4px}
 .strip[data-my=l] .slot.first .hr .ph,.strip[data-my=r] .slot.first .hl .ph{display:grid}
 .cd{position:absolute;inset:0;z-index:4;display:grid;place-items:center;font:900 72px var(--disp);font-stretch:70%;color:#fff;text-shadow:0 4px 22px rgba(0,0,0,.6);pointer-events:none;animation:pop .9s ease-out infinite}
@@ -134,7 +134,7 @@ html[lang=vi] .bTxt h1{line-height:1.04}
 .stage.g .sv:first-child{order:2}
 .sv{position:relative;aspect-ratio:3/4;background:#1d1b17}
 .sv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.sv.me video{transform:scaleX(-1);filter:var(--vf,none)}.sv.ot video{filter:var(--vfr,none)}
+.sv.me video{transform:scaleX(var(--mx,1));filter:var(--vf,none)}.sv.ot video{filter:var(--vfr,none)}
 .sv span{position:absolute;left:8px;bottom:8px;background:rgba(20,19,17,.72);color:#F5F1EA;border-radius:999px;padding:4px 11px;font:600 12.5px var(--body)}
 .sv .wt{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#C9C4AF;font:italic 500 14px "Playfair Display",serif;padding:10px}
 .scd{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font:900 120px var(--disp);font-stretch:70%;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.6)}
@@ -420,7 +420,7 @@ body.fs{overflow:hidden}body.fs .shut{display:none}
 .fView{position:relative;width:min(88vw,50svh);aspect-ratio:1;border-radius:4px;overflow:hidden;background:#0B0A09;box-shadow:0 0 0 7px #2B231D,0 0 0 8px rgba(221,187,117,.55),0 30px 60px -20px rgba(0,0,0,.9)}
 .fView.wide{aspect-ratio:2.05}.fView.duo{aspect-ratio:2}
 @supports (width:1cqh){.fView{width:min(100cqw - 18px,100cqh - 18px)}.fView.wide{width:min(100cqw - 18px,(100cqh - 18px)*2.05)}.fView.duo{width:min(100cqw - 18px,(100cqh - 18px)*2)}}
-.fView video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);filter:var(--vf,none)}
+.fView video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(var(--mx,1));filter:var(--vf,none)}
 .fView.duo video{width:50%}.fView.duo #vMe{left:0}.fView.duo.r #vMe{left:50%}
 .fView video.rem{transform:none;filter:var(--vfr,none)}.fView.duo video.rem{left:50%}.fView.duo.r video.rem{left:0}
 .fView:not(.duo) video.rem{display:none}
@@ -484,6 +484,14 @@ body.fs{overflow:hidden}body.fs .shut{display:none}
 .fTabs button{padding:8px 14px 7px;border:0;border-bottom:2px solid transparent;background:none;color:rgba(245,241,234,.5);font:800 11.5px var(--disp);letter-spacing:.15em;text-transform:uppercase;cursor:pointer}
 .fTabs button[aria-selected=true]{color:#F5F1EA;border-bottom-color:#DDBB75}
 .fPan[hidden]{display:none}
+.fView .vb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(var(--mx,1));filter:var(--vf,none);display:none}
+.fView.bl .vb{display:block}.fView.bl #vMe{visibility:hidden}
+.fView.duo .vb{width:50%;left:0}.fView.duo.r .vb{left:50%}
+.fQ{position:absolute;left:10px;bottom:10px;z-index:4;display:flex;gap:8px}
+.fQ button{display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid rgba(221,187,117,.55);background:rgba(13,23,17,.68);color:#EEE5D0;font:600 11.5px var(--body);cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.fQ button[aria-pressed=true]{background:#C9A25B;color:#0D1711;border-color:#C9A25B}
+.fQ b{font-size:14px;line-height:1;font-weight:700}
+.fFlt .fLb{flex:0 0 auto;align-self:center;font:600 11.5px var(--body);opacity:.7;padding-right:2px}
 .fFlt.sub{padding-top:2px}
 .fFlt.sub button{font-size:11.5px;padding:6px 12px;border-style:dashed}
 .fFlt button .ic{margin-right:5px}
@@ -763,11 +771,11 @@ footer.pc .fwrap b{color:var(--gold3)}footer.pc .fine{border-color:var(--line);c
     <button class="fGo" type="button" id="fPick" data-t="fsPick"></button>
   </div>
   <div class="fStep" id="fS2" hidden>
-    <div class="fMain"><div class="fVW"><div class="fView" id="fView"><div class="fLbl" id="fLbl"></div><canvas class="fFxC" id="fFxC"></canvas><div class="fTh" id="fTh" hidden><img alt=""><span data-t="phOther"></span></div><div class="fDone" id="fDone" hidden><canvas id="fDoneC" width="10" height="10"></canvas></div><div class="fCd" id="fCd"></div><div class="fMsg" id="fMsg"></div></div></div><div class="fStrip" id="fStrip"></div></div>
+    <div class="fMain"><div class="fVW"><div class="fView" id="fView"><div class="fLbl" id="fLbl"></div><canvas class="vb" id="vBlur"></canvas><canvas class="fFxC" id="fFxC"></canvas><div class="fTh" id="fTh" hidden><img alt=""><span data-t="phOther"></span></div><div class="fDone" id="fDone" hidden><canvas id="fDoneC" width="10" height="10"></canvas></div><div class="fCd" id="fCd"></div><div class="fMsg" id="fMsg"></div><div class="fQ"><button type="button" id="fFlip" aria-pressed="false"><b>⇋</b><span data-t="fsFlip"></span></button><button type="button" id="fBl" aria-pressed="false"><b>◍</b><span data-t="fsBlur"></span></button></div></div></div><div class="fStrip" id="fStrip"></div></div>
     <p class="fPose" id="fPose"></p><p class="fStat" id="fStat" role="status"></p>
     <div class="fTray" id="fTray">
       <div class="fTabs" id="fTabs" role="tablist"><button type="button" role="tab" data-p="c" aria-selected="true" data-t="fsTabC"></button><button type="button" role="tab" data-p="e" aria-selected="false" data-t="fsTabE"></button><button type="button" role="tab" data-p="s" aria-selected="false" data-t="fsTabS"></button></div>
-      <div class="fPan" id="fp-c"><div class="fFlt" id="fFlt" role="group"></div></div>
+      <div class="fPan" id="fp-c"><div class="fFlt" id="fFlt" role="group"></div><div class="fFlt sub" id="fBlB" role="group"></div></div>
       <div class="fPan" id="fp-e" hidden><div class="fFlt" id="fFxB" role="group"></div><div class="fFlt sub" id="fOnB" role="group"></div></div>
       <div class="fPan" id="fp-s" hidden><div class="fPal" id="fPal"></div><div class="fSel" id="fSel" hidden><button type="button" data-a="s-" aria-label="Nhỏ hơn / Smaller">−</button><button type="button" data-a="s+" aria-label="To hơn / Bigger">+</button><button type="button" data-a="r" aria-label="Xoay / Rotate">↻</button><button type="button" data-a="d" aria-label="Xoá / Delete">✕</button></div><p class="fPalHint" id="fPalHint"></p></div>
     </div>
@@ -919,7 +927,7 @@ const I={vi:{
  poseLive:'Tạo phòng hoặc nhập mã để chụp cùng lúc.',oTimer:'Hẹn giờ',oFilter:'Chọn style',
  fl_goc:'Gốc',fl_film:'Film ấm',fl_bw:'Đen trắng',fl_hk:'HK xưa',fl_noel:'Noel đỏ',fl_mo:'Mờ mộng',fsTabC:'Màu',fsTabE:'Hiệu ứng',fsTabS:'Nhãn dán',fxSnow:'Tuyết rơi',fxLights:'Đèn dây',fxBokeh:'Bokeh',fxSpark:'Lấp lánh',fxFilm:'Phim cũ',onT:'Khi chụp',onFlash:'Chớp sáng',onSnow:'Tuyết bay',onHeart:'Tim bay',onStar:'Sao lấp lánh',lblHint:'Chạm để thêm · kéo để đặt chỗ · nhãn sẽ in vào ảnh',lblClr:'Xoá hết',fsFrameH:'Chọn frame',fsFrameP:'Vuốt để xem · chạm để chọn',fsPick:'Chọn frame này',fsFrame:'Frame',fsPhoto:(a,b)=>`ẢNH ${a}/${b}`,fsLast:'Tấm cuối!',fsDone:'XONG ♥',fsPrint:'In ảnh ♥',fsNice:['Đẹp quá!','Xinh ghê!','Tuyệt!'],th_tuyet:'Đỏ Noel',th_thong:'Xanh thông',th_noir:'Đen',th_kem:'Kem',th_giay:'Trắng',th_caro:'Caro',th_beo:'Da báo',
  impBtn:'Chọn ảnh người ấy gửi',impNote:'Ảnh có tên dạng TUNIA-nua-cua-ban.jpg',impBad:'Ảnh này không phải nửa ảnh của TUNIA. Chọn đúng ảnh người ấy vừa gửi nhé.',impOk:'Đã nhận nửa của người ấy. Bấm Bắt đầu để chụp phần còn lại.',
- start:'Bắt đầu chụp',you:'Bạn',them:'Người ấy',stWait:'Đang chờ người ấy vào phòng…',cancel:'Hủy',shView:'Xem dải ảnh ♥',shOpen:'Mở camera',shNth:(a,b)=>`Chụp tấm ${a}/${b}`,shBusy:'Chuẩn bị…',shHint:'Chạm vào ảnh đã chụp để chụp lại tấm đó.',tOff:'Tắt',lWaitPhoto:'Đang chờ ảnh của người ấy…',oMir:'Ảnh lưu',mir0:'Giữ nguyên',mir1:'Lật gương',mirNote:'Khung xem trước vẫn lật như gương để dễ tạo dáng. Ảnh lưu giữ đúng chiều thật, chữ không bị ngược.',lN1:'Tên bạn',lN2:'Tên người ấy',lN2b:'Tên người thứ hai',lC1:'Bạn đang ở',lC2:'Người ấy ở',pN1:'Minh',pN2:'An',pC1:'Sài Gòn',pC2:'Hà Nội',
+ start:'Bắt đầu chụp',you:'Bạn',them:'Người ấy',stWait:'Đang chờ người ấy vào phòng…',cancel:'Hủy',shView:'Xem dải ảnh ♥',shOpen:'Mở camera',shNth:(a,b)=>`Chụp tấm ${a}/${b}`,shBusy:'Chuẩn bị…',shHint:'Chạm vào ảnh đã chụp để chụp lại tấm đó.',tOff:'Tắt',lWaitPhoto:'Đang chờ ảnh của người ấy…',oMir:'Ảnh lưu',mir0:'Đúng chiều thật',mir1:'Soi gương',mirNote:'Khung xem trước và ảnh lưu luôn cùng một chiều.',fsFlip:'Lật',fsBlur:'Mờ nền',blL:'Mờ nền',bl0:'Tắt',bl1:'Nhẹ',bl2:'Vừa',bl3:'Mạnh',lN1:'Tên bạn',lN2:'Tên người ấy',lN2b:'Tên người thứ hai',lC1:'Bạn đang ở',lC2:'Người ấy ở',pN1:'Minh',pN2:'An',pC1:'Sài Gòn',pC2:'Hà Nội',
  noCam:'Không mở được camera?',noCamP:'Chọn tối đa 4 ảnh có sẵn của bạn, web sẽ ghép vào dải như bình thường.',yourPics:'Ảnh của bạn',
  phOther:'nửa của người ấy',poseIdle:'Bấm Bắt đầu để vào phòng chụp ♥',poseNeed:'Tải ảnh người ấy gửi, rồi mở camera.',poseLast:'Bấm nút chụp để chụp nửa còn lại.',poseAgain:'Bấm nút chụp để chụp lại.',
  poseN:(i,n,p)=>`Kiểu dáng ${i}/${n} · ${p}`,poses:['Cười thật tươi, nhìn thẳng ống kính','Nghiêng đầu về phía giữa khung','Giơ tay thả tim hoặc chữ V','Gửi một nụ hôn gió qua vạch giữa'],
@@ -970,7 +978,7 @@ const I={vi:{
  poseLive:'Create a room or enter a code to shoot together.',oTimer:'Timer',oFilter:'Pick a style',
  fl_goc:'Natural',fl_film:'Warm film',fl_bw:'B&W',fl_hk:'Old HK',fl_noel:'Noel red',fl_mo:'Dreamy',fsTabC:'Color',fsTabE:'Effects',fsTabS:'Stickers',fxSnow:'Snowfall',fxLights:'Fairy lights',fxBokeh:'Bokeh',fxSpark:'Sparkle',fxFilm:'Old film',onT:'On shot',onFlash:'Flash',onSnow:'Snow burst',onHeart:'Hearts',onStar:'Sparkles',lblHint:'Tap to add · drag to place · stickers print onto your photo',lblClr:'Clear all',fsFrameH:'Choose your frame',fsFrameP:'Swipe to browse · tap to pick',fsPick:'Use this frame',fsFrame:'Frame',fsPhoto:(a,b)=>`PHOTO ${a} OF ${b}`,fsLast:'Last one!',fsDone:'DONE ♥',fsPrint:'Print ♥',fsNice:['Gorgeous!','So cute!','Love it!'],th_tuyet:'Noel red',th_thong:'Pine',th_noir:'Noir',th_kem:'Cream',th_giay:'White',th_caro:'Gingham',th_beo:'Leopard',
  impBtn:'Choose the photo they sent',impNote:'It is named like TUNIA-nua-cua-ban.jpg',impBad:'That is not a TUNIA half-strip. Pick the photo they just sent you.',impOk:'Got their half. Press Start to shoot yours.',
- start:'Start',you:'You',them:'Them',stWait:'Waiting for them to join…',cancel:'Cancel',shView:'View strip ♥',shOpen:'Open camera',shNth:(a,b)=>`Shoot ${a}/${b}`,shBusy:'Get ready…',shHint:'Tap a finished photo to retake it.',tOff:'Off',lWaitPhoto:'Waiting for their photo…',oMir:'Saved photo',mir0:'As is',mir1:'Mirrored',mirNote:'The preview stays mirrored so posing feels natural. Saved photos keep the true orientation, so text is not reversed.',lN1:'Your name',lN2:'Their name',lN2b:'Second name',lC1:'You are in',lC2:'They are in',pN1:'Minh',pN2:'Alex',pC1:'Saigon',pC2:'London',
+ start:'Start',you:'You',them:'Them',stWait:'Waiting for them to join…',cancel:'Cancel',shView:'View strip ♥',shOpen:'Open camera',shNth:(a,b)=>`Shoot ${a}/${b}`,shBusy:'Get ready…',shHint:'Tap a finished photo to retake it.',tOff:'Off',lWaitPhoto:'Waiting for their photo…',oMir:'Saved photo',mir0:'True view',mir1:'Mirror',mirNote:'The preview and the saved photo always match.',fsFlip:'Flip',fsBlur:'Blur',blL:'Blur BG',bl0:'Off',bl1:'Soft',bl2:'Medium',bl3:'Strong',lN1:'Your name',lN2:'Their name',lN2b:'Second name',lC1:'You are in',lC2:'They are in',pN1:'Minh',pN2:'Alex',pC1:'Saigon',pC2:'London',
  noCam:'Camera not working?',noCamP:'Pick up to 4 photos you already have and we will place them in the strip.',yourPics:'Your photos',
  phOther:'their half',poseIdle:'Hit Start to step into the booth ♥',poseNeed:'Upload the photo they sent, then open the camera.',poseLast:'Press the shutter to shoot the other half.',poseAgain:'Press the shutter to retake.',
  poseN:(i,n,p)=>`Pose ${i}/${n} · ${p}`,poses:['Big smile, eyes on the lens','Lean in toward the middle','Hands up: a heart or a peace sign','Blow a kiss across the line'],
@@ -1092,13 +1100,13 @@ async function camOn(){if(stream)return true;
   try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:960}},audio:false})}
   catch(e){setStatus('camErr');$('#booth details').open=true;return false}
   vMe.srcObject=stream;return true}
-function grab(aspect){const vw=vMe.videoWidth||640,vh=vMe.videoHeight||480;let sw=vw,sh=vw/aspect;if(sh>vh){sh=vh;sw=vh*aspect}
+function grab(aspect){const src=blurShown()?$('#vBlur'):vMe,vw=src===vMe?(vMe.videoWidth||640):src.width,vh=src===vMe?(vMe.videoHeight||480):src.height;let sw=vw,sh=vw/aspect;if(sh>vh){sh=vh;sw=vh*aspect}
   const sx=(vw-sw)/2,sy=(vh-sh)/2,ow=aspect>1?1200:700,oh=Math.round(ow/aspect);
   const c=document.createElement('canvas');c.width=ow;c.height=oh;const x=c.getContext('2d'),F=FILTERS.find(f=>f.k===curFilter)||FILTERS[0];
-  if(CF&&F.ops.length)x.filter=cssOf(F);if(flip){x.translate(ow,0);x.scale(-1,1)}x.drawImage(vMe,sx,sy,sw,sh,0,0,ow,oh);x.setTransform(1,0,0,1,0,0);x.filter='none';
+  if(CF&&F.ops.length)x.filter=cssOf(F);if(flip){x.translate(ow,0);x.scale(-1,1)}x.drawImage(src,sx,sy,sw,sh,0,0,ow,oh);x.setTransform(1,0,0,1,0,0);x.filter='none';
   if(!CF&&F.ops.length){const id=x.getImageData(0,0,ow,oh);applyOps(id.data,F.ops);x.putImageData(id,0,0)}
   if(F.glow){const g=document.createElement('canvas');g.width=Math.round(ow/14);g.height=Math.round(oh/14);const gx=g.getContext('2d');gx.drawImage(c,0,0,g.width,g.height);x.save();x.globalAlpha=.38;x.globalCompositeOperation='screen';x.imageSmoothingQuality='high';x.drawImage(g,0,0,ow,oh);x.restore()}
-  if(fxActive())paintFx(x,ow,oh,{mir:!flip,t:performance.now()/1000});
+  if(fxActive())paintFx(x,ow,oh,{mir:false,t:performance.now()/1000});
   return c.toDataURL('image/jpeg',.88)}
 /* ===== chụp từng tấm: nút chụp, hẹn giờ, hủy, chụp lại ===== */
 const nextIdx=()=>mine.findIndex(x=>!x);
@@ -1183,7 +1191,7 @@ function renderFilters(){$('#flt').innerHTML=FILTERS.map(f=>`<button type="butto
 function setFilter(k,silent){curFilter=k;store.set('tunia-filter',k);document.documentElement.style.setProperty('--vf',cssOf(FILTERS.find(f=>f.k===k)||FILTERS[0]));renderFilters();renderFFlt();if(!silent)send({t:'filter',k})}
 $('#flt').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!busy)setFilter(b.dataset.k)});
 function setTimer(n){tsec=n;store.set('tunia-timer',n);document.querySelectorAll('#tmr button').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.k)===n));if(typeof updShut==='function'&&$('#shTmr'))updShut()}
-function setFlip(v){flip=!!v;store.set('tunia-flip',flip?1:0);document.querySelectorAll('#mir button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.k==='1')===flip))}
+function setFlip(v){flip=!!v;store.set('tunia-flip',flip?1:0);document.documentElement.style.setProperty('--mx',flip?'-1':'1');{const b=document.getElementById('fFlip');if(b)b.setAttribute('aria-pressed',flip)}document.querySelectorAll('#mir button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.k==='1')===flip))}
 $('#mir').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!busy)setFlip(b.dataset.k==='1')});
 $('#tmr').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!busy)setTimer(Number(b.dataset.k))});
 /* ===== live (peer to peer) ===== */
@@ -1353,13 +1361,13 @@ async function goCam(){fsStep=2;$('#fS1').hidden=true;$('#fS2').hidden=false;ren
   if(!stream){$('#fLbl').textContent='…';if(!await camOn()){closeFs();$('#booth').scrollIntoView({behavior:'smooth'});return}}
   if(!fsOn)return;
   if(mine.every(Boolean)&&sc<0)place(-1);else{const i=sc<0?Math.max(0,nextIdx()):sc;place(i);setPose(()=>t('poseN')(i+1,N,t('poses')[i]))}
-  startFx();buildPal();updShut();setTimeout(()=>{try{$('#fShot').focus({preventScroll:true})}catch(e){}},60)}
+  startFx();startBlur();buildPal();updShut();setTimeout(()=>{try{$('#fShot').focus({preventScroll:true})}catch(e){}},60)}
 function fPopShot(i,src){try{const v=$('#fView').getBoundingClientRect();if(!v.width)return;const asp=mode==='both'?2.05:1,w=Math.min(v.width*.6,320),h=w/asp+20+34,el=document.createElement('div');el.className='fPop';el.innerHTML=`<img src="${src}" alt=""><i>TUNIA · ${i+1}/${N}</i>`;
   el.style.width=w+'px';const L=v.left+v.width/2-w/2,T=v.top+v.height/2-h/2;el.style.left=L+'px';el.style.top=T+'px';$('#fsb').appendChild(el);
   const tb=$('#fStrip').children[i];let fin={transform:'translate(0,40px) scale(.4)',opacity:0};if(tb){tb.classList.add('wt');const r=tb.getBoundingClientRect();if(r.width)fin={transform:`translate(${r.left+r.width/2-(L+w/2)}px,${r.top+r.height/2-(T+h/2)}px) scale(${(r.width/w).toFixed(3)}) rotate(0deg)`,opacity:.6}}
   const an=el.animate([{transform:'scale(.35) rotate(6deg)',opacity:0},{transform:'scale(1.07) rotate(-4deg)',opacity:1,offset:.2},{transform:'scale(1) rotate(-3deg)',opacity:1,offset:.3},{transform:'scale(1) rotate(-3deg)',opacity:1,offset:.68},fin],{duration:1650,easing:'cubic-bezier(.3,.7,.3,1)',fill:'forwards'});
   const end=()=>{el.remove();if(tb)tb.classList.remove('wt')};an.onfinish=end;setTimeout(end,2200)}catch(e){}}
-function closeFs(fromPop){document.querySelectorAll('.fPop').forEach(e=>e.remove());if(!fsOn)return;fsOn=false;fSelI=-1;document.body.classList.remove('fs');$('#fsb').classList.remove('on');$('#fCd').textContent='';fMsg('');
+function closeFs(fromPop){document.querySelectorAll('.fPop').forEach(e=>e.remove());if(!fsOn)return;fsOn=false;fSelI=-1;setBl(false);document.body.classList.remove('fs');$('#fsb').classList.remove('on');$('#fCd').textContent='';fMsg('');
   if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});
   if(!fromPop){try{if(history.state&&history.state.tfs)history.back()}catch(e){}}
   if(stream)place(sc);updShut()}
@@ -1370,7 +1378,7 @@ $('#fShot').onclick=()=>{if(busy){cancelShot();return}onShutter()};
 $('#fTm').onclick=()=>{if(busy)return;const L=[0,3,5,10];setTimer(L[(L.indexOf(tsec)+1)%L.length])};
 $('#fSnd').onclick=()=>{sndOn=!sndOn;store.set('tunia-snd',sndOn?1:0);renderSnd()};
 $('#fStrip').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy||!stream)return;const j=+b.dataset.i;place(j);setPose(()=>t('poseN')(j+1,N,t('poses')[j]));fMsg('');updShut()});
-function renderFFlt(){const f=$('#fFlt');if(!f)return;f.innerHTML=FILTERS.map(x=>`<button type="button" data-k="${x.k}" aria-pressed="${x.k===curFilter}">${esc(t('fl_'+x.k))}</button>`).join('');renderFxUi()}
+function renderFFlt(){const f=$('#fFlt');if(!f)return;f.innerHTML=FILTERS.map(x=>`<button type="button" data-k="${x.k}" aria-pressed="${x.k===curFilter}">${esc(t('fl_'+x.k))}</button>`).join('');renderFxUi();renderBlB()}
 /* ---------- hiệu ứng + nhãn dán trên camera ---------- */
 var fx=Object.assign({snow:true,lights:false,bokeh:false,spark:false,vint:false},store.get('tunia-fx')||{}),onK=store.get('tunia-on')||'flash',fItems=[],fSelI=-1,fRaf2=0,fLast=0,fDrag=null,fFxT=0,fPalDone='';
 const FXN=[['snow','❄','fxSnow'],['lights','✦','fxLights'],['bokeh','●','fxBokeh'],['spark','✧','fxSpark'],['vint','▣','fxFilm']];
@@ -1450,6 +1458,33 @@ function startFx(){if(!fRaf2){fLast=performance.now();fRaf2=requestAnimationFram
  const up=()=>{fDrag=null;cv.classList.remove('drag')};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up)}
 document.addEventListener('keydown',e=>{if(fsOn&&fSelI>=0&&(e.key==='Delete'||e.key==='Backspace')&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){fItems.splice(fSelI,1);fSelI=-1;updSelUi()}})
 $('#fFlt').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!busy)setFilter(b.dataset.k)});
+/* ===== làm mờ nền (tách người bằng MediaPipe, dự phòng khung oval) + lật realtime ===== */
+var blurLvl=[0,1,2,3].includes(store.get('tunia-blur'))?store.get('tunia-blur'):0,blurLast=blurLvl||2,seg=null,segState='',blurRaf=0,blurBusy=false,bsm=null,bpc=null,softMask=null;
+const BLK=[0,8,14,24];
+function blurShown(){return fsOn&&blurLvl>0&&$('#fView').classList.contains('bl')&&$('#vBlur').width>0}
+function setBl(on){$('#fView').classList.toggle('bl',!!on)}
+function softM(w,h){if(softMask&&softMask.width===w&&softMask.height===h)return softMask;const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.translate(w/2,h*.56);x.scale(w*.36,h*.54);const g=x.createRadialGradient(0,0,.5,0,0,1);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(-1.2,-1.2,2.4,2.4);softMask=c;return c}
+function paintBlur(mask){const w=vMe.videoWidth,h=vMe.videoHeight;if(!w||!h||!blurLvl)return;const cv=$('#vBlur');if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+  const k=BLK[blurLvl]||14,sw=Math.max(8,Math.round(w/k)),sh=Math.max(8,Math.round(h/k));
+  if(!bsm)bsm=document.createElement('canvas');if(bsm.width!==sw||bsm.height!==sh){bsm.width=sw;bsm.height=sh}
+  bsm.getContext('2d').drawImage(vMe,0,0,sw,sh);
+  if(!bpc)bpc=document.createElement('canvas');if(bpc.width!==w||bpc.height!==h){bpc.width=w;bpc.height=h}
+  const px=bpc.getContext('2d');px.globalCompositeOperation='source-over';px.clearRect(0,0,w,h);px.drawImage(mask||softM(w,h),0,0,w,h);px.globalCompositeOperation='source-in';px.drawImage(vMe,0,0,w,h);
+  const x=cv.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.clearRect(0,0,w,h);x.drawImage(bsm,0,0,w,h);x.drawImage(bpc,0,0);
+  if(!$('#fView').classList.contains('bl'))setBl(true)}
+function loadSeg(){if(segState)return;segState='load';const B='https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/',sc=document.createElement('script');sc.src=B+'selfie_segmentation.js';sc.crossOrigin='anonymous';
+  sc.onload=()=>{try{seg=new SelfieSegmentation({locateFile:f=>B+f});seg.setOptions({modelSelection:1});seg.onResults(r=>{if(blurLvl&&fsOn)paintBlur(r.segmentationMask)});seg.initialize().then(()=>{segState='ok'}).catch(()=>{segState='fail'})}catch(e){segState='fail'}};
+  sc.onerror=()=>{segState='fail'};document.head.appendChild(sc)}
+async function blurLoop(){if(!fsOn||fsStep!==2||!blurLvl){blurRaf=0;setBl(false);return}
+  if(vMe.readyState>=2&&vMe.videoWidth){if(segState==='ok'){if(!blurBusy){blurBusy=true;try{await seg.send({image:vMe})}catch(e){segState='fail'}blurBusy=false}}else paintBlur(null)}
+  blurRaf=requestAnimationFrame(blurLoop)}
+function startBlur(){if(blurLvl&&!blurRaf){loadSeg();blurRaf=requestAnimationFrame(blurLoop)}}
+function setBlur(n){blurLvl=n;if(n)blurLast=n;store.set('tunia-blur',n);renderBlB();if(n)startBlur();else setBl(false)}
+function renderBlB(){const f=$('#fBlB');if(f)f.innerHTML=`<span class="fLb">${esc(t('blL'))}</span>`+[0,1,2,3].map(i=>`<button type="button" data-k="${i}" aria-pressed="${i===blurLvl}">${esc(t('bl'+i))}</button>`).join('');const b=$('#fBl');if(b)b.setAttribute('aria-pressed',blurLvl>0)}
+$('#fBlB').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!busy)setBlur(+b.dataset.k)});
+$('#fBl').onclick=()=>{if(!busy)setBlur(blurLvl?0:blurLast)};
+$('#fFlip').onclick=()=>{setFlip(!flip)};
+
 function renderFs(){if(!fsOn||fsStep!==2)return;const wide=mode==='both',duo=mode==='live'&&!!rstream,fv=$('#fView'),done=sc<0&&mine.every(Boolean);
   fv.classList.toggle('wide',wide);fv.classList.toggle('duo',duo);fv.classList.toggle('r',myHalf()==='hr');
   const fs=$('#fStrip');fs.classList.toggle('wide',wide);if(fs.children.length!==N)fs.innerHTML=Array.from({length:N},(_,j)=>`<button type="button" data-i="${j}" aria-label="${j+1}"><b>${j+1}</b><img alt="" hidden></button>`).join('');
