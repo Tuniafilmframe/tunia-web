@@ -2,172 +2,264 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TUNIA · Christmas Booth</title>
-<meta name="description" content="TUNIA Film & Frame: chụp chung dải ảnh Giáng Sinh online, in tại quán ở Sài Gòn.">
+<meta name="description" content="TUNIA Film & Frame: free online Christmas photo booth for two, even miles apart. Shoot a 4-pose strip, print it in Saigon.">
+<meta name="theme-color" content="#EFEBE4">
+<meta property="og:title" content="TUNIA · Christmas Booth">
+<meta property="og:description" content="4 poses. 1 strip. 0 distance. A free online photo booth for two.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500;1,700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,700;0,800;1,500;1,700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: editorial, gọn, hơi tinh nghịch, kiểu tạp chí phong cách Âu Mỹ
-   IDEA: dải ảnh photobooth chia đôi, giấy kem trên nền olive TUNIA
-   PICTURE: ba dải ảnh thật của TUNIA xếp quạt, và dải 4 ô trong phòng chụp
-   COLOUR and TYPE: kem giấy, mực đen, olive TUNIA, đỏ Noel chỉ làm điểm nhấn; Playfair Display + Be Vietnam Pro
-   LAYOUT: nhiều khoảng trắng, đường kẻ mảnh, lưới rõ, một dải chữ chạy */
-:root{color-scheme:light;--bg:#F5F1EA;--paper:#FBF9F5;--ink:#181714;--mute:#6B675E;--line:#E1DACB;--olive:#3D4530;--olive2:#2F3625;--red:#A8322A;--gold:#C9A25B;--cream:#F1ECE1}
+/* VOICE: gọn, tự tin, hơi tinh nghịch, kiểu studio ảnh Âu Mỹ
+   IDEA: mở web là thấy ngay phòng chụp: dải ảnh giấy răng cưa chờ được lấp đầy
+   COLOUR and TYPE: giấy kem, mực đen, đỏ TUNIA làm điểm nhấn; Archivo nén cho tiêu đề, Be Vietnam Pro cho chữ thường, Dancing Script cho chữ viết tay trên ảnh
+   LAYOUT: màn đầu chia đôi (chữ + điều khiển | dải ảnh), các phần sau tối giản, đường kẻ mảnh */
+:root{color-scheme:light;--bg:#EFEBE4;--paper:#F8F5EF;--ink:#141311;--mute:#6E6A62;--line:#D9D2C5;--red:#A8322A;--olive:#3D4530;--gold:#C9A25B;--cream:#F5F1EA;
+ --disp:"Archivo","Arial Narrow",system-ui,sans-serif;--body:"Be Vietnam Pro",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1.04;letter-spacing:-.015em;text-wrap:balance;margin:0}
-h2{font-size:clamp(34px,4.6vw,56px)}
-h2 em,h1 em{font-style:italic;font-weight:500}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--disp);font-stretch:68%;font-weight:800;line-height:.98;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(40px,6vw,76px);text-transform:uppercase}
+h2 em,h3 em{font:italic 500 .82em "Playfair Display",Georgia,serif;text-transform:none;letter-spacing:0;color:var(--red)}
 p{margin:0 0 1em;max-width:58ch}
 a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
-.band{padding:clamp(64px,9vw,128px) 0}
-.kick{font-size:13px;font-weight:600;color:var(--mute);display:flex;align-items:center;gap:10px;margin-bottom:18px}
-.kick::before{content:"";width:28px;height:1px;background:currentColor}
-.lead{font-size:clamp(17px,1.5vw,19px);color:var(--mute);line-height:1.6}
-.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:24px 64px;align-items:end;margin-bottom:clamp(32px,5vw,56px)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(64px,9vw,120px) 0}
+.kick{font:600 12px/1.3 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.kick::before{content:"★";letter-spacing:0;color:var(--red);font-size:13px}
+.lead{font-size:clamp(16px,1.35vw,18px);color:var(--mute);line-height:1.6}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.75fr);gap:20px 64px;align-items:end;margin-bottom:clamp(32px,5vw,52px)}
 .head p{margin:0}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 24px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:600 15px "Be Vietnam Pro",sans-serif;cursor:pointer;text-decoration:none;transition:background .2s,color .2s,transform .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:11px 22px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 14.5px var(--body);cursor:pointer;text-decoration:none;transition:background .2s,color .2s,transform .2s}
 .btn:hover{transform:translateY(-1px)}
-.btn.ink{background:var(--ink);color:var(--bg)}
+.btn.ink{background:var(--ink);color:var(--cream)}
 .btn.red{background:var(--red);border-color:var(--red);color:#fff}
 .btn.olive{background:var(--olive);border-color:var(--olive);color:var(--cream)}
-.btn.light{border-color:rgba(241,236,225,.5);color:var(--cream)}
 .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
 .arrow::after{content:"→";font-weight:400}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 /* nav */
-nav{position:sticky;top:0;z-index:30;background:rgba(245,241,234,.86);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
-.logo{font:800 21px "Playfair Display",serif;letter-spacing:.14em;text-decoration:none;display:flex;align-items:baseline;gap:8px}
-.logo small{font:italic 500 14px "Playfair Display",serif;letter-spacing:0;color:var(--mute)}
-.links{display:flex;gap:26px;margin-left:auto;font-size:14px;font-weight:500}
+nav{position:sticky;top:0;z-index:30;background:rgba(239,235,228,.88);backdrop-filter:saturate(1.3) blur(10px);-webkit-backdrop-filter:saturate(1.3) blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;min-height:58px}
+.logo{font:800 20px var(--disp);font-stretch:100%;letter-spacing:.22em;text-decoration:none;display:flex;align-items:baseline;gap:8px}
+.logo small{font:italic 500 13px "Playfair Display",serif;letter-spacing:0;color:var(--mute)}
+.links{display:flex;gap:24px;margin-left:auto;font-size:13.5px;font-weight:500}
 .links a{text-decoration:none;color:var(--mute);padding:8px 0}.links a:hover{color:var(--ink)}
-.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
-.lang button{border:0;background:none;font:600 12px "Be Vietnam Pro",sans-serif;padding:7px 11px;border-radius:999px;cursor:pointer;color:var(--mute);min-height:32px}
-.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-nav .btn{min-height:40px;padding:8px 18px;font-size:14px}
-/* hero */
-.hero{padding:clamp(48px,7vw,96px) 0 clamp(40px,6vw,72px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center}
-.hero h1{font-size:clamp(46px,7vw,92px);margin-bottom:28px}
-.hero h1 em{color:var(--red)}
-.hero .lead{margin-bottom:32px}
-.acts{display:flex;gap:12px;flex-wrap:wrap}
-.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:44px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
-.facts b{display:block;font:700 24px "Playfair Display",serif;color:var(--ink)}
-.fan{position:relative;aspect-ratio:1/1.02;max-width:540px;width:100%;justify-self:center}
-.fan img{position:absolute;bottom:4%;width:29%;height:auto;background:#fff;padding:6px;box-shadow:0 24px 40px -18px rgba(24,23,20,.45);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.fan img:nth-child(1){left:8%;transform:rotate(-9deg)}
-.fan img:nth-child(2){left:36%;bottom:9%;transform:rotate(1deg);z-index:2}
-.fan img:nth-child(3){left:63%;transform:rotate(8deg)}
-.fan:hover img:nth-child(1){transform:rotate(-13deg) translateX(-10px)}.fan:hover img:nth-child(3){transform:rotate(12deg) translateX(10px)}
-.sticker{position:absolute;right:2%;top:4%;z-index:3;width:clamp(96px,11vw,128px);aspect-ratio:1;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;text-align:center;transform:rotate(12deg);font:700 13px/1.25 "Be Vietnam Pro",sans-serif;padding:12px}
-.sticker b{display:block;font:italic 700 30px/1 "Playfair Display",serif}
-/* marquee */
-.marq{background:var(--ink);color:var(--cream);overflow:hidden;white-space:nowrap;padding:14px 0;font:italic 500 18px "Playfair Display",serif}
-.marq div{display:inline-flex;gap:40px;padding-right:40px;animation:mq 36s linear infinite}
-.marq span::after{content:"✦";margin-left:40px;color:var(--gold);font-style:normal;font-size:13px}
-@keyframes mq{to{transform:translateX(-100%)}}
-@media(prefers-reduced-motion:reduce){.marq div{animation:none}html{scroll-behavior:auto}.fan img{transition:none}}
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
-.step{padding:22px 22px 0 0}
-.step+.step{padding-left:22px;border-left:1px solid var(--line)}
-.step i{font:italic 500 15px "Playfair Display",serif;color:var(--red)}
-.step b{display:block;font:700 21px/1.2 "Playfair Display",serif;margin:6px 0 8px}
-.step span{color:var(--mute);font-size:15px}
-/* booth */
-.dk{background:var(--olive);color:var(--cream)}
-.dk .kick,.dk .lead{color:#C9C4AF}
-.bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,390px);gap:28px clamp(40px,7vw,110px);align-items:start}
-.bL{display:grid;gap:26px;align-content:start}
-.bL h2{color:#fff;font-size:clamp(40px,5.4vw,68px)}
-.bL h2 em{color:var(--gold)}
-.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid rgba(241,236,225,.28);border-radius:16px;padding:4px;gap:4px}
-.tab{border:0;border-radius:12px;background:transparent;color:var(--cream);text-align:left;padding:12px 14px;cursor:pointer;font:600 14px/1.3 "Be Vietnam Pro",sans-serif;min-height:64px}
-.tab small{display:block;font-weight:400;font-size:12.5px;color:#B9B49F;margin-top:3px}
-.tab[aria-pressed=true]{background:var(--cream);color:var(--ink)}.tab[aria-pressed=true] small{color:var(--mute)}
+.hhpill{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font:600 12px var(--body);background:var(--red);color:#fff;border-radius:999px;padding:6px 12px;white-space:nowrap}
+.hhpill::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;margin-left:auto}
+.links~.lang{margin-left:0}
+.lang button{border:0;background:none;font:600 12px var(--body);padding:6px 10px;border-radius:999px;cursor:pointer;color:var(--mute);min-height:30px}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+
+/* ===== HERO = BOOTH ===== */
+.booth{padding:clamp(28px,4vw,56px) 0 120px;position:relative}
+.bgrid{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"txt strip" "ctl strip";gap:0 clamp(32px,6vw,96px);align-items:start}
+.bTxt{grid-area:txt}.bCtl{grid-area:ctl;display:grid;gap:20px;align-content:start;margin-top:26px}.bR{grid-area:strip;position:sticky;top:76px;--sw:min(400px,calc((100svh - 300px)/2.12))}
+.bTxt h1{font-size:clamp(60px,8vw,124px);font-stretch:62%;font-weight:900;line-height:.9;text-transform:uppercase;letter-spacing:-.005em;margin:0 0 20px}
+.bTxt h1 em{font-style:normal;color:var(--red)}
+html[lang=vi] .bTxt h1{line-height:1.04}
+.bTxt h1 i{font-style:normal;display:block}
+.bTxt .lead{margin:0;max-width:44ch}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:16px;padding:4px;gap:4px;background:var(--paper)}
+.tab{border:0;border-radius:12px;background:transparent;color:var(--ink);text-align:left;padding:10px 12px;cursor:pointer;font:600 13.5px/1.25 var(--body);min-height:60px}
+.tab small{display:block;font-weight:400;font-size:12px;color:var(--mute);margin-top:3px}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--cream)}.tab[aria-pressed=true] small{color:#BDB7A8}
+.panel{display:grid;gap:12px;padding:14px 16px;border:1.5px dashed var(--line);border-radius:16px;background:rgba(248,245,239,.6)}
 .imp{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.imp .btn{position:relative;overflow:hidden;background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.imp .btn{position:relative;overflow:hidden}
 .imp input{position:absolute;inset:0;opacity:0;cursor:pointer}
-.imp span.note{font-size:13px;color:#C9C4AF}
-.live{display:grid;gap:12px;padding:16px;border:1px dashed rgba(241,236,225,.35);border-radius:16px}
-.live[hidden]{display:none}
+.note{font-size:13px;color:var(--mute);margin:0}.note.ok{color:#2F6B2A;font-weight:600}
 .lrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.live .btn{background:var(--cream);color:var(--ink);border-color:var(--cream)}
-.live .lor{font-size:13px;color:#C9C4AF}
-.live input{width:112px;text-transform:uppercase;letter-spacing:.18em;text-align:center}
-.lbox{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px;color:#F3DDB0}
-.lbox b{font:800 26px "Playfair Display",serif;letter-spacing:.18em;color:#fff}
-.live .note{margin:0;font-size:13.5px;color:#C9C4AF}.live .note.ok{color:#CFE7B8}
-.opts{display:grid;gap:12px}
-.orow{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;font-size:13px;color:#C9C4AF}
-.orow>span{min-width:62px}
+.lor{font-size:13px;color:var(--mute)}
+.panel input#lCode{width:118px;text-transform:uppercase;letter-spacing:.18em;text-align:center;font:600 16px var(--body);border:1.5px solid var(--ink);border-radius:999px;padding:9px 12px;background:#fff;min-height:46px}
+.lbox{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px;color:var(--mute)}
+.lbox b{font:900 30px var(--disp);font-stretch:75%;letter-spacing:.16em;color:var(--ink)}
+.go{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.start{min-height:58px;padding:14px 34px;border:0;border-radius:999px;background:var(--ink);color:var(--cream);font:800 17px var(--disp);font-stretch:85%;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;display:inline-flex;gap:12px;align-items:center;box-shadow:0 14px 30px -16px rgba(0,0,0,.55);transition:transform .15s}
+.start:hover{transform:translateY(-2px)}.start:disabled{opacity:.55;cursor:not-allowed}
+.start span[aria-hidden]{color:#E86A5F}
+.status{font-size:14px;color:var(--mute);margin:0}.status.ok{color:#2F6B2A}
+.lbl{font:600 11.5px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 8px;display:flex;justify-content:space-between;gap:10px}
+.lbl small{letter-spacing:0;text-transform:none;font-weight:400}
+/* style carousel */
+.styles{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:thin}
+.styles button{flex:none;scroll-snap-align:start;width:84px;border:0;background:none;padding:0;cursor:pointer;text-align:center;font:600 12px/1.25 var(--body);color:var(--mute)}
+.styles img{display:block;width:84px;height:104px;object-fit:cover;border-radius:12px;border:2px solid transparent;margin-bottom:6px;transition:transform .2s}
+.styles button:hover img{transform:translateY(-2px)}
+.styles button[aria-pressed=true]{color:var(--ink)}.styles button[aria-pressed=true] img{border-color:var(--ink);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+.row2{display:flex;gap:18px 28px;flex-wrap:wrap;align-items:flex-start}
 .chp{display:flex;gap:6px;flex-wrap:wrap}
-.chp button{border:1px solid rgba(241,236,225,.35);background:transparent;color:var(--cream);border-radius:999px;padding:6px 13px;min-height:34px;font:500 13px "Be Vietnam Pro",sans-serif;cursor:pointer}
-.chp button[aria-pressed=true]{background:var(--cream);color:var(--ink);border-color:var(--cream)}
-.h video{filter:var(--vf,none)}.h video.rem{filter:var(--vfr,none)}
-.go{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.start{min-height:58px;padding:14px 38px;border:0;border-radius:999px;background:var(--red);color:#fff;font:700 15px "Be Vietnam Pro",sans-serif;letter-spacing:.12em;cursor:pointer;display:inline-flex;gap:10px;align-items:center;box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}
-.start:disabled{opacity:.55;cursor:not-allowed}
-.status{font-size:14px;color:#C9C4AF;margin:0}.status.ok{color:#CFE7B8}
-.names{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding-top:22px;border-top:1px solid rgba(241,236,225,.18)}
-.dk label{font-size:12.5px;font-weight:500;color:#C9C4AF;display:grid;gap:6px}
-.dk input{background:transparent;border:0;border-bottom:1px solid rgba(241,236,225,.35);border-radius:0;color:#fff;padding:8px 0;min-height:40px;font:16px "Be Vietnam Pro",sans-serif}
-.dk input::placeholder{color:rgba(241,236,225,.35)}
-.dk details{font-size:14px;color:#C9C4AF}.dk summary{cursor:pointer;font-weight:600;color:var(--cream)}
-.dk details label{margin-top:10px}
-.dk input[type=file]{border:0;font-size:14px}
-.bR{position:sticky;top:88px}
-.pose{min-height:2.6em;margin:0 auto 14px;max-width:390px;text-align:center;font:italic 500 20px/1.3 "Playfair Display",serif;color:#F3DDB0}
-.paper{position:relative;padding:15px;width:100%;max-width:390px;margin:0 auto}
-.paper::before{content:"";position:absolute;inset:0;background:#F8F3E7;filter:url(#rough);box-shadow:0 34px 60px -24px rgba(0,0,0,.65)}
+.chp button{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 13px;min-height:36px;font:500 13px var(--body);cursor:pointer}
+.chp button[aria-pressed=true]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.more{font-size:13.5px;color:var(--mute)}
+.more summary{cursor:pointer;font-weight:600;color:var(--ink);list-style:none;display:inline-flex;gap:8px;align-items:center}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"+";font-weight:400}.more[open] summary::after{content:"–"}
+.more .in2{display:grid;gap:12px;margin-top:12px}
+.more input[type=file]{font-size:13px}
+/* the strip */
+.pose{margin:0 auto 12px;text-align:center;max-width:var(--sw)}
+.pose b{display:block;font:800 13px var(--disp);font-stretch:90%;letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+.pose span{display:block;min-height:2.6em;font:italic 500 18px/1.3 "Playfair Display",serif;color:var(--ink)}
+.paper{position:relative;padding:14px;width:calc(var(--sw) + 28px);max-width:100%;margin:0 auto}
+@supports not (height:100svh){.bR{--sw:min(400px,calc((100vh - 300px)/2.12))}}
+.lbl small{display:none}
+.paper::before{content:"";position:absolute;inset:0;background:#FBF8F1;filter:url(#rough);box-shadow:0 30px 60px -28px rgba(20,19,17,.55)}
 .strip{position:relative;z-index:1;display:grid;gap:7px}
-.slot{position:relative;aspect-ratio:2/1;background:#141210;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;scroll-margin:120px}
-.slot::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(255,255,255,.26);z-index:3}
+.slot{position:relative;aspect-ratio:2/1;background:#151412;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;scroll-margin:120px}
+.slot::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(255,255,255,.22);z-index:3}
 .strip.solo .slot{grid-template-columns:1fr}.strip.solo .slot::after,.strip.solo .hr{display:none}
-.slot.first::before{content:"";position:absolute;left:50%;top:50%;width:32px;height:29px;transform:translate(-50%,-50%);z-index:4;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 20C4 14 2 9 2 6.5A4.5 4.5 0 0 1 12 5a4.5 4.5 0 0 1 10 1.5C22 9 20 14 12 20z' fill='none' stroke='white' stroke-width='1.6' stroke-dasharray='3 2.2'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
+.slot.first::before{content:"";position:absolute;left:50%;top:50%;width:34px;height:31px;transform:translate(-50%,-50%);z-index:4;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 20C4 14 2 9 2 6.5A4.5 4.5 0 0 1 12 5a4.5 4.5 0 0 1 10 1.5C22 9 20 14 12 20z' fill='none' stroke='white' stroke-width='1.6' stroke-dasharray='3 2.2'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
 .strip.solo .slot.first::before{display:none}
-.slot.live{box-shadow:inset 0 0 0 3px var(--gold)}
+.slot.live{box-shadow:inset 0 0 0 3px var(--red)}
 .h{position:relative;overflow:hidden}
 .h video,.h img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.h video{z-index:1;transform:scaleX(-1)}.h video.rem{transform:none}.h img{z-index:2}
-.ph{position:absolute;inset:10%;z-index:0;display:none;place-items:center;text-align:center;border:1px dashed rgba(255,255,255,.36);font:600 11.5px/1.3 "Be Vietnam Pro",sans-serif;color:#E9E2D0;padding:4px}
+.h video{z-index:1;transform:scaleX(-1);filter:var(--vf,none)}.h video.rem{transform:none;filter:var(--vfr,none)}.h img{z-index:2}
+.ph{position:absolute;inset:10%;z-index:0;display:none;place-items:center;text-align:center;border:1px dashed rgba(255,255,255,.4);font:600 11.5px/1.3 var(--body);color:#E9E2D0;padding:4px}
 .strip[data-my=l] .slot.first .hr .ph,.strip[data-my=r] .slot.first .hl .ph{display:grid}
-.cd{position:absolute;inset:0;z-index:4;display:grid;place-items:center;font:800 62px "Playfair Display",serif;color:#fff;text-shadow:0 4px 22px rgba(0,0,0,.6);pointer-events:none}
+.cd{position:absolute;inset:0;z-index:4;display:grid;place-items:center;font:900 72px var(--disp);font-stretch:70%;color:#fff;text-shadow:0 4px 22px rgba(0,0,0,.6);pointer-events:none;animation:pop .9s ease-out infinite}
+@keyframes pop{from{transform:scale(1.25);opacity:.4}30%{transform:scale(1);opacity:1}}
+.ptag{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:baseline;padding:10px 2px 0;font:800 12px var(--disp);font-stretch:90%;letter-spacing:.24em;color:var(--ink)}
+.ptag i{font:700 20px "Dancing Script",cursive;letter-spacing:0;color:var(--red)}
 .flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:60;transition:opacity .3s}
 .hold{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
-.result{background:var(--paper);color:var(--ink);border-radius:24px;padding:clamp(20px,4vw,48px);margin-top:56px;display:none;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+/* live stage */
+.stage{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:6px;border-radius:16px;overflow:hidden;background:#151412}
+.stage.g .sv:first-child{order:2}
+.sv{position:relative;aspect-ratio:3/4;background:#1d1b17}
+.sv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sv.me video{transform:scaleX(-1);filter:var(--vf,none)}.sv.ot video{filter:var(--vfr,none)}
+.sv span{position:absolute;left:8px;bottom:8px;background:rgba(20,19,17,.72);color:#F5F1EA;border-radius:999px;padding:4px 11px;font:600 12.5px var(--body)}
+.sv .wt{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#C9C4AF;font:italic 500 14px "Playfair Display",serif;padding:10px}
+.scd{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font:900 120px var(--disp);font-stretch:70%;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+/* floating shutter */
+.shut{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translate(-50%,160%);z-index:900;display:flex;align-items:center;gap:14px;padding:9px 18px 9px 12px;background:rgba(20,19,17,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:999px;box-shadow:0 10px 40px rgba(0,0,0,.4);transition:transform .35s ease;max-width:calc(100vw - 20px);color:#F5F1EA}
+.shut.on{transform:translate(-50%,0)}
+body.adm .shut{bottom:70px}
+.sb{flex:none;width:70px;height:70px;border-radius:50%;border:4px solid #F5F1EA;background:var(--red);cursor:pointer;box-shadow:0 0 0 4px rgba(168,50,42,.4);transition:transform .1s,background .2s;position:relative}
+.sb:active{transform:scale(.9)}.sb:disabled{opacity:.45;cursor:default}
+.sb[data-s=done]{background:#3D4530;box-shadow:0 0 0 4px rgba(61,69,48,.55)}
+.sb[data-s=wait]{background:#6b665c;box-shadow:none}
+.sb::after{content:"";position:absolute;inset:14px;border-radius:50%;background:rgba(255,255,255,.22)}
+.sb[data-s=done]::after,.sb[data-s=wait]::after{display:none}
+.si{display:grid;gap:3px;min-width:0;max-width:230px}
+.si b{font:800 15px var(--disp);font-stretch:85%;letter-spacing:.08em;text-transform:uppercase;color:#F3DDB0}
+.si span{font:italic 500 13.5px/1.25 "Playfair Display",serif;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.si small{font-size:11.5px;color:#BDB7A8}
+.shut .sx,.shut .st{flex:none;border:1px solid rgba(241,236,225,.4);background:transparent;color:inherit;border-radius:999px;padding:8px 13px;min-height:38px;font:500 13px var(--body);cursor:pointer;white-space:nowrap}
+.shut .sx{background:#F5F1EA;color:#141311;border-color:#F5F1EA;font-weight:700}
+@media(max-width:560px){.si small{display:none}.si{max-width:130px}.sb{width:62px;height:62px}.shut{gap:9px;padding:8px 12px 8px 9px}}
+.strip .slot{cursor:default}.strip.can .slot.got{cursor:pointer}
+.slot.got:hover::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.12);z-index:5;pointer-events:none}
+
+/* ===== FINAL TOUCHES ===== */
+.result{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,4vw,48px);margin-top:clamp(40px,5vw,64px);display:none;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
 .result.show{display:grid}
-.result canvas{width:100%;height:auto;display:block;box-shadow:0 28px 48px -26px rgba(0,0,0,.6)}
-.result h3{font-size:clamp(30px,3.4vw,42px);margin-bottom:12px}
+.machine{position:relative;max-width:340px;margin:0 auto;width:100%}
+.mBody{position:relative;margin:0 -14px;height:104px;border-radius:22px 22px 10px 10px;background:linear-gradient(180deg,#B83A30,#97291F);box-shadow:inset 0 -10px 0 rgba(0,0,0,.18),0 10px 24px -12px rgba(0,0,0,.5);color:#F8E7C9;text-align:center;z-index:2}
+.mSign{padding-top:12px;font:900 22px var(--disp);font-stretch:80%;letter-spacing:.06em}
+.mBulbs{display:flex;justify-content:center;gap:9px;margin:6px 0 4px}
+.mBulbs i{width:7px;height:7px;border-radius:50%;background:#F3D27A;box-shadow:0 0 6px #F3D27A;opacity:.55}
+.machine.printing .mBulbs i{animation:bulb .9s steps(1) infinite}
+.machine.printing .mBulbs i:nth-child(2n){animation-delay:.45s}
+@keyframes bulb{50%{opacity:1}}
+.mLbl{font:600 10px var(--body);letter-spacing:.22em;text-transform:uppercase;opacity:.8}
+.mSlot{position:absolute;left:5%;right:5%;bottom:10px;height:12px;border-radius:6px;background:#1a1311;box-shadow:inset 0 3px 4px rgba(0,0,0,.7)}
+.machine.printing .mBody{animation:buzz .07s linear 30 alternate}
+@keyframes buzz{from{transform:translateX(-.8px)}to{transform:translateX(.8px)}}
+.mOut{position:relative;margin-top:-14px;overflow:hidden;padding:0 0 34px;z-index:1}
+.pw{padding:0 2px}
+.machine.printing canvas{animation:emerge 2.2s cubic-bezier(.4,.05,.3,1) both}
+.machine.printing .pw{animation:drop .75s cubic-bezier(.3,1.5,.55,1) 2.2s both}
+@keyframes emerge{0%{transform:translateY(-101%)}18%{transform:translateY(-86%)}22%{transform:translateY(-84%)}100%{transform:none}}
+@keyframes drop{0%{transform:none}40%{transform:translateY(26px) rotate(-2.4deg)}75%{transform:translateY(14px) rotate(.8deg)}100%{transform:translateY(18px)}}
+@media(prefers-reduced-motion:reduce){.machine.printing canvas,.machine.printing .pw,.machine.printing .mBody,.machine.printing .mBulbs i{animation:none}}
+.result canvas{width:100%;height:auto;display:block;box-shadow:0 26px 44px -26px rgba(0,0,0,.6);touch-action:auto}
+.result.stkmode canvas{touch-action:none;cursor:grab;outline:2px dashed rgba(168,50,42,.5);outline-offset:4px}
+.snd{position:absolute;top:10px;right:-4px;z-index:3;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.25);color:#fff;font-size:15px;cursor:pointer}
+.mHint{text-align:center;font-size:12.5px;color:var(--mute);margin:0 auto}
+.etabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1.5px solid var(--ink);margin:22px 0 0;scrollbar-width:none}
+.etabs::-webkit-scrollbar{display:none}
+.etabs button{flex:none;border:0;background:none;padding:10px 12px;font:700 13.5px var(--body);color:var(--mute);cursor:pointer;border-radius:10px 10px 0 0}
+.etabs button[aria-selected=true]{background:var(--ink);color:var(--cream)}
+.epan{display:grid;gap:16px;padding:18px 0 20px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.fl{display:grid;margin-top:8px}
+.epan input[type=text],.epan input:not([type]){font:16px var(--body);color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid var(--ink);border-radius:0;padding:8px 0;min-height:42px;width:100%}
+.epan label{display:grid;gap:4px;font:600 12px var(--body);color:var(--mute)}
+.stkPal{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px}
+.stkPal button{aspect-ratio:1;border:1.5px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;padding:6px;transition:transform .15s}
+.stkPal button:hover{transform:translateY(-2px) rotate(-4deg);border-color:var(--ink)}
+.stkPal button.dk{background:#3D4530;border-color:#3D4530}
+.stkPal img{width:100%;height:100%;object-fit:contain;display:block}
+.stkCtl .btn{min-height:40px;padding:8px 16px}
+.lnk{border:0;background:none;padding:6px 0;font:600 13.5px var(--body);color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;justify-self:start}
+.rng{grid-template-columns:110px 1fr;align-items:center}
+.rng input{width:100%;accent-color:var(--red)}
+.swatch .pat.caro{background:repeating-linear-gradient(0deg,rgba(168,50,42,.55) 0 6px,transparent 6px 12px),repeating-linear-gradient(90deg,rgba(168,50,42,.55) 0 6px,#F6EEE6 6px 12px)}
+.swatch .pat.beo{background:radial-gradient(circle at 30% 35%,#3A2416 0 3px,transparent 3.5px),radial-gradient(circle at 70% 60%,#3A2416 0 3px,transparent 3.5px),radial-gradient(circle at 45% 80%,#3A2416 0 2.5px,transparent 3px),#D4A56A}
+.lays button{display:grid;text-align:left;border-radius:14px;padding:10px 16px;min-height:56px}
+.lays small{font-weight:400;font-size:12px;opacity:.75}
+.acts .btn{flex:1 1 auto}
+.ups{display:flex;gap:16px;align-items:flex-start;margin-top:8px;padding:18px;border-radius:20px;background:#FBF1E6;border:1px solid #EBD3BD}
+.upsI{flex:none;width:58px;height:58px;border-radius:16px;background:var(--red);color:#fff;display:grid;place-items:center}
+.upsT b{display:block;font:800 22px/1.1 var(--disp);font-stretch:80%;text-transform:uppercase;margin-bottom:6px}
+.upsT p{font-size:14px;margin:0 0 12px;color:#5b4d40}
+.upsT .lnk{color:var(--mute);font-weight:500}
+.upMini{margin-top:10px;color:var(--red)}
+.toast{position:fixed;right:16px;bottom:110px;z-index:950;display:flex;align-items:center;gap:10px;max-width:min(420px,calc(100vw - 32px));padding:12px 12px 12px 16px;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 40px -12px rgba(0,0,0,.35);font-size:14px;transform:translateY(20px);opacity:0;pointer-events:none;transition:.3s}
+.toast.on{transform:none;opacity:1;pointer-events:auto}
+.toast .lnk{color:var(--red);white-space:nowrap}
+.toast .tx{border:0;background:none;font-size:20px;cursor:pointer;color:var(--mute);padding:0 4px}
+#bookForm.hl{animation:hl 1.6s ease-out}
+@keyframes hl{0%{box-shadow:0 0 0 0 rgba(168,50,42,.5)}100%{box-shadow:0 0 0 24px rgba(168,50,42,0)}}
+.result h3{font-size:clamp(36px,4.4vw,58px);text-transform:uppercase;margin-bottom:10px}
 .result p{color:var(--mute)}
-.swatch{display:flex;gap:10px;margin:8px 0 26px}
-.swatch button{width:44px;height:44px;border-radius:50%;border:3px solid var(--paper);box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.ft{display:grid;gap:18px;margin:22px 0 24px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ft label{display:grid;gap:4px;font:600 12px var(--body);color:var(--mute)}
+.ft input[type=text],.ft input:not([type]){font:16px var(--body);color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid var(--ink);border-radius:0;padding:8px 0;min-height:42px;width:100%}
+.names{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.swatch{display:flex;gap:10px;flex-wrap:wrap}
+.swatch button{width:40px;height:40px;border-radius:50%;border:3px solid var(--paper);box-shadow:0 0 0 1px var(--line);cursor:pointer}
 .swatch button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.tg{display:flex;gap:8px;flex-wrap:wrap}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .small{font-size:13px;color:var(--mute);margin-top:16px}
+
+/* marquee */
+.marq{background:var(--ink);color:var(--cream);overflow:hidden;white-space:nowrap;padding:13px 0;font:800 17px var(--disp);font-stretch:80%;letter-spacing:.14em;text-transform:uppercase}
+.marq div{display:inline-flex;gap:36px;padding-right:36px;animation:mq 40s linear infinite}
+.marq span::after{content:"★";margin-left:36px;color:var(--red)}
+@keyframes mq{to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.marq div,.hhpill::before,.cd{animation:none}html{scroll-behavior:auto}}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1.5px solid var(--ink)}
+.step{padding:22px 22px 0 0}
+.step+.step{padding-left:22px;border-left:1px solid var(--line)}
+.step i{font:900 44px var(--disp);font-stretch:62%;font-style:normal;color:var(--red);line-height:1}
+.step b{display:block;font:800 22px/1.1 var(--disp);font-stretch:75%;text-transform:uppercase;margin:10px 0 8px}
+.step span{color:var(--mute);font-size:14.5px}
 /* frames */
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px}
-.chip{min-height:42px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 14px "Be Vietnam Pro",sans-serif;cursor:pointer}
+.chip{min-height:40px;padding:8px 17px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:500 14px var(--body);cursor:pointer}
 .chip:hover{border-color:var(--ink)}
-.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--cream)}
 .setview{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(28px,4vw,64px);align-items:start}
-.sheet{position:sticky;top:96px}
+.sheet{position:sticky;top:90px}
 .sheet .card .pic{aspect-ratio:2480/3508;padding:0;background:#fff}
 .sheet p{font-size:13px;color:var(--mute);margin-top:10px}
 .setTop{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline;padding-bottom:16px;margin-bottom:24px;border-bottom:1px solid var(--line)}
-.setTop h3{font-size:30px}.setTop span{font-size:14px;color:var(--mute)}
+.setTop h3{font-size:34px;text-transform:uppercase}.setTop span{font-size:14px;color:var(--mute)}
 .setInfo{color:var(--mute);margin:-8px 0 24px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:28px 20px}
 .card{border:0;padding:0;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit;display:block;width:100%}
-.card .pic{background:var(--paper);border:1px solid var(--line);aspect-ratio:3/4;display:grid;place-items:center;padding:14px;overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
-.card:hover .pic{transform:translateY(-4px);box-shadow:0 20px 34px -24px rgba(24,23,20,.5)}
+.card .pic{background:var(--paper);border:1px solid var(--line);aspect-ratio:3/4;display:grid;place-items:center;padding:14px;overflow:hidden;border-radius:4px;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.card:hover .pic{transform:translateY(-4px);box-shadow:0 20px 34px -24px rgba(20,19,17,.5)}
 .card .pic img,.card .pic svg{max-width:100%;max-height:100%;width:auto;height:auto;display:block}
 .card b{display:block;margin-top:12px;font-size:14px;font-weight:600}
 .card span{display:block;font-size:13px;color:var(--mute)}
@@ -180,8 +272,9 @@ nav .btn{min-height:40px;padding:8px 18px;font-size:14px}
 /* happy hour */
 .hh{background:var(--red);color:#fff}
 .hh .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px 64px;align-items:end}
-.hh h2{font-size:clamp(52px,8vw,112px);line-height:.95;color:#fff}
+.hh h2{font-size:clamp(64px,11vw,160px);line-height:.88;color:#fff}
 .hh h2 em{color:#F6D7A7}
+.hh .kick,.hh .kick::before{color:#F6DCD7}
 .hh .lead{color:#F6DCD7}
 .when{border-top:1px solid rgba(255,255,255,.35)}
 .when div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.35);font-size:15px}
@@ -190,234 +283,230 @@ nav .btn{min-height:40px;padding:8px 18px;font-size:14px}
 .book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
 .book form{display:grid;gap:22px}
 .book label{font-size:13px;font-weight:600;display:grid;gap:4px;color:var(--mute)}
-.book input,.book select{font:16px "Be Vietnam Pro",sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:10px 0;min-height:46px;width:100%}
+.book input,.book select{font:16px var(--body);color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid var(--ink);border-radius:0;padding:10px 0;min-height:46px;width:100%}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.attach{display:flex;gap:14px;align-items:center;padding:14px;border:1px dashed var(--line);border-radius:14px;font-size:14px;color:var(--mute)}
+.attach{display:flex;gap:14px;align-items:center;padding:14px;border:1.5px dashed var(--line);border-radius:14px;font-size:14px;color:var(--mute)}
 .attach img{width:46px;height:auto}
 .hint{font-size:13px;color:var(--mute);margin:0}
 .hint.hot{color:var(--red);font-weight:600}
 .ticket{display:none;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:28px}
 .ticket.show{display:block}
-.ticket .code{font:700 34px "Playfair Display",serif;letter-spacing:.06em;margin:4px 0 16px}
+.ticket .code{font:900 40px var(--disp);font-stretch:75%;letter-spacing:.08em;margin:4px 0 16px}
 .ticket dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0 0 20px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .ticket dt{color:var(--mute);font-size:14px}.ticket dd{margin:0;font-weight:500}
-.side h3{font-size:24px;margin-bottom:10px}.side p{color:var(--mute)}
+.side h3{font-size:28px;text-transform:uppercase;margin-bottom:10px}.side p{color:var(--mute)}
+.dnote{margin:2px 0 0;padding:12px 14px;border-radius:12px;background:#FFF4D6;border:1px solid #E3C77A;color:#5a4410;font-size:13.5px;line-height:1.5}
+.dnote b{color:#7a2a12}
+.tkSteps{display:grid;gap:14px;margin:4px 0 6px}
+.tkStp{display:grid;grid-template-columns:34px 1fr;gap:4px 12px;align-items:start}
+.tkStp>b{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--cream);display:grid;place-items:center;font:700 14px var(--body)}
+.tkStp>span{font-weight:600;font-size:15px;padding-top:4px}
+.tkStp .tkAct{grid-column:2}
+.tkSoc{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
+.tkIc{display:flex;align-items:center;gap:12px;padding:9px 18px 9px 9px;border-radius:16px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);text-decoration:none;font:700 15px var(--body);transition:transform .15s}
+.tkIc:hover{transform:translateY(-2px)}
+.tkIc i{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;color:#fff;font:800 14px var(--body);font-style:normal}
+.tkIc.z i{background:#0068FF}.tkIc.g i{background:linear-gradient(45deg,#F09433,#DC2743 55%,#BC1888)}
+.tkIc small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
+.tkIc.off{opacity:.45;pointer-events:none;filter:grayscale(.4)}
+.tkSoc.hot .tkIc:not(.off){animation:pl 1.2s ease-in-out 3}
+@keyframes pl{0%,100%{box-shadow:0 0 0 0 rgba(168,50,42,.45)}50%{box-shadow:0 0 0 9px rgba(168,50,42,0)}}
+.quick{display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap;margin:0 0 30px;padding:18px 20px;border:1.5px solid var(--ink);border-radius:20px;background:var(--paper)}
+.quick>b{font:700 16px var(--body);flex:1 1 220px}
+.quick>b small{display:block;font-weight:400;font-size:13px;color:var(--mute);margin-top:2px}
+.quick .soc2,.fsoc{display:flex;gap:12px;flex-wrap:wrap}
+.fsoc{margin-top:10px}
+.qSteps{flex:1 1 100%;display:flex;gap:8px;flex-wrap:wrap;list-style:none;margin:2px 0 0;padding:0;counter-reset:q}
+.qSteps li{counter-increment:q;font:600 13px var(--body);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.qSteps li:before{content:counter(q);display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;font-size:12px;margin-right:7px}
 /* footer */
 footer{background:var(--ink);color:#BDB7A8;padding:clamp(56px,8vw,96px) 0 28px}
 .fwrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
-.big{font:800 clamp(56px,11vw,150px)/.9 "Playfair Display",serif;letter-spacing:.06em;color:var(--cream);margin:0 0 56px}
-footer b{display:block;color:var(--cream);font-size:13px;margin-bottom:6px}
+.big{font:900 clamp(80px,17vw,240px)/.82 var(--disp);font-stretch:62%;letter-spacing:.02em;color:var(--cream);margin:0 0 48px;user-select:none}
+footer b{display:block;color:var(--cream);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
 footer .fine{margin-top:48px;padding-top:20px;border-top:1px solid #34322c;font-size:12.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer .tkIc{border-color:#F5F1EA}
 /* modal */
 .modal{position:fixed;inset:0;z-index:70;background:rgba(18,17,14,.82);display:none;place-items:center;padding:16px}
 .modal.show{display:grid}
 .modal .in{background:var(--paper);border-radius:22px;max-width:940px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:28px;padding:24px;position:relative}
 .modal .big2{background:var(--bg);display:grid;place-items:center;padding:18px;border-radius:12px}
 .modal .big2 img,.modal .big2 svg{max-width:100%;max-height:74vh;width:auto;height:auto;display:block}
-.modal h3{font-size:30px;margin:8px 44px 12px 0}
+.modal h3{font-size:34px;text-transform:uppercase;margin:8px 44px 12px 0}
 .modal p{color:var(--mute)}
 .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font-size:22px;cursor:pointer;z-index:2}
 .modal .in.solo{grid-template-columns:1fr;max-width:520px;text-align:center}
-.saveImg{max-width:100%;max-height:68vh;display:block;margin:0 auto}
-@media(max-width:960px){.samples{column-count:3}.fwrap{grid-template-columns:1fr 1fr}.fwrap>:first-child{grid-column:1/-1}}
-@media(max-width:860px){.hero .wrap,.head,.bgrid,.setview,.hh .wrap,.book,.result{grid-template-columns:1fr}.links{display:none}.steps{grid-template-columns:1fr 1fr}.step:nth-child(3){padding-left:0;border-left:0}.bR{position:static}.sheet{position:static;max-width:320px}.modal .in{grid-template-columns:1fr}.names{grid-template-columns:1fr 1fr}.result canvas{max-width:300px;margin:0 auto}}
-@media(max-width:600px){nav .btn{display:none}.steps{grid-template-columns:1fr}.step,.step+.step{padding:18px 0;border-left:0;border-bottom:1px solid var(--line)}.tabs{grid-template-columns:1fr}.tab{min-height:54px}.paper,.pose{max-width:290px}.cd{font-size:44px}.paper{padding:11px}.samples{column-count:2;column-gap:14px}.two{grid-template-columns:1fr}.fan{max-width:360px}.facts{gap:20px}}
-
+.saveImg,.saveVid{max-width:100%;max-height:66vh;display:block;margin:0 auto}
+#ctM,#brM{position:fixed;inset:0;z-index:10001;background:rgba(20,19,17,.62);display:none;align-items:center;justify-content:center;padding:18px}
+#brM{z-index:10002}
+#ctM.show,#brM.show{display:flex}
+#ctM .bx,#brM .bx{background:var(--cream);color:var(--ink);border-radius:22px;padding:26px 22px 20px;width:min(400px,100%);box-shadow:0 20px 70px rgba(0,0,0,.5);text-align:center}
+#ctM h3,#brM h3{margin:0 0 8px;font-size:30px;text-transform:uppercase}
+#ctM p,#brM p{margin:0 auto 14px;font-size:14px;line-height:1.55;color:#4d493f}
+#ctM .opt{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 10px;padding:14px 16px;border-radius:14px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);text-decoration:none;font:600 16px var(--body);cursor:pointer;text-align:left}
+#ctM .opt small{display:block;font-weight:400;font-size:12.5px;color:var(--mute)}
+#ctM .opt i{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;font:700 15px var(--body);font-style:normal}
+#ctM .opt.z i{background:#0068FF}#ctM .opt.g i{background:linear-gradient(45deg,#F09433,#DC2743 55%,#BC1888)}
+#ctM .opt.off{opacity:.45;pointer-events:none}
+#ctM .cl{border:0;background:transparent;color:var(--mute);font:500 14px var(--body);padding:8px;cursor:pointer;text-decoration:underline}
+#brM .bw{display:flex;gap:10px;justify-content:center;margin:0 0 16px}
+#brM .bw span{flex:1;border:1.5px solid var(--ink);border-radius:14px;background:#fff;padding:12px 6px;font:700 15px var(--body)}
+#brM .bw small{display:block;font-weight:400;font-size:12px;color:var(--mute);margin-top:2px}
+#brM .warn{background:#FBE9E7;border:1.5px solid var(--red);color:#7d231d;border-radius:12px;padding:10px 12px;font-size:13.5px;margin:0 0 14px;display:none}
+#brM .warn.on{display:block}
+#brM button{width:100%;padding:13px;border-radius:999px;border:0;background:var(--ink);color:#fff;font:700 16px var(--body);cursor:pointer}
+/* responsive */
+@media(max-width:1080px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:960px){.samples{column-count:3}.fwrap{grid-template-columns:1fr 1fr}.fwrap>:first-child{grid-column:1/-1}.links{display:none}}
+@media(max-width:860px){
+ .bgrid{grid-template-columns:1fr;grid-template-areas:"txt" "strip" "ctl"}
+ .bR{position:static;margin-top:22px}.bCtl{margin-top:22px}
+ .bR{--sw:min(300px,calc(100vw - 64px))}.lbl small{display:inline}
+ .bTxt h1{font-size:clamp(48px,13vw,96px);margin-bottom:14px}
+ .head,.setview,.hh .wrap,.book,.result{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr 1fr}.step:nth-child(3){padding-left:0;border-left:0}
+ .sheet{position:static;max-width:320px}.modal .in{grid-template-columns:1fr}.names{grid-template-columns:1fr 1fr}
+ .machine{max-width:250px}}
+@media(max-width:600px){.hhpill{display:none}.steps{grid-template-columns:1fr}.step,.step+.step{padding:18px 0;border-left:0;border-bottom:1px solid var(--line)}.tab{min-height:56px;padding:9px 10px}.cd{font-size:48px}.paper{padding:10px;width:calc(var(--sw) + 20px)}.samples{column-count:2;column-gap:14px}.two{grid-template-columns:1fr}.start{width:100%;justify-content:center}}
+/* admin */
 body.adm [data-t]:not(.lang *),body.adm [data-th]{outline:1px dashed rgba(168,50,42,.55);outline-offset:2px;cursor:pointer}
 body.adm [data-t]:hover,body.adm [data-th]:hover{outline:2px solid #A8322A;background:rgba(201,162,91,.18)}
-#adm{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#181714;color:#F5F1EA;padding:10px 14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font:500 13px "Be Vietnam Pro",sans-serif;box-shadow:0 -4px 20px rgba(0,0,0,.3)}
-#adm[hidden],#admP[hidden]{display:none}
+#adm{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#141311;color:#F5F1EA;padding:10px 14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font:500 13px var(--body);box-shadow:0 -4px 20px rgba(0,0,0,.3)}
 #adm b{color:#F3DDB0;margin-right:6px}
 #adm button,#admP button{border:1px solid rgba(245,241,234,.4);background:transparent;color:inherit;border-radius:999px;padding:7px 14px;min-height:36px;font:inherit;cursor:pointer}
-#adm button.pri,#admP button.pri{background:#F5F1EA;color:#181714;border-color:#F5F1EA}
-#admP{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:10000;width:min(560px,94vw);max-height:78vh;overflow:auto;background:#fff;color:#181714;border-radius:16px;padding:18px;box-shadow:0 12px 50px rgba(0,0,0,.4);font:400 14px "Be Vietnam Pro",sans-serif}
-#admP h4{margin:0 0 4px;font:700 18px "Playfair Display",serif}
+#adm button.pri,#admP button.pri{background:#F5F1EA;color:#141311;border-color:#F5F1EA}
+#admP{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:10000;width:min(560px,94vw);max-height:78vh;overflow:auto;background:#fff;color:#141311;border-radius:16px;padding:18px;box-shadow:0 12px 50px rgba(0,0,0,.4);font:400 14px var(--body)}
+#admP h4{margin:0 0 4px;font:800 20px var(--disp);font-stretch:80%}
 #admP small{color:#6b665c;display:block;margin-bottom:10px}
-#admP textarea,#admP input[type=text]{width:100%;box-sizing:border-box;border:1px solid #cfc8ba;border-radius:10px;padding:10px;font:inherit;margin-bottom:8px}
+#admP textarea,#admP input[type=text]{width:100%;border:1px solid #cfc8ba;border-radius:10px;padding:10px;font:inherit;margin-bottom:8px}
 #admP textarea{min-height:110px;resize:vertical}
 #admP label{display:block;font-weight:600;font-size:12.5px;margin:4px 0 2px}
 #admP .r{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-#admP .r button{color:#181714;border-color:#bbb3a2}#admP .r button.pri{color:#F5F1EA;background:#181714;border-color:#181714}
+#admP .r button{color:#141311;border-color:#bbb3a2}#admP .r button.pri{color:#F5F1EA;background:#141311;border-color:#141311}
 #admP .dd{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}#admP .dd label{font-weight:400;display:flex;gap:4px;align-items:center;margin:0}
-
-.h video.rem{transform:none}
-.shut{position:fixed;left:50%;bottom:14px;transform:translate(-50%,140%);z-index:900;display:flex;align-items:center;gap:14px;padding:9px 18px 9px 12px;background:rgba(24,23,20,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(241,236,225,.28);border-radius:999px;box-shadow:0 10px 40px rgba(0,0,0,.45);transition:transform .35s ease;max-width:calc(100vw - 20px);color:#F5F1EA}
-.shut.on{transform:translate(-50%,0)}
-body.adm .shut{bottom:70px}
-.sb{flex:none;width:72px;height:72px;border-radius:50%;border:4px solid #F5F1EA;background:#A8322A;cursor:pointer;box-shadow:0 0 0 4px rgba(168,50,42,.4);transition:transform .1s,background .2s;position:relative;color:#fff;font:700 13px "Be Vietnam Pro",sans-serif}
-.sb:active{transform:scale(.9)}.sb:disabled{opacity:.45;cursor:default}
-.sb[data-s=done]{background:#3D4530;box-shadow:0 0 0 4px rgba(61,69,48,.55)}
-.sb[data-s=wait]{background:#6b665c;box-shadow:none}
-.sb[data-s=off]{background:#A8322A}
-.sb::after{content:"";position:absolute;inset:14px;border-radius:50%;background:rgba(255,255,255,.22)}
-.sb[data-s=done]::after,.sb[data-s=wait]::after{display:none}
-.si{display:grid;gap:3px;min-width:0;max-width:230px}
-.si b{font:700 15px "Be Vietnam Pro",sans-serif;color:#F3DDB0}
-.si span{font:italic 500 13.5px/1.25 "Playfair Display",serif;color:#F5F1EA;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.si small{font-size:11.5px;color:#C9C4AF}
-.shut .sx,.shut .st{flex:none;border:1px solid rgba(241,236,225,.4);background:transparent;color:inherit;border-radius:999px;padding:8px 13px;min-height:38px;font:500 13px "Be Vietnam Pro",sans-serif;cursor:pointer;white-space:nowrap}
-.shut .sx{background:#F5F1EA;color:#181714;border-color:#F5F1EA;font-weight:700}
-.shut .sx[hidden]{display:none}
-@media(max-width:560px){.si small{display:none}.si{max-width:130px}.sb{width:64px;height:64px}.shut{gap:9px;padding:8px 12px 8px 9px}}
-.strip .slot{cursor:default}.strip.can .slot.got{cursor:pointer}
-.slot.got:hover::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.12);z-index:5;pointer-events:none}
-
-.stage{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:6px;border-radius:16px;overflow:hidden;background:#141210;border:1px solid rgba(241,236,225,.25)}
-.stage[hidden]{display:none}
-.stage.g .sv:first-child{order:2}
-.sv{position:relative;aspect-ratio:3/4;background:#1d1b17}
-.sv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.sv.me video{transform:scaleX(-1);filter:var(--vf,none)}.sv.ot video{filter:var(--vfr,none)}
-.sv span{position:absolute;left:8px;bottom:8px;background:rgba(24,23,20,.72);color:#F5F1EA;border-radius:999px;padding:4px 11px;font:600 12.5px "Be Vietnam Pro",sans-serif}
-.sv .wt{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#C9C4AF;font:italic 500 14px "Playfair Display",serif;padding:10px}
-.scd{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font:800 120px "Playfair Display",serif;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.6)}
-
-#ctM{position:fixed;inset:0;z-index:10001;background:rgba(24,23,20,.62);display:none;align-items:center;justify-content:center;padding:18px}
-#ctM.show{display:flex}
-#ctM .bx{background:#F5F1EA;color:#181714;border-radius:20px;padding:24px 22px 20px;width:min(400px,100%);box-shadow:0 20px 70px rgba(0,0,0,.5);text-align:center}
-#ctM h3{margin:0 0 6px;font:700 24px "Playfair Display",serif}
-#ctM p{margin:0 0 16px;font-size:14px;color:#5b564c}
-#ctM .opt{display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;margin:0 0 10px;padding:14px 16px;border-radius:14px;border:1.5px solid #181714;background:#fff;color:#181714;text-decoration:none;font:600 16px "Be Vietnam Pro",sans-serif;cursor:pointer;text-align:left}
-#ctM .opt small{display:block;font-weight:400;font-size:12.5px;color:#6b665c}
-#ctM .opt i{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;font:700 15px "Be Vietnam Pro",sans-serif;font-style:normal}
-#ctM .opt.z i{background:#0068FF}#ctM .opt.g i{background:linear-gradient(45deg,#F09433,#DC2743 55%,#BC1888)}
-#ctM .opt.off{opacity:.45;pointer-events:none}
-#brM{position:fixed;inset:0;z-index:10002;background:rgba(24,23,20,.66);display:none;align-items:center;justify-content:center;padding:18px}
-#brM.show{display:flex}
-#brM .bx{background:#F5F1EA;color:#181714;border-radius:20px;padding:26px 22px 20px;width:min(400px,100%);box-shadow:0 20px 70px rgba(0,0,0,.5);text-align:center}
-#brM h3{margin:0 0 8px;font:700 24px "Playfair Display",serif}
-#brM p{margin:0 0 14px;font-size:14.5px;line-height:1.55;color:#4d493f}
-#brM .bw{display:flex;gap:10px;justify-content:center;margin:0 0 16px}
-#brM .bw span{flex:1;border:1.5px solid #181714;border-radius:14px;background:#fff;padding:12px 6px;font:700 15px "Be Vietnam Pro",sans-serif}
-#brM .bw small{display:block;font-weight:400;font-size:12px;color:#6b665c;margin-top:2px}
-#brM .warn{background:#FBE9E7;border:1.5px solid #A8322A;color:#7d231d;border-radius:12px;padding:10px 12px;font-size:13.5px;margin:0 0 14px;display:none}
-#brM .warn.on{display:block}
-#brM button{width:100%;padding:13px;border-radius:999px;border:0;background:#A8322A;color:#fff;font:700 16px "Be Vietnam Pro",sans-serif;cursor:pointer}
-#ctM .cl{border:0;background:transparent;color:#5b564c;font:500 14px "Be Vietnam Pro",sans-serif;padding:8px;cursor:pointer;text-decoration:underline}
-
-.dnote{margin:2px 0 0;padding:12px 14px;border-radius:12px;background:#FFF4D6;border:1px solid #E3C77A;color:#5a4410;font-size:13.5px;line-height:1.5}
-.dnote b{color:#7a2a12}
-.tkSteps{display:grid;gap:14px;margin:4px 0 6px}
-.tkStp{display:grid;grid-template-columns:34px 1fr;gap:4px 12px;align-items:start}
-.tkStp>b{width:30px;height:30px;border-radius:50%;background:#181714;color:#F5F1EA;display:grid;place-items:center;font:700 14px "Be Vietnam Pro",sans-serif}
-.tkStp>span{font-weight:600;font-size:15px;padding-top:4px}
-.tkStp .tkAct{grid-column:2}
-.tkSoc{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
-.tkIc{display:flex;align-items:center;gap:12px;padding:10px 18px 10px 10px;border-radius:16px;border:2px solid #181714;background:#fff;color:#181714;text-decoration:none;font:700 15px "Be Vietnam Pro",sans-serif;transition:transform .15s}
-.tkIc:hover{transform:translateY(-2px)}
-.tkIc i{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;color:#fff;font:800 15px "Be Vietnam Pro",sans-serif;font-style:normal}
-.tkIc.z i{background:#0068FF}.tkIc.g i{background:linear-gradient(45deg,#F09433,#DC2743 55%,#BC1888)}
-.tkIc small{display:block;font-weight:400;font-size:12px;color:#6b665c}
-.tkIc.off{opacity:.45;pointer-events:none;filter:grayscale(.4)}
-.tkSoc.hot .tkIc:not(.off){animation:pl 1.2s ease-in-out 3}
-@keyframes pl{0%,100%{box-shadow:0 0 0 0 rgba(168,50,42,.45)}50%{box-shadow:0 0 0 9px rgba(168,50,42,0)}}
-
-.quick{display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap;margin:0 0 26px;padding:16px 18px;border:2px dashed #181714;border-radius:18px;background:#FFF9EC}
-.quick>b{font:700 16px "Be Vietnam Pro",sans-serif;flex:1 1 220px}
-.quick>b small{display:block;font-weight:400;font-size:13px;color:#6b665c;margin-top:2px}
-.quick .soc2,.fsoc{display:flex;gap:12px;flex-wrap:wrap}
-.fsoc{margin-top:10px}
-.qSteps{flex:1 1 100%;display:flex;gap:8px;flex-wrap:wrap;list-style:none;margin:2px 0 0;padding:0;counter-reset:q}.qSteps li{counter-increment:q;font:600 13px 'Be Vietnam Pro',sans-serif;background:#fff;border:1.5px solid #181714;border-radius:999px;padding:6px 12px}.qSteps li:before{content:counter(q);display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#A8322A;color:#fff;font-size:12px;margin-right:7px}
-footer .tkIc{border-color:#F5F1EA}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="8"/></filter></svg>
 <nav><div class="wrap">
-  <a class="logo" href="#top">TUNIA<small>Film &amp; Frame</small></a>
+  <a class="logo" href="#booth">TUNIA<small>Film &amp; Frame</small></a>
+  <a class="hhpill" href="#happy" id="hhPill"></a>
   <div class="links"><a href="#booth" data-t="nBooth"></a><a href="#frames" data-t="nFrames"></a><a href="#samples" data-t="nSamples"></a><a href="#happy" data-t="nHappy"></a><a href="#book" data-t="nBook"></a></div>
   <div class="lang" role="group" aria-label="Ngôn ngữ / Language"><button type="button" data-l="vi" aria-pressed="true">VI</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
-  <a class="btn ink" href="#booth" data-t="navCta"></a>
 </div></nav>
 
-<header class="hero" id="top"><div class="wrap">
-  <div>
-    <div class="kick" data-t="heroKick"></div>
-    <h1 data-th="heroH1"></h1>
-    <p class="lead" data-t="heroLead"></p>
-    <div class="acts"><a class="btn red arrow" href="#booth" data-t="heroCta1"></a><a class="btn" href="#frames" data-t="heroCta2"></a></div>
-    <div class="facts"><div><b>4</b><span data-t="f1"></span></div><div><b>0đ</b><span data-t="f2"></span></div><div><b>1+1</b><span data-t="f3"></span></div></div>
-  </div>
-  <div class="fan" aria-hidden="true">
-    <img src="frames/hk-1.webp" alt=""><img src="frames/hkv2-5.webp" alt=""><img src="frames/hkv2-4.webp" alt="">
-    <div class="sticker"><div><b>1+1</b><span data-t="sticker"></span></div></div>
-  </div>
-</div></header>
-
-<div class="marq" aria-hidden="true"><div id="mq1"></div><div id="mq2"></div></div>
-
-<section class="band" aria-labelledby="howT"><div class="wrap">
-  <div class="head"><div><div class="kick" data-t="howKick"></div><h2 id="howT" data-th="howH"></h2></div><p class="lead" data-t="howLead"></p></div>
-  <div class="steps">
-    <div class="step"><i>i.</i><b data-t="s1b"></b><span data-t="s1"></span></div>
-    <div class="step"><i>ii.</i><b data-t="s2b"></b><span data-t="s2"></span></div>
-    <div class="step"><i>iii.</i><b data-t="s3b"></b><span data-t="s3"></span></div>
-    <div class="step"><i>iv.</i><b data-t="s4b"></b><span data-t="s4"></span></div>
-  </div>
-</div></section>
-
-<section class="band dk" id="booth" aria-labelledby="boothT">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="8"/></filter></svg>
-<div class="wrap">
+<main>
+<section class="booth" id="booth" aria-labelledby="boothT"><div class="wrap">
   <div class="bgrid">
-    <div class="bL">
-      <div><div class="kick" data-t="bKick"></div><h2 id="boothT" data-th="bH"></h2></div>
-      <p class="lead" data-t="bLead" style="margin:0"></p>
+    <div class="bTxt">
+      <div class="kick" data-t="hKick"></div>
+      <h1 id="boothT" data-th="hH"></h1>
+      <p class="lead" data-t="hLead"></p>
+    </div>
+    <div class="bR">
+      <div class="pose"><b id="poseNo"></b><span id="pose"></span></div>
+      <div class="paper"><div class="strip" id="strip" data-my="l"></div><div class="ptag"><span>TUNIA</span><i>Merry Christmas</i><span>2026</span></div></div>
+    </div>
+    <div class="bCtl">
       <div class="tabs" role="group" aria-label="Mode">
         <button class="tab" type="button" id="mFirst" aria-pressed="true"><span data-t="m1"></span><small data-t="m1s"></small></button>
         <button class="tab" type="button" id="mSecond" aria-pressed="false"><span data-t="m2"></span><small data-t="m2s"></small></button>
         <button class="tab" type="button" id="mBoth" aria-pressed="false"><span data-t="m3"></span><small data-t="m3s"></small></button>
         <button class="tab" type="button" id="mLive" aria-pressed="false"><span data-t="m4"></span><small data-t="m4s"></small></button>
       </div>
-      <div class="imp" id="impBox" hidden><span class="btn"><span data-t="impBtn"></span><input type="file" id="fHalf" accept="image/*"></span><span class="note" id="impMsg"></span></div>
-      <div class="live" id="livePanel" hidden>
-        <div class="lrow"><button class="btn" type="button" id="lMake" data-t="lMake"></button><span class="lor" data-t="lOr"></span><input id="lCode" maxlength="6" autocomplete="off" autocapitalize="characters" data-tp="pCode"><button class="btn" type="button" id="lJoin" data-t="lJoin"></button></div>
-        <div class="lbox" id="lBox" hidden><span data-t="lShare"></span><b id="lRoom"></b><button class="btn" type="button" id="lCopy" data-t="lCopy"></button></div>
+      <div class="panel imp" id="impBox" hidden><span class="btn ink"><span data-t="impBtn"></span><input type="file" id="fHalf" accept="image/*"></span><span class="note" id="impMsg"></span></div>
+      <div class="panel" id="livePanel" hidden>
+        <div class="lrow"><button class="btn ink" type="button" id="lMake" data-t="lMake"></button><span class="lor" data-t="lOr"></span><input id="lCode" maxlength="6" autocomplete="off" autocapitalize="characters" data-tp="pCode"><button class="btn" type="button" id="lJoin" data-t="lJoin"></button></div>
+        <div class="lbox" id="lBox" hidden><span data-t="lShare"></span><b id="lRoom"></b><button class="btn red" type="button" id="lCopy" data-t="lCopy"></button></div>
         <p class="note" id="lMsg" role="status"></p>
       </div>
       <div class="stage" id="stage" hidden><div class="sv me"><video id="sMe" autoplay playsinline muted></video><span id="sMeN"></span></div><div class="sv ot"><video id="sOt" autoplay playsinline muted></video><div class="wt" id="sWt"></div><span id="sOtN"></span></div><div class="scd" id="scd"></div></div>
-      <div class="opts">
-        <div class="orow"><span data-t="oTimer"></span><div class="chp" id="tmr"><button type="button" data-k="0" data-t="tOff"></button><button type="button" data-k="3">3s</button><button type="button" data-k="5">5s</button><button type="button" data-k="10">10s</button></div></div>
-        <div class="orow"><span data-t="oFilter"></span><div class="chp" id="flt"></div></div>
-        <div class="orow"><span data-t="oMir"></span><div class="chp" id="mir"><button type="button" data-k="0" data-t="mir0"></button><button type="button" data-k="1" data-t="mir1"></button></div></div>
-        <p class="note" style="margin:0;font-size:12.5px;color:#C9C4AF" data-t="mirNote"></p>
+      <div class="go"><button class="start" type="button" id="shoot"><span data-t="start"></span><span aria-hidden="true">♥</span></button><p class="status" id="status" role="status"></p></div>
+      <div><p class="lbl"><span data-t="oFilter"></span><small data-t="swipe"></small></p><div class="styles" id="flt" role="group"></div></div>
+      <div class="row2">
+        <div><p class="lbl" data-t="oTimer"></p><div class="chp" id="tmr"><button type="button" data-k="0" data-t="tOff"></button><button type="button" data-k="3">3s</button><button type="button" data-k="5">5s</button><button type="button" data-k="10">10s</button></div></div>
+        <div><p class="lbl" data-t="oMir"></p><div class="chp" id="mir"><button type="button" data-k="0" data-t="mir0"></button><button type="button" data-k="1" data-t="mir1"></button></div></div>
       </div>
-      <div class="go"><button class="start" type="button" id="shoot"><span data-t="start"></span> <span aria-hidden="true">♥</span></button><p class="status" id="status" role="status"></p></div>
-      <div class="names">
-        <label><span data-t="lN1"></span><input id="n1" maxlength="18" data-tp="pN1"></label>
-        <label><span id="lN2"></span><input id="n2" maxlength="18" data-tp="pN2"></label>
-        <label class="city"><span data-t="lC1"></span><input id="c1" maxlength="18" data-tp="pC1"></label>
-        <label class="city"><span data-t="lC2"></span><input id="c2" maxlength="18" data-tp="pC2"></label>
-      </div>
-      <details><summary data-t="noCam"></summary><p class="hint" style="color:#C9C4AF;margin-top:8px" data-t="noCamP"></p><label><span data-t="yourPics"></span><input type="file" id="fMe" accept="image/*" multiple></label></details>
-    </div>
-    <div class="bR">
-      <div class="pose" id="pose"></div>
-      <div class="paper"><div class="strip" id="strip" data-my="l"></div></div>
+      <details class="more" id="noCamBox"><summary data-t="noCam"></summary><div class="in2"><p class="note" data-t="noCamP"></p><label class="note"><span data-t="yourPics"></span><br><input type="file" id="fMe" accept="image/*" multiple></label><p class="note" data-t="mirNote"></p></div></details>
     </div>
   </div>
-  <div class="shut" id="shut"><button class="sx" type="button" id="shCancel" hidden data-t="cancel"></button><button class="sb" type="button" id="shBtn" aria-label="Chụp"></button><div class="si"><b id="shInfo"></b><span id="shPose"></span><small id="shHint"></small></div><button class="st" type="button" id="shTmr"></button></div>
-  <div id="brM" role="dialog" aria-modal="true" aria-labelledby="brH"><div class="bx"><h3 id="brH" data-t="brH"></h3><p data-t="brP"></p>
-  <div class="bw"><span>Chrome<small data-t="brA"></small></span><span>Safari<small data-t="brB"></small></span></div>
-  <div class="warn" id="brW" data-t="brW"></div><button type="button" id="brX" data-t="brX"></button></div></div>
-  <div id="ctM" role="dialog" aria-modal="true" aria-labelledby="ctH"><div class="bx"><h3 id="ctH" data-t="ctH"></h3><p data-t="ctP"></p>
-  <a class="opt z" id="ctZ" target="_blank" rel="noopener" href="#"><i>Zalo</i><span><span data-t="ctZ"></span><small data-t="ctZs"></small></span></a>
-  <a class="opt g" id="ctI" target="_blank" rel="noopener" href="#"><i>IG</i><span><span data-t="ctI"></span><small id="ctIs"></small></span></a>
-  <button class="cl" type="button" id="ctX" data-t="ctX"></button></div></div>
-  <div class="hold" id="hold"><video id="vMe" autoplay playsinline muted></video><video id="vOther" class="rem" autoplay playsinline muted></video></div>
+
   <div class="result" id="result">
-    <canvas id="out" width="900" height="2040"></canvas>
+    <div class="machine" id="printer">
+      <div class="mBody"><div class="mSign">T U N I A</div><div class="mBulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="mLbl" data-t="mLbl"></div><div class="mSlot"></div></div>
+      <div class="mOut"><div class="pw"><canvas id="out" width="900" height="2040"></canvas></div></div>
+      <button class="snd" type="button" id="snd" aria-pressed="true"></button>
+      <p class="mHint" id="mHint"></p>
+    </div>
     <div>
       <div id="sendBox"><div class="kick" data-t="halfKick"></div><h3 data-t="halfH"></h3><p data-th="halfP"></p><div class="row"><button class="btn red" type="button" id="sendHalf" data-t="sendHalf"></button><button class="btn" type="button" id="again2" data-t="again"></button></div></div>
-      <div id="doneBox"><div class="kick" data-t="doneKick"></div><h3 data-t="doneH"></h3><p data-t="doneP"></p>
-        <div class="swatch" role="group" id="sw"><button type="button" data-k="tuyet" aria-pressed="true" style="background:#7E1F1B" aria-label="Red"></button><button type="button" data-k="thong" aria-pressed="false" style="background:#3D4530" aria-label="Olive"></button><button type="button" data-k="kem" aria-pressed="false" style="background:#F1ECE1" aria-label="Cream"></button></div>
-        <div class="row"><button class="btn ink" type="button" id="save" data-t="save"></button><button class="btn" type="button" id="saveOne" data-t="saveOne"></button><button class="btn olive" type="button" id="toPrint" data-t="toPrint"></button><button class="btn red" type="button" id="zaloOA" hidden data-t="sendZalo"></button><button class="btn" type="button" id="again" data-t="again"></button></div>
-        <p class="small" data-t="doneHint"></p>
+      <div id="doneBox"><div class="kick" data-t="doneKick"></div><h3 data-th="doneH"></h3><p data-t="doneP"></p>
+        <div class="etabs" role="tablist" id="etabs">
+          <button type="button" role="tab" data-p="cap" aria-selected="true" data-t="eCap"></button>
+          <button type="button" role="tab" data-p="stk" aria-selected="false" data-t="eStk"></button>
+          <button type="button" role="tab" data-p="col" aria-selected="false" data-t="eCol"></button>
+          <button type="button" role="tab" data-p="adj" aria-selected="false" data-t="eAdj"></button>
+          <button type="button" role="tab" data-p="lay" aria-selected="false" data-t="eLay"></button>
+        </div>
+        <div class="epan" id="p-cap">
+          <div><p class="lbl" data-t="oCap"></p><div class="chp" id="cap"></div><label class="fl"><input id="capTxt" type="text" maxlength="28" data-tp="pCap"></label></div>
+          <div><p class="lbl" data-t="oFont"></p><div class="chp" id="capF"><button type="button" data-k="tay" data-t="fTay"></button><button type="button" data-k="co" data-t="fCo"></button><button type="button" data-k="dam" data-t="fDam"></button></div></div>
+          <div class="names">
+            <label><span data-t="lN1"></span><input id="n1" maxlength="18" data-tp="pN1"></label>
+            <label><span id="lN2"></span><input id="n2" maxlength="18" data-tp="pN2"></label>
+            <label class="city"><span data-t="lC1"></span><input id="c1" maxlength="18" data-tp="pC1"></label>
+            <label class="city"><span data-t="lC2"></span><input id="c2" maxlength="18" data-tp="pC2"></label>
+          </div>
+        </div>
+        <div class="epan" id="p-stk" hidden>
+          <p class="note" data-t="stkHint"></p>
+          <div class="stkPal" id="stkPal"></div>
+          <div class="row stkCtl" id="stkCtl" hidden><button class="btn" type="button" data-a="s-" aria-label="Nhỏ hơn / Smaller">−</button><button class="btn" type="button" data-a="s+" aria-label="To hơn / Bigger">+</button><button class="btn" type="button" data-a="r" data-t="stkRot"></button><button class="btn" type="button" data-a="d" data-t="stkDel"></button></div>
+          <button class="lnk" type="button" id="stkClr" data-t="stkClr"></button>
+        </div>
+        <div class="epan" id="p-col" hidden>
+          <div><p class="lbl" data-t="oColor"></p><div class="swatch" role="group" id="sw"><button type="button" data-k="tuyet" aria-pressed="true" style="background:#7E1F1B" aria-label="Red"></button><button type="button" data-k="thong" aria-pressed="false" style="background:#3D4530" aria-label="Olive"></button><button type="button" data-k="noir" aria-pressed="false" style="background:#141311" aria-label="Black"></button><button type="button" data-k="kem" aria-pressed="false" style="background:#F1ECE1" aria-label="Cream"></button><button type="button" data-k="giay" aria-pressed="false" style="background:#FFFFFF" aria-label="White"></button><button type="button" data-k="caro" aria-pressed="false" class="pat caro" aria-label="Gingham"></button><button type="button" data-k="beo" aria-pressed="false" class="pat beo" aria-label="Leopard"></button></div></div>
+          <div><p class="lbl" data-t="oExtra"></p><div class="chp tg" id="xtra"><button type="button" data-k="stk" aria-pressed="true" data-t="xStk"></button><button type="button" data-k="date" aria-pressed="true" data-t="xDate"></button></div></div>
+        </div>
+        <div class="epan" id="p-adj" hidden>
+          <label class="rng"><span data-t="aB"></span><input type="range" id="aB" min="-40" max="40" value="0"></label>
+          <label class="rng"><span data-t="aW"></span><input type="range" id="aW" min="0" max="100" value="0"></label>
+          <label class="rng"><span data-t="aG"></span><input type="range" id="aG" min="0" max="100" value="0"></label>
+          <button class="lnk" type="button" id="aR" data-t="aR"></button>
+        </div>
+        <div class="epan" id="p-lay" hidden>
+          <div class="chp lays" id="lay"><button type="button" data-k="strip" aria-pressed="true"><b data-t="lStrip"></b><small data-t="lStripS"></small></button><button type="button" data-k="card" aria-pressed="false"><b data-t="lCard"></b><small data-t="lCardS"></small></button></div>
+        </div>
+        <div class="row acts"><button class="btn ink" type="button" id="saveOne" data-t="saveOne"></button><button class="btn" type="button" id="save" data-t="save"></button><button class="btn" type="button" id="shareS" data-t="shareS"></button><button class="btn" type="button" id="vid" data-t="vid"></button></div>
+        <p class="small" id="vMsg" role="status"></p>
+        <div class="ups" id="ups">
+          <div class="upsI" aria-hidden="true"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="12" y="6" width="24" height="12" rx="2"/><rect x="6" y="18" width="36" height="16" rx="4"/><rect x="13" y="28" width="22" height="16" rx="1.5" fill="#fff"/><path d="M17 34h14M17 39h9"/></svg></div>
+          <div class="upsT"><b data-t="upH"></b><p id="upP"></p>
+            <div class="row"><button class="btn red" type="button" id="toPrint" data-t="toPrint"></button><button class="lnk" type="button" id="upLater" data-t="upLater"></button></div></div>
+        </div>
+        <button class="lnk upMini" type="button" id="upMini" hidden data-t="upMini"></button>
+        <div class="row" style="margin-top:14px"><button class="btn" type="button" id="zaloOA" hidden data-t="sendZalo"></button><button class="btn" type="button" id="again" data-t="again"></button></div>
       </div>
     </div>
+  </div>
+</div>
+<div class="shut" id="shut"><button class="sx" type="button" id="shCancel" hidden data-t="cancel"></button><button class="sb" type="button" id="shBtn" aria-label="Chụp / Shoot"></button><div class="si"><b id="shInfo"></b><span id="shPose"></span><small id="shHint"></small></div><button class="st" type="button" id="shTmr"></button></div>
+<div class="hold" id="hold"><video id="vMe" autoplay playsinline muted></video><video id="vOther" class="rem" autoplay playsinline muted></video></div>
+</section>
+
+<div class="marq" aria-hidden="true"><div id="mq1"></div><div id="mq2"></div></div>
+
+<section class="band" aria-labelledby="howT"><div class="wrap">
+  <div class="head"><div><div class="kick" data-t="howKick"></div><h2 id="howT" data-th="howH"></h2></div><p class="lead" data-t="howLead"></p></div>
+  <div class="steps">
+    <div class="step"><i>01</i><b data-t="s1b"></b><span data-t="s1"></span></div>
+    <div class="step"><i>02</i><b data-t="s2b"></b><span data-t="s2"></span></div>
+    <div class="step"><i>03</i><b data-t="s3b"></b><span data-t="s3"></span></div>
+    <div class="step"><i>04</i><b data-t="s4b"></b><span data-t="s4"></span></div>
   </div>
 </div></section>
 
-<section class="band" id="frames" aria-labelledby="frT"><div class="wrap">
+<section class="band" id="frames" style="background:var(--paper);border-top:1px solid var(--line)" aria-labelledby="frT"><div class="wrap">
   <div class="head"><div><div class="kick" data-t="frKick"></div><h2 id="frT" data-th="frH"></h2></div><p class="lead" data-t="frLead"></p></div>
   <div class="chips" id="chips" role="group"></div>
   <div class="setview">
@@ -426,7 +515,7 @@ footer .tkIc{border-color:#F5F1EA}
   </div>
 </div></section>
 
-<section class="band" id="samples" style="background:var(--paper);border-top:1px solid var(--line)" aria-labelledby="saT"><div class="wrap">
+<section class="band" id="samples" aria-labelledby="saT"><div class="wrap">
   <div class="head"><div><div class="kick" data-t="saKick"></div><h2 id="saT" data-th="saH"></h2></div><p class="lead" data-t="saLead"></p></div>
   <div class="chips" id="chips2" role="group"></div>
   <div class="samples" id="sampleGrid"></div>
@@ -434,7 +523,7 @@ footer .tkIc{border-color:#F5F1EA}
 </div></section>
 
 <section class="band hh" id="happy" aria-labelledby="hhT"><div class="wrap">
-  <div><div class="kick" style="color:#F6DCD7" data-t="hhKick"></div><h2 id="hhT" data-th="hhH"></h2></div>
+  <div><div class="kick" data-t="hhKick"></div><h2 id="hhT" data-th="hhH"></h2></div>
   <div><p class="lead" data-t="hhLead"></p><div class="when"><div><span data-t="hhWhen"></span><b id="hhTime"></b></div><div><span data-t="hhDays"></span><b id="hhDay"></b></div><div><span data-t="hhFor"></span><b data-t="hhForV"></b></div></div></div>
 </div></section>
 
@@ -461,7 +550,7 @@ footer .tkIc{border-color:#F5F1EA}
           <div class="tkStp"><b>1</b><span data-t="tS1"></span><div class="tkAct"><button class="btn ink" type="button" id="copyMsg" data-t="copyMsg"></button></div></div>
           <div class="tkStp"><b>2</b><span data-t="tS2"></span><div class="tkAct"><div class="tkSoc" id="soc">
             <a class="tkIc z jsZ" id="icZ" target="_blank" rel="noopener"><i>Zalo</i><span>Zalo OA<small id="icZs" class="jsZs"></small></span></a>
-            <a class="tkIc g jsI" id="icI" target="_blank" rel="noopener"><i><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".6" fill="#fff"/></svg></i><span>Instagram<small id="icIs" class="jsIs"></small></span></a>
+            <a class="tkIc g jsI" id="icI" target="_blank" rel="noopener"><i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".6" fill="#fff"/></svg></i><span>Instagram<small id="icIs" class="jsIs"></small></span></a>
           </div></div></div>
         </div>
         <p class="hint" id="copyOk" style="margin-top:10px"></p>
@@ -470,6 +559,7 @@ footer .tkIc{border-color:#F5F1EA}
     </div>
   </div>
 </div></section>
+</main>
 
 <footer><div class="wrap">
   <p class="big">TUNIA</p>
@@ -482,6 +572,13 @@ footer .tkIc{border-color:#F5F1EA}
   <div class="fine"><span>© 2026 TUNIA Film &amp; Frame · Sài Gòn</span><span data-t="fine"></span></div>
 </div></footer>
 
+<div id="brM" role="dialog" aria-modal="true" aria-labelledby="brH"><div class="bx"><h3 id="brH" data-t="brH"></h3><p data-t="brP"></p>
+  <div class="bw"><span>Chrome<small data-t="brA"></small></span><span>Safari<small data-t="brB"></small></span></div>
+  <div class="warn" id="brW" data-t="brW"></div><button type="button" id="brX" data-t="brX"></button></div></div>
+<div id="ctM" role="dialog" aria-modal="true" aria-labelledby="ctH"><div class="bx"><h3 id="ctH" data-t="ctH"></h3><p data-t="ctP"></p>
+  <a class="opt z" id="ctZ" target="_blank" rel="noopener" href="#"><i>Zalo</i><span><span data-t="ctZ"></span><small data-t="ctZs"></small></span></a>
+  <a class="opt g" id="ctI" target="_blank" rel="noopener" href="#"><i>IG</i><span><span data-t="ctI"></span><small id="ctIs"></small></span></a>
+  <button class="cl" type="button" id="ctX" data-t="ctX"></button></div></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mT"><div class="in">
   <button class="x" type="button" id="mX" aria-label="Close">×</button>
   <div class="big2" id="mBig"></div>
@@ -491,11 +588,11 @@ footer .tkIc{border-color:#F5F1EA}
 </div></div>
 <div class="modal" id="saveM" role="dialog" aria-modal="true"><div class="in solo">
   <button class="x" type="button" id="sX" aria-label="Close">×</button>
-  <h3 style="margin:8px 44px 10px" data-t="saveH"></h3><p class="hint" style="margin:0 auto 14px" data-t="saveP"></p>
-  <img id="saveImg" class="saveImg" alt="">
+  <h3 style="margin:8px 44px 10px" data-t="saveH"></h3><p class="hint" style="margin:0 auto 14px" id="saveP" data-t="saveP"></p>
+  <img id="saveImg" class="saveImg" alt=""><video id="saveVid" class="saveVid" controls playsinline loop hidden></video>
 </div></div>
 <div class="flash" id="flash"></div>
-
+<div class="toast" id="toast" role="status"><span id="toastT"></span><button type="button" class="lnk" id="toastGo"></button><button type="button" class="tx" id="toastX" aria-label="Đóng / Close">×</button></div>
 
 <div id="adm" hidden><b>ADMIN</b><span id="admInfo"></span><button type="button" id="admShop">Sửa thông tin quán</button><button type="button" class="pri" id="admDl">Tải content.json</button><button type="button" id="admClr">Xoá bản nháp</button><button type="button" id="admOut">Thoát</button></div>
 <div id="admP" hidden></div>
@@ -514,31 +611,40 @@ const SHOP={
 };
 
 const I={vi:{
+ mLbl:'Photo booth · Noel 2026',eCap:'Lời nhắn',eStk:'Sticker',eCol:'Màu & nền',eAdj:'Chỉnh ảnh',eLay:'Bố cục',oFont:'Kiểu chữ',fTay:'Viết tay',fCo:'Cổ điển',fDam:'Chữ đậm',
+ stkHint:'Chạm sticker để thêm, rồi kéo trên ảnh để đổi chỗ. Chạm vào sticker đã dán để phóng to, xoay hoặc xoá.',stkRot:'Xoay',stkDel:'Xoá',stkClr:'Xoá hết sticker',
+ aB:'Độ sáng',aW:'Tông ấm',aG:'Hạt film',aR:'Đặt lại',lStrip:'Dải ảnh',lStripS:'4 ô dọc, kiểu photobooth',lCard:'Thiệp',lCardS:'4 ô ngang, gửi tặng như bưu thiếp',saveCard:'Lưu thiệp',
+ upH:'Muốn cầm ảnh trên tay?',upP:'TUNIA có thể in ảnh này trên giấy ảnh thật, bạn ghé quán ở Sài Gòn lấy là xong.',upHHnow:h=>`Đang giờ happy hour: in 1 tặng 1 tới ${h} hôm nay.`,upHH:s=>`Happy hour in 1 tặng 1: ${s}.`,
+ upLater:'Để sau nhé',upMini:'In ảnh này tại TUNIA →',nudge:'Đã lưu ảnh. Nếu muốn giữ bản giấy, TUNIA in giúp bạn nhé.',nudgeGo:'Xem cách in',
+ mHint:'Mẹo: chạm vào ảnh để dán sticker',sndOn:'Bật âm thanh',sndOff:'Tắt âm thanh',
+ hKick:'TUNIA Film & Frame · Noel 2026',hH:'<i>4 kiểu dáng.</i><i>1 dải ảnh.</i><i><em>0 khoảng cách.</em></i>',hLead:'Photobooth Giáng Sinh online miễn phí cho hai người, kể cả khi đang ở xa nhau. Chụp 4 kiểu dáng, ghép thành một dải ảnh, in tại TUNIA Sài Gòn.',swipe:'vuốt để xem thêm →',hhPill:'In 1 tặng 1',
+ oCap:'Lời nhắn trên ảnh',pCap:'Hoặc tự viết lời nhắn…',caps:['Merry Christmas','To you ♥','Miss you','Giáng Sinh an lành','Ho ho ho'],oColor:'Màu khung',oExtra:'Trang trí',xStk:'Sticker Noel',xDate:'Ngày tháng',
+ shareS:'Chia sẻ',vid:'Video cho Reels',vMaking:'Đang làm video, chờ khoảng 5 giây…',vNo:'Trình duyệt này chưa tạo được video. Thử Chrome hoặc Safari bản mới nhé.',saveVH:'Lưu video',saveVP:'Nếu video chưa tự tải về: nhấn giữ video (hoặc bấm ⋮) để tải. Đăng Reels/TikTok nhớ gắn @tuniafilm_frame nhé.',
  nBooth:'Chụp Noel',nFrames:'Khung tại quán',nSamples:'Ảnh mẫu',nHappy:'Happy hour',nBook:'Hẹn lấy ảnh',navCta:'Chụp ngay',
  heroKick:'Giáng Sinh 2026 · TUNIA Film & Frame',heroH1:'Chia đôi khung hình, <em>nhân đôi</em> Noel.',
  heroLead:'Bạn chụp một nửa, người ấy chụp nửa còn lại, dù cách nhau một con phố hay nửa vòng trái đất. TUNIA ghép thành một dải ảnh, in ra còn được tặng thêm.',
- heroCta1:'Bắt đầu chụp',heroCta2:'Xem khung tại quán',f1:'tư thế mỗi dải',f2:'chụp online',f3:'giờ happy hour',sticker:'in 1 tặng 1',
- mq:['Xa mặt, gần khung','Chụp online, in tại quán','Happy hour in 1 tặng 1','Một dải ảnh, hai thành phố','Made in Sài Gòn'],
- howKick:'Cách chơi',howH:'Bốn bước, <em>một dải ảnh</em>.',howLead:'Không cần hẹn giờ, không cần cùng online. Mỗi người chụp phần mình lúc tiện nhất.',
- s1b:'Chụp nửa của bạn',s1:'4 tư thế liên tiếp, mỗi lần có gợi ý và đếm ngược.',s2b:'Gửi cho người ấy',s2:'Một tấm ảnh qua Zalo, Messenger hay Instagram.',s3b:'Người ấy ghép nốt',s3:'Mở trang này, tải ảnh lên, chụp nửa còn lại.',s4b:'Lưu, hoặc ghé quán in',s4:'Ở Sài Gòn thì đặt lịch, ghé TUNIA lấy ảnh in.',
- bKick:'Phòng chụp Giáng Sinh',bH:'4 tư thế. 1 dải ảnh. <em>0 khoảng cách.</em>',bLead:'Chọn cách chụp, mở camera rồi bấm nút chụp tròn cho từng tấm. Chưa ưng thì chạm vào ảnh để chụp lại.',
+ heroCta1:'Bắt đầu chụp',heroCta2:'Xem khung tại quán',f1:'kiểu dáng mỗi dải',f2:'chụp online',f3:'giờ happy hour',sticker:'in 1 tặng 1',
+ mq:['4 kiểu dáng · 1 dải ảnh','Chụp online, in tại quán','Happy hour in 1 tặng 1','Xa mặt, gần khung','Made in Sài Gòn'],
+ howKick:'Cách chơi',howH:'Bốn bước, <em>một dải ảnh.</em>',howLead:'Không cần hẹn giờ, không cần cùng online. Mỗi người chụp phần mình lúc tiện nhất.',
+ s1b:'Chụp nửa của bạn',s1:'4 kiểu dáng liên tiếp, mỗi lần có gợi ý và đếm ngược.',s2b:'Gửi cho người ấy',s2:'Một tấm ảnh qua Zalo, Messenger hay Instagram.',s3b:'Người ấy ghép nốt',s3:'Mở trang này, tải ảnh lên, chụp nửa còn lại.',s4b:'Lưu, hoặc ghé quán in',s4:'Ở Sài Gòn thì đặt lịch, ghé TUNIA lấy ảnh in.',
+ bKick:'Phòng chụp Giáng Sinh',bH:'4 kiểu dáng. 1 dải ảnh. <em>0 khoảng cách.</em>',bLead:'Chọn cách chụp, mở camera rồi bấm nút chụp tròn cho từng tấm. Chưa ưng thì chạm vào ảnh để chụp lại.',
  m1:'Mình chụp trước',m1s:'Chụp nửa trái, gửi đi',m2:'Ghép với ảnh nhận được',m2s:'Tải ảnh lên, chụp nửa phải',m3:'Chụp chung',m3s:'Hai người, một điện thoại',m4:'Chụp từ xa, cùng lúc',m4s:'Hai máy, cùng thấy nhau',
  lMake:'Tạo phòng',lOr:'hoặc vào phòng',pCode:'MÃ PHÒNG',lJoin:'Vào phòng',lShare:'Mã phòng',lCopy:'Gửi link cho người ấy',lCopied:'Đã sao chép link. Dán gửi cho người ấy nhé.',
  lConn:'Đang kết nối…',lWait:'Phòng đã mở. Gửi mã hoặc link cho người ấy, chờ họ vào nhé.',lOn:'Đã kết nối. Hai bạn đang thấy nhau. Ai cũng bấm được nút chụp, cả hai máy cùng đếm ngược.',lLost:'Mất kết nối với người ấy. Tạo hoặc vào lại phòng nhé.',
  lNoRoom:'Không tìm thấy phòng này. Kiểm tra lại mã nhé.',lErr:'Chưa kết nối được. Thử đổi mạng (Wi-Fi hoặc 4G) rồi tạo phòng mới.',lNoLib:'Không tải được phần kết nối. Kiểm tra mạng rồi thử lại.',
  lNeed:'Tạo phòng hoặc vào phòng, chờ người ấy kết nối rồi bấm nút chụp.',lHostOnly:'Người tạo phòng sẽ bấm Bắt đầu. Bạn chỉ cần chuẩn bị tạo dáng.',lJoinHint:'Bạn được mời vào phòng chụp. Bấm Vào phòng để bắt đầu.',
- poseLive:'Tạo phòng hoặc nhập mã để chụp cùng lúc.',oTimer:'Hẹn giờ',oFilter:'Filter',
- fl_goc:'Gốc',fl_film:'Film ấm',fl_bw:'Đen trắng',fl_hk:'Hong Kong xưa',fl_noel:'Noel đỏ',fl_mo:'Mờ mộng',
+ poseLive:'Tạo phòng hoặc nhập mã để chụp cùng lúc.',oTimer:'Hẹn giờ',oFilter:'Chọn style',
+ fl_goc:'Gốc',fl_film:'Film ấm',fl_bw:'Đen trắng',fl_hk:'HK xưa',fl_noel:'Noel đỏ',fl_mo:'Mờ mộng',
  impBtn:'Chọn ảnh người ấy gửi',impNote:'Ảnh có tên dạng TUNIA-nua-cua-ban.jpg',impBad:'Ảnh này không phải nửa ảnh của TUNIA. Chọn đúng ảnh người ấy vừa gửi nhé.',impOk:'Đã nhận nửa của người ấy. Bấm Bắt đầu để chụp phần còn lại.',
- start:'Mở camera',you:'Bạn',them:'Người ấy',stWait:'Đang chờ người ấy vào phòng…',cancel:'Hủy',shView:'Xem dải ảnh ♥',shOpen:'Mở camera',shNth:(a,b)=>`Chụp tấm ${a}/${b}`,shBusy:'Chuẩn bị…',shHint:'Chạm vào ảnh đã chụp để chụp lại tấm đó.',tOff:'Tắt',lWaitPhoto:'Đang chờ ảnh của người ấy…',oMir:'Ảnh lưu',mir0:'Giữ nguyên',mir1:'Lật gương',mirNote:'Khung xem trước vẫn lật như gương để dễ tạo dáng. Ảnh lưu giữ đúng chiều thật, chữ không bị ngược.',lN1:'Tên bạn',lN2:'Tên người ấy',lN2b:'Tên người thứ hai',lC1:'Bạn đang ở',lC2:'Người ấy ở',pN1:'Minh',pN2:'An',pC1:'Sài Gòn',pC2:'Hà Nội',
+ start:'Bắt đầu chụp',you:'Bạn',them:'Người ấy',stWait:'Đang chờ người ấy vào phòng…',cancel:'Hủy',shView:'Xem dải ảnh ♥',shOpen:'Mở camera',shNth:(a,b)=>`Chụp tấm ${a}/${b}`,shBusy:'Chuẩn bị…',shHint:'Chạm vào ảnh đã chụp để chụp lại tấm đó.',tOff:'Tắt',lWaitPhoto:'Đang chờ ảnh của người ấy…',oMir:'Ảnh lưu',mir0:'Giữ nguyên',mir1:'Lật gương',mirNote:'Khung xem trước vẫn lật như gương để dễ tạo dáng. Ảnh lưu giữ đúng chiều thật, chữ không bị ngược.',lN1:'Tên bạn',lN2:'Tên người ấy',lN2b:'Tên người thứ hai',lC1:'Bạn đang ở',lC2:'Người ấy ở',pN1:'Minh',pN2:'An',pC1:'Sài Gòn',pC2:'Hà Nội',
  noCam:'Không mở được camera?',noCamP:'Chọn tối đa 4 ảnh có sẵn của bạn, web sẽ ghép vào dải như bình thường.',yourPics:'Ảnh của bạn',
  phOther:'nửa của người ấy',poseIdle:'Chọn cách chụp, mở camera rồi bấm nút chụp tròn.',poseNeed:'Tải ảnh người ấy gửi, rồi mở camera.',poseLast:'Bấm nút chụp để chụp nửa còn lại.',poseAgain:'Bấm nút chụp để chụp lại.',
- poseN:(i,n,p)=>`Tư thế ${i}/${n} · ${p}`,poses:['Cười thật tươi, nhìn thẳng ống kính','Nghiêng đầu về phía giữa khung','Giơ tay thả tim hoặc chữ V','Gửi một nụ hôn gió qua vạch giữa'],
+ poseN:(i,n,p)=>`Kiểu dáng ${i}/${n} · ${p}`,poses:['Cười thật tươi, nhìn thẳng ống kính','Nghiêng đầu về phía giữa khung','Giơ tay thả tim hoặc chữ V','Gửi một nụ hôn gió qua vạch giữa'],
  poseHalf:'Nửa của bạn đã xong. Gửi cho người ấy nhé.',poseDone:'Xong rồi, dải ảnh của hai bạn đây.',
  needHalf:'Chọn ảnh người ấy gửi trước nhé.',camErr:'Không mở được camera. Hãy cho phép camera, hoặc mở trang bằng Chrome hay Safari. Bạn vẫn có thể chọn ảnh có sẵn ở mục bên dưới.',
  halfKick:'Bước 2 / 3',halfH:'Nửa của bạn đã xong',halfP:'Gửi ảnh này cho người ấy. Người ấy mở trang này, chọn <b>Ghép với ảnh nhận được</b>, tải ảnh lên và chụp nửa còn lại.',
  sendHalf:'Gửi cho người ấy',again:'Chụp lại',halfMade:'Đã tạo nửa ảnh của bạn. Lưu về rồi gửi cho người ấy.',shareText:'Nửa ảnh Noel của mình đây, bạn chụp nửa còn lại nhé: ',
- doneKick:'Hoàn tất',doneH:'Dải ảnh của hai bạn',doneP:'Chọn màu khung rồi lưu về máy. File khổ A4 gồm 2 dải ảnh cạnh nhau, đúng để in 1 tặng 1 và cắt theo vạch.',save:'Lưu ảnh khổ A4',saveOne:'Lưu dải đơn',toPrint:'Gửi quán in',sendZalo:'Nhắn TUNIA',ctH:'Gửi ảnh cho TUNIA',ctP:'Chọn nơi bạn muốn nhắn. Nhớ gửi kèm ảnh vừa lưu và mã hẹn nhé.',ctZ:'Zalo OA TUNIA',ctZs:'Nhắn trực tiếp với quán',ctI:'Instagram TUNIA',ctX:'Để sau',ctSoon:'Sắp có',brH:'Mở bằng Chrome hoặc Safari nhé',brP:'Để chụp ảnh online mượt nhất (bật camera, gọi video 2 người), khách vui lòng dùng trình duyệt Chrome hoặc Safari.',brA:'Android · máy tính',brB:'iPhone · iPad · Mac',brW:'Bạn đang mở trong app (Zalo, Facebook, Instagram…) nên camera có thể không chạy. Bấm dấu ⋯ rồi chọn “Mở bằng trình duyệt”.',brX:'Đã hiểu',qH:'Nhắn TUNIA ngay',qs1:'Điền form đặt lịch bên dưới',qs2:'Bấm Sao chép tin nhắn',qs3:'Bấm icon Zalo hoặc Instagram',qs4:'Dán tin nhắn và gửi',qS:'Bấm vào Zalo hoặc Instagram để hỏi giờ, gửi ảnh và nhận mã hẹn.',doneHint:'Ở Sài Gòn: lưu ảnh, bấm Gửi quán in để đặt lịch, rồi gửi ảnh kèm mã cho TUNIA.',doneOk:'Bạn có thể lưu ảnh hoặc gửi quán in.',
+ doneKick:'Final touches',doneH:'Dải ảnh <em>của hai bạn</em>',doneP:'Tuỳ chỉnh thoải mái: lời nhắn, sticker, màu nền, chỉnh màu ảnh, đổi sang dạng thiệp. Xong thì lưu, chia sẻ hoặc làm video.',save:'Lưu bản A4',saveOne:'Lưu dải ảnh',toPrint:'Gửi TUNIA in giúp mình',sendZalo:'Nhắn TUNIA',ctH:'Gửi ảnh cho TUNIA',ctP:'Chọn nơi bạn muốn nhắn. Nhớ gửi kèm ảnh vừa lưu và mã hẹn nhé.',ctZ:'Zalo OA TUNIA',ctZs:'Nhắn trực tiếp với quán',ctI:'Instagram TUNIA',ctX:'Để sau',ctSoon:'Sắp có',brH:'Mở bằng Chrome hoặc Safari nhé',brP:'Để chụp ảnh online mượt nhất (bật camera, gọi video 2 người), khách vui lòng dùng trình duyệt Chrome hoặc Safari.',brA:'Android · máy tính',brB:'iPhone · iPad · Mac',brW:'Bạn đang mở trong app (Zalo, Facebook, Instagram…) nên camera có thể không chạy. Bấm dấu ⋯ rồi chọn “Mở bằng trình duyệt”.',brX:'Đã hiểu',qH:'Nhắn TUNIA ngay',qs1:'Điền form đặt lịch bên dưới',qs2:'Bấm Sao chép tin nhắn',qs3:'Bấm icon Zalo hoặc Instagram',qs4:'Dán tin nhắn và gửi',qS:'Bấm vào Zalo hoặc Instagram để hỏi giờ, gửi ảnh và nhận mã hẹn.',doneHint:'Ở Sài Gòn: lưu ảnh, bấm Gửi quán in để đặt lịch, rồi gửi ảnh kèm mã cho TUNIA. Ảnh chỉ lưu trên máy bạn.',doneOk:'Bạn có thể lưu ảnh hoặc gửi quán in.',
  cvSub:'Giáng Sinh 2026',cvFoot:'Film & Frame · Sài Gòn',
  frKick:'Bộ sưu tập',frH:'Ngắm thôi, <em>ghép thì ghé.</em>',frLead:'Các bộ khung TUNIA đang có ở quán. Trên web chỉ để xem, muốn ghép ảnh và in thì ghé quán chụp nhé.',sheetCap:'Tấm A4 mẫu khi in. Bộ Hong Kong 1 và 2 dùng ảnh thật, các bộ khác là hình minh hoạ.',
  saKick:'Ảnh mẫu',saH:'Trông thế này <em>khi lên khung.</em>',saLead:'Chạm vào từng tấm để xem lớn, bật qua lại giữa khung trống và khung có ảnh.',demo:'Bộ Hong Kong 1 và 2 là ảnh thật chụp tại TUNIA. Các bộ còn lại là hình minh hoạ để thấy vị trí ô ảnh, ảnh thật sẽ sớm cập nhật.',
@@ -546,7 +652,7 @@ const I={vi:{
  hhKick:'Happy hour',hhH:'In 1, <em>tặng 1.</em>',hhLead:'Đến đúng giờ, ảnh nhân đôi. Mang dải ảnh chụp trên web tới TUNIA trong khung giờ happy hour, in một tấm được tặng thêm một tấm.',
  hhWhen:'Khung giờ',hhDays:'Ngày áp dụng',hhFor:'Áp dụng cho',hhForV:'Ảnh chụp trên web',
  bkKick:'Hẹn lấy ảnh',bkH:'Chọn ngày, <em>quán in sẵn.</em>',bkLead:'Đặt lịch ghé quán, nhận mã hẹn, rồi gửi ảnh kèm mã cho TUNIA qua Zalo hoặc Instagram.',
- noAttach:'Chưa có ảnh đính kèm. Chụp ở phòng chụp phía trên, hoặc gửi ảnh cho quán sau khi đặt lịch.',attached:'Dải ảnh vừa chụp. Nhớ bấm Lưu ảnh để gửi file gốc cho quán.',
+ noAttach:'Chưa có ảnh đính kèm. Chụp ở phòng chụp phía trên, hoặc gửi ảnh cho quán sau khi đặt lịch.',attached:'Ảnh đã được lưu về máy và gắn vào đây. Điền thông tin để lấy mã hẹn, rồi gửi ảnh kèm mã cho TUNIA.',
  fName:'Tên của bạn',fPhone:'Số Zalo / điện thoại',fDate:'Ngày ghé quán',fSlot:'Khung giờ',fQty:'Số tấm in',fNote:'Ghi chú',fDrive:'Link Google Drive ảnh của bạn (nên có)',driveWarn:'<b>Nên gửi ảnh gốc lên Google Drive</b> để in ra đẹp nhất, ảnh gửi qua Zalo hay Messenger thường bị giảm chất lượng. Nhớ bấm <b>Chia sẻ → Bất kỳ ai có đường liên kết (Public)</b> để quán mở được ảnh, rồi dán link vào ô trên.',driveBad:'Link Drive cần bắt đầu bằng https://',rDrive:'Link ảnh',pNote:'Ví dụ: in thêm cho người ấy',
  hhSlot:' · in 1 tặng 1',hhYes:'Khung giờ này đang happy hour: in 1 tặng 1.',hhNo:t=>`Happy hour in 1 tặng 1: ${t}.`,getCode:'Lấy mã hẹn',formErr:'Điền tên, số điện thoại và ngày ghé quán nhé.',
  tKick:'Mã hẹn của bạn',tP:'Làm 2 bước dưới đây để TUNIA in sẵn ảnh cho bạn.',tS1:'Sao chép tin nhắn',tS2:'Bấm vào Zalo hoặc Instagram để gửi cho TUNIA, rồi dán tin nhắn',copied2:'Đã sao chép tin nhắn. Dán vào khung chat rồi gửi nhé.',icSoon:'Sắp có',copyMsg:'Sao chép tin nhắn',openZalo:'Nhắn TUNIA (Zalo / IG)',copied:'Đã sao chép. Dán vào Zalo cùng ảnh nhé.',
@@ -556,11 +662,20 @@ const I={vi:{
  saveH:'Lưu ảnh',saveP:'Nếu ảnh chưa tự tải về: trên điện thoại nhấn giữ vào ảnh và chọn Lưu ảnh, trên máy tính bấm chuột phải. Nếu đây là nửa của bạn, gửi nó cho người ấy nhé.',
  days:['CN','T2','T3','T4','T5','T6','T7']
 },en:{
+ mLbl:'Photo booth · Christmas 2026',eCap:'Caption',eStk:'Stickers',eCol:'Colour & backdrop',eAdj:'Adjust',eLay:'Layout',oFont:'Lettering',fTay:'Handwritten',fCo:'Classic',fDam:'Bold',
+ stkHint:'Tap a sticker to add it, then drag it on the photo. Tap a placed sticker to resize, rotate or remove it.',stkRot:'Rotate',stkDel:'Remove',stkClr:'Clear all stickers',
+ aB:'Brightness',aW:'Warmth',aG:'Film grain',aR:'Reset',lStrip:'Strip',lStripS:'4 photos, classic booth',lCard:'Card',lCardS:'4 photos side by side, send it like a postcard',saveCard:'Save card',
+ upH:'Want it in your hands?',upP:'TUNIA can print this on real photo paper for you to pick up in Saigon.',upHHnow:h=>`It is happy hour right now: print 1, get 1 until ${h} today.`,upHH:s=>`Happy hour, print 1 get 1: ${s}.`,
+ upLater:'Maybe later',upMini:'Print this at TUNIA →',nudge:'Saved. If you would like a paper copy, TUNIA can print it for you.',nudgeGo:'See how',
+ mHint:'Tip: tap the photo to add stickers',sndOn:'Sound on',sndOff:'Sound off',
+ hKick:'TUNIA Film & Frame · Christmas 2026',hH:'<i>4 poses.</i><i>1 strip.</i><i><em>0 distance.</em></i>',hLead:'A free online Christmas photo booth for two, even miles apart. Shoot four poses, get one strip, print it at TUNIA in Saigon.',swipe:'swipe for more →',hhPill:'Print 1 get 1',
+ oCap:'Caption',pCap:'Or write your own…',caps:['Merry Christmas','To you ♥','Miss you','Happy Holidays','Ho ho ho'],oColor:'Frame colour',oExtra:'Extras',xStk:'Holly stickers',xDate:'Date stamp',
+ shareS:'Share',vid:'Video for Reels',vMaking:'Making your video, about 5 seconds…',vNo:'This browser cannot make the video. Try the latest Chrome or Safari.',saveVH:'Save video',saveVP:'If it did not download: press and hold the video (or tap ⋮) to save it. Posting on Reels or TikTok? Tag @tuniafilm_frame.',
  nBooth:'Christmas booth',nFrames:'In-store frames',nSamples:'Samples',nHappy:'Happy hour',nBook:'Book pickup',navCta:'Start shooting',
  heroKick:'Christmas 2026 · TUNIA Film & Frame',heroH1:'Split the frame, <em>double</em> the merry.',
  heroLead:'You take your half, they take theirs, whether they live across town or across the world. TUNIA stitches it into one strip, and printing it in-store comes with a bonus copy.',
  heroCta1:'Start shooting',heroCta2:'See in-store frames',f1:'poses per strip',f2:'to shoot online',f3:'at happy hour',sticker:'print one, get one',
- mq:['Miles apart, one frame','Shoot online, print in-store','Happy hour: buy one, get one','One strip, two cities','Made in Saigon'],
+ mq:['4 poses · 1 strip','Shoot online, print in-store','Happy hour: print 1 get 1','Miles apart, one frame','Made in Saigon'],
  howKick:'How it works',howH:'Four steps, <em>one strip</em>.',howLead:'No scheduling, no need to be online together. Each of you shoots your half whenever it suits.',
  s1b:'Shoot your half',s1:'Four poses in a row, each with a cue and a countdown.',s2b:'Send it over',s2:'One photo via WhatsApp, Messenger or Instagram.',s3b:'They finish it',s3:'They open this page, upload it and shoot the other half.',s4b:'Save it, or print it',s4:'In Saigon? Book a slot and pick up prints at TUNIA.',
  bKick:'The Christmas booth',bH:'4 poses. 1 strip. <em>0 distance.</em>',bLead:'Pick a mode, open the camera, then press the round shutter for each shot. Not happy? Tap a photo to retake it.',
@@ -569,10 +684,10 @@ const I={vi:{
  lConn:'Connecting…',lWait:'Room is open. Send the code or link and wait for them to join.',lOn:'Connected. You can see each other. Either of you can press the shutter and both phones count down together.',lLost:'Lost the connection. Create or join a room again.',
  lNoRoom:'We could not find that room. Check the code.',lErr:'Could not connect. Try another network (Wi-Fi or mobile data) and create a new room.',lNoLib:'Could not load the connection module. Check your network and retry.',
  lNeed:'Create or join a room, wait until they connect, then press the shutter.',lHostOnly:'The room creator presses Start. You just get ready to pose.',lJoinHint:'You are invited to a booth room. Tap Join to begin.',
- poseLive:'Create a room or enter a code to shoot together.',oTimer:'Timer',oFilter:'Filter',
- fl_goc:'Original',fl_film:'Warm film',fl_bw:'B&W',fl_hk:'Old Hong Kong',fl_noel:'Noel red',fl_mo:'Dreamy',
+ poseLive:'Create a room or enter a code to shoot together.',oTimer:'Timer',oFilter:'Pick a style',
+ fl_goc:'Natural',fl_film:'Warm film',fl_bw:'B&W',fl_hk:'Old HK',fl_noel:'Noel red',fl_mo:'Dreamy',
  impBtn:'Choose the photo they sent',impNote:'It is named like TUNIA-nua-cua-ban.jpg',impBad:'That is not a TUNIA half-strip. Pick the photo they just sent you.',impOk:'Got their half. Press Start to shoot yours.',
- start:'Open camera',you:'You',them:'Them',stWait:'Waiting for them to join…',cancel:'Cancel',shView:'View strip ♥',shOpen:'Open camera',shNth:(a,b)=>`Shoot ${a}/${b}`,shBusy:'Get ready…',shHint:'Tap a finished photo to retake it.',tOff:'Off',lWaitPhoto:'Waiting for their photo…',oMir:'Saved photo',mir0:'As is',mir1:'Mirrored',mirNote:'The preview stays mirrored so posing feels natural. Saved photos keep the true orientation, so text is not reversed.',lN1:'Your name',lN2:'Their name',lN2b:'Second name',lC1:'You are in',lC2:'They are in',pN1:'Minh',pN2:'Alex',pC1:'Saigon',pC2:'London',
+ start:'Start',you:'You',them:'Them',stWait:'Waiting for them to join…',cancel:'Cancel',shView:'View strip ♥',shOpen:'Open camera',shNth:(a,b)=>`Shoot ${a}/${b}`,shBusy:'Get ready…',shHint:'Tap a finished photo to retake it.',tOff:'Off',lWaitPhoto:'Waiting for their photo…',oMir:'Saved photo',mir0:'As is',mir1:'Mirrored',mirNote:'The preview stays mirrored so posing feels natural. Saved photos keep the true orientation, so text is not reversed.',lN1:'Your name',lN2:'Their name',lN2b:'Second name',lC1:'You are in',lC2:'They are in',pN1:'Minh',pN2:'Alex',pC1:'Saigon',pC2:'London',
  noCam:'Camera not working?',noCamP:'Pick up to 4 photos you already have and we will place them in the strip.',yourPics:'Your photos',
  phOther:'their half',poseIdle:'Pick a mode, open the camera, then press the round shutter.',poseNeed:'Upload the photo they sent, then open the camera.',poseLast:'Press the shutter to shoot the other half.',poseAgain:'Press the shutter to retake.',
  poseN:(i,n,p)=>`Pose ${i}/${n} · ${p}`,poses:['Big smile, eyes on the lens','Lean in toward the middle','Hands up: a heart or a peace sign','Blow a kiss across the line'],
@@ -580,7 +695,7 @@ const I={vi:{
  needHalf:'Choose the photo they sent first.',camErr:'We could not open the camera. Allow camera access, or open this page in Chrome or Safari. You can still pick photos below.',
  halfKick:'Step 2 of 3',halfH:'Your half is ready',halfP:'Send this photo to them. They open this page, choose <b>Finish a strip</b>, upload it and shoot the other half.',
  sendHalf:'Send it to them',again:'Retake',halfMade:'Your half is ready. Save it and send it over.',shareText:'Here is my half of our Christmas strip, take yours: ',
- doneKick:'All done',doneH:'Your strip, together',doneP:'Pick a frame colour and save. The A4 file holds 2 strips side by side, ready for print one get one, cut along the marks.',save:'Save as A4',saveOne:'Save single strip',toPrint:'Print in-store',sendZalo:'Message TUNIA',ctH:'Send your photo to TUNIA',ctP:'Pick where to message us. Attach the photo you saved and your pickup code.',ctZ:'TUNIA Zalo OA',ctZs:'Chat with the shop directly',ctI:'TUNIA on Instagram',ctX:'Later',ctSoon:'Coming soon',brH:'Please open in Chrome or Safari',brP:'For the smoothest online shoot (camera access, two-person video), please use Chrome or Safari.',brA:'Android · desktop',brB:'iPhone · iPad · Mac',brW:'You seem to be inside an app (Zalo, Facebook, Instagram…), so the camera may not work. Tap the ⋯ menu and choose “Open in browser”.',brX:'Got it',qH:'Message TUNIA now',qs1:'Fill in the booking form below',qs2:'Tap Copy message',qs3:'Tap the Zalo or Instagram icon',qs4:'Paste the message and send',qS:'Tap Zalo or Instagram to ask about times, send your photo and get your pickup code.',doneHint:'In Saigon? Save it, tap Print in-store to book, then send the photo and code to TUNIA.',doneOk:'Save it or send it to print.',
+ doneKick:'All done',doneH:'Your strip, <em>together</em>',doneP:'Make it yours: captions, stickers, backdrops, colour tweaks, or switch to a card. Then save, share or make a video.',save:'Save A4',saveOne:'Save strip',toPrint:'Ask TUNIA to print it',sendZalo:'Message TUNIA',ctH:'Send your photo to TUNIA',ctP:'Pick where to message us. Attach the photo you saved and your pickup code.',ctZ:'TUNIA Zalo OA',ctZs:'Chat with the shop directly',ctI:'TUNIA on Instagram',ctX:'Later',ctSoon:'Coming soon',brH:'Please open in Chrome or Safari',brP:'For the smoothest online shoot (camera access, two-person video), please use Chrome or Safari.',brA:'Android · desktop',brB:'iPhone · iPad · Mac',brW:'You seem to be inside an app (Zalo, Facebook, Instagram…), so the camera may not work. Tap the ⋯ menu and choose “Open in browser”.',brX:'Got it',qH:'Message TUNIA now',qs1:'Fill in the booking form below',qs2:'Tap Copy message',qs3:'Tap the Zalo or Instagram icon',qs4:'Paste the message and send',qS:'Tap Zalo or Instagram to ask about times, send your photo and get your pickup code.',doneHint:'In Saigon? Save it, tap Print in-store to book, then send the photo and code to TUNIA.',doneOk:'Save it or send it to print.',
  cvSub:'Christmas 2026',cvFoot:'Film & Frame · Saigon',
  frKick:'The collection',frH:'Browse here, <em>frame in-store.</em>',frLead:'The frame sets waiting at TUNIA. They are view-only online; to put your photos in them, come shoot with us.',sheetCap:'A sample A4 print sheet. Hong Kong I and II use real shots; other sets are illustrations.',
  saKick:'Samples',saH:'How it looks <em>once framed.</em>',saLead:'Tap any print to see it large, and flip between the empty frame and a filled one.',demo:'Hong Kong I and II are real TUNIA shots. Other sets are illustrations showing where photos go; real photos are coming soon.',
@@ -588,7 +703,7 @@ const I={vi:{
  hhKick:'Happy hour',hhH:'Print one, <em>get one.</em>',hhLead:'Right on time, twice the prints. Bring a strip shot on this site to TUNIA during happy hour: print one and the second is on us.',
  hhWhen:'Hours',hhDays:'Days',hhFor:'Valid for',hhForV:'Strips shot on this site',
  bkKick:'Book pickup',bkH:'Pick a day, <em>we print it.</em>',bkLead:'Book a visit, get a pickup code, then send your photo and code to TUNIA on Zalo or Instagram.',
- noAttach:'No photo attached yet. Shoot one in the booth above, or send it to us after booking.',attached:'Your new strip. Remember to tap Save photo so you can send us the full file.',
+ noAttach:'No photo attached yet. Shoot one in the booth above, or send it to us after booking.',attached:'Your photo is saved to your device and attached here. Fill in the form for a pickup code, then send the photo and code to TUNIA.',
  fName:'Your name',fPhone:'Phone / WhatsApp / Zalo',fDate:'Visit date',fSlot:'Time slot',fQty:'Prints',fNote:'Note',fDrive:'Google Drive link to your photo (recommended)',driveWarn:'<b>Upload the original photo to Google Drive</b> for the best print quality, since photos sent through Zalo or Messenger get compressed. Tap <b>Share → Anyone with the link (Public)</b> so we can open it, then paste the link above.',driveBad:'The Drive link must start with https://',rDrive:'Photo link',pNote:'e.g. an extra copy for them',
  hhSlot:' · buy one, get one',hhYes:'This slot is happy hour: print one, get one.',hhNo:t=>`Happy hour, print one get one: ${t}.`,getCode:'Get my code',formErr:'Please add your name, phone number and visit date.',
  tKick:'Your pickup code',tP:'Follow the 2 steps below so TUNIA can print ahead for you.',tS1:'Copy the message',tS2:'Tap Zalo or Instagram to open TUNIA, then paste it',copied2:'Message copied. Paste it into the chat and send.',icSoon:'Coming soon',copyMsg:'Copy message',openZalo:'Message TUNIA (Zalo / IG)',copied:'Copied. Paste it into the chat with your photo.',
@@ -646,7 +761,7 @@ document.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)re
   modalKind=c.dataset.kind;
   if(modalKind==='f'){items=SETS[setI].frames.map(f=>({...f,set:SETS[setI]}));openItem(+c.dataset.i)}
   else{items=sampList();openItem(items.findIndex(f=>f.id===c.dataset.id))}});
-const closeM=()=>{$('#modal').classList.remove('show');$('#saveM').classList.remove('show')};
+const closeM=()=>{$('#modal').classList.remove('show');$('#saveM').classList.remove('show');try{$('#saveVid').pause()}catch(e){}};
 $('#mX').onclick=closeM;$('#sX').onclick=closeM;$('#mTog').onclick=()=>{showFilled=!showFilled;openItem(cur,true)};
 $('#mPrev').onclick=()=>openItem(cur-1,true);$('#mNext').onclick=()=>openItem(cur+1,true);
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeM()}));
@@ -660,7 +775,7 @@ const strip=$('#strip'),vMe=$('#vMe'),vOther=$('#vOther');
 let role=null,peer=null,conn=null,rstream=null,liveKey='',tsec=[0,3,5,10].includes(store.get('tunia-timer'))?store.get('tunia-timer'):3,sc=0,abortTok=null,flip=store.get('tunia-flip')===1,curFilter=store.get('tunia-filter')||'goc';
 const isGuest=()=>mode==='live'&&role==='guest';
 const setStatus=(k,ok)=>{statusKey=k||'';statusOk=!!ok;$('#status').textContent=k?t(k):'';$('#status').classList.toggle('ok',statusOk)};
-const setPose=(k)=>{poseState=k;$('#pose').textContent=typeof k==='string'?t(k):k();$('#shPose').textContent=$('#pose').textContent};
+const setPose=(k)=>{poseState=k;const tx=typeof k==='string'?t(k):k(),cut=tx.indexOf(' · ');$('#poseNo').textContent=cut>0?tx.slice(0,cut):'';$('#pose').textContent=cut>0?tx.slice(cut+3):tx;$('#shPose').textContent=$('#pose').textContent};
 const myHalf=()=>(mode==='second'||isGuest())?'hr':'hl';
 const theirHalf=()=>myHalf()==='hl'?'hr':'hl';
 function buildStrip(){strip.innerHTML=Array.from({length:N},(_,i)=>`<div class="slot${i===0?' first':''}"><div class="h hl"><div class="ph">${i===0?esc(t('phOther')):''}</div><img alt="" hidden></div><div class="h hr"><div class="ph">${i===0?esc(t('phOther')):''}</div><img alt="" hidden></div></div>`).join('')}
@@ -709,7 +824,7 @@ function updStage(){const on=mode==='live'&&!!stream,st=$('#stage');st.hidden=!o
   if(rstream&&$('#sOt').srcObject!==rstream)$('#sOt').srcObject=rstream;
   $('#sWt').textContent=rstream?'':t('stWait');$('#sWt').hidden=!!rstream;
   $('#sMeN').textContent=$('#n1').value.trim()||t('you');$('#sOtN').textContent=$('#n2').value.trim()||t('them')}
-function updShut(){updStage();const b=$('#shBtn');let st='on',info;
+function updShut(){updStage();if(typeof shutVis!=='undefined')$('#shut').classList.toggle('on',shutVis&&(!!stream||MOB.matches)&&!$('#result').classList.contains('show'));const b=$('#shBtn');let st='on',info;
   if(!stream){st='off';info=t('shOpen')}
   else if(busy){st='wait';info=t('shBusy')}
   else if(mine.every(Boolean)&&sc<0){st='done';info=t('shView')}
@@ -724,12 +839,12 @@ async function takeShot(i,sec){if(busy)return false;busy=true;const tok={c:false
   if(sec>0){const cd=document.createElement('div');cd.className='cd';slotEl(i).querySelector('.'+myHalf()).appendChild(cd);
     for(let n=sec;n>0&&!tok.c;n--){cd.textContent=n;$('#scd').textContent=n;await sleepC(1000,tok)}cd.remove();$('#scd').textContent=''}
   if(tok.c){busy=false;abortTok=null;updShut();return false}
-  $('#flash').style.opacity=.8;mine[i]=grab(mode==='both'?2.05:1);if(mode==='live')send({t:'photo',i,d:mine[i]});
+  sClick();$('#flash').style.opacity=.8;mine[i]=grab(mode==='both'?2.05:1);if(mode==='live')send({t:'photo',i,d:mine[i]});
   await sleep(160);$('#flash').style.opacity=0;busy=false;abortTok=null;
   const n=nextIdx();place(n);
   setPose(n>=0?()=>t('poseN')(n+1,N,t('poses')[n]):'poseDone');updShut();return true}
 function cancelShot(){if(abortTok){abortTok.c=true;if(mode==='live')send({t:'cancel'})}}
-async function onShutter(){if(busy)return;
+async function onShutter(){if(busy)return;if(sndOn)ac();
   if(!stream){if(await camOn()){place(sc<0?0:sc);setPose(()=>t('poseN')((sc<0?0:sc)+1,N,t('poses')[sc<0?0:sc]))}updShut();return}
   if(mode==='second'&&!theirs.every(Boolean)){setStatus('needHalf');$('#impBox').scrollIntoView({block:'center',behavior:'smooth'});return}
   if(mode==='live'&&(!conn||!conn.open||!rstream)){setStatus('lNeed');return}
@@ -742,7 +857,8 @@ $('#shTmr').onclick=()=>{if(busy)return;const L=[0,3,5,10];setTimer(L[(L.indexOf
 strip.addEventListener('click',e=>{if(busy||!stream)return;const sl=e.target.closest('.slot');if(!sl)return;const j=[...strip.children].indexOf(sl);if(j<0)return;
   $('#result').classList.remove('show');place(j);setPose(()=>t('poseN')(j+1,N,t('poses')[j]));updShut()});
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&document.activeElement===document.body&&$('#shut').classList.contains('on')){e.preventDefault();onShutter()}});
-new IntersectionObserver(es=>es.forEach(en=>$('#shut').classList.toggle('on',en.isIntersecting)),{threshold:.12}).observe($('#booth'));
+let shutVis=false;const MOB=matchMedia('(max-width:860px)');
+new IntersectionObserver(es=>es.forEach(en=>{shutVis=en.isIntersecting;updShut()}),{threshold:.12}).observe($('#booth'));MOB.addEventListener&&MOB.addEventListener('change',()=>updShut());
 const imgCache={};
 const loadImg=src=>src?(imgCache[src]||(imgCache[src]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src}))):Promise.resolve(null);
 const readFile=f=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.onerror=()=>r(null);fr.readAsDataURL(f)});
@@ -776,7 +892,8 @@ function applyOps(d,ops){const cl=v=>v<0?0:v>255?255:v;
         const R=r*(.213+c*.787-n*.213)+g*(.715-c*.715-n*.715)+b*(.072-c*.072+n*.928),G=r*(.213-c*.213+n*.143)+g*(.715+c*.285+n*.140)+b*(.072-c*.072-n*.283),B=r*(.213-c*.213-n*.787)+g*(.715-c*.715+n*.715)+b*(.072+c*.928+n*.072);r=R;g=G;b=B}
       r=cl(r);g=cl(g);b=cl(b)}
     d[i]=r;d[i+1]=g;d[i+2]=b}}
-function renderFilters(){$('#flt').innerHTML=FILTERS.map(f=>`<button type="button" data-k="${f.k}" aria-pressed="${f.k===curFilter}">${esc(t('fl_'+f.k))}</button>`).join('')}
+const STY='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 104"><rect width="84" height="104" fill="#8E2A22"/><path d="M62 14l14 30H48z" fill="#2F5A2E"/><path d="M62 26l16 32H46z" fill="#3E7A3A"/><circle cx="56" cy="40" r="2.2" fill="#F3C14B"/><circle cx="68" cy="50" r="2.2" fill="#F3C14B"/><circle cx="14" cy="18" r="1.6" fill="#fff"/><circle cx="30" cy="10" r="1.2" fill="#fff"/><circle cx="40" cy="24" r="1.4" fill="#fff"/><path d="M10 104q0-34 26-34t26 34z" fill="#F1ECE1"/><circle cx="36" cy="52" r="15" fill="#E7B48F"/><path d="M20 50a16 17 0 0 1 32 0q-16-10-32 0z" fill="#2B2118"/><path d="M22 42q14-22 30 0z" fill="#C8312A"/><circle cx="52" cy="34" r="4" fill="#fff"/><circle cx="31" cy="53" r="1.5" fill="#2B2118"/><circle cx="41" cy="53" r="1.5" fill="#2B2118"/><path d="M31 59q5 4 10 0" stroke="#9E3B2C" stroke-width="1.6" fill="none"/></svg>');
+function renderFilters(){$('#flt').innerHTML=FILTERS.map(f=>`<button type="button" data-k="${f.k}" aria-pressed="${f.k===curFilter}"><img src="${STY}" alt="" style="filter:${cssOf(f)}${f.glow?' brightness(1.05) blur(.3px)':''}">${esc(t('fl_'+f.k))}</button>`).join('')}
 function setFilter(k,silent){curFilter=k;store.set('tunia-filter',k);$('#booth').style.setProperty('--vf',cssOf(FILTERS.find(f=>f.k===k)||FILTERS[0]));renderFilters();if(!silent)send({t:'filter',k})}
 $('#flt').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!busy)setFilter(b.dataset.k)});
 function setTimer(n){tsec=n;store.set('tunia-timer',n);document.querySelectorAll('#tmr button').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.k)===n));if(typeof updShut==='function'&&$('#shTmr'))updShut()}
@@ -823,45 +940,187 @@ $('#lCopy').onclick=async()=>{const code=$('#lRoom').textContent,url=location.or
   try{if(navigator.share){await navigator.share({title:'TUNIA Christmas booth',text:t('lShare')+' '+code,url});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(url)}catch(e){}setLiveMsg('lCopied',true)};
 /* compose */
-const THEMES={tuyet:{bg:'#7E1F1B',ink:'#F3DDB0',sub:'#F1D9C9',line:'#C9A25B',slot:'#5d1714'},thong:{bg:'#3D4530',ink:'#F1ECE1',sub:'#D9D3BF',line:'#C9A25B',slot:'#2C3223'},kem:{bg:'#F1ECE1',ink:'#7E1F1B',sub:'#3D4530',line:'#C9A25B',slot:'#E2D9C6'}};
+const THEMES={tuyet:{bg:'#7E1F1B',ink:'#F3DDB0',sub:'#F1D9C9',line:'#C9A25B',slot:'#5d1714'},thong:{bg:'#3D4530',ink:'#F1ECE1',sub:'#D9D3BF',line:'#C9A25B',slot:'#2C3223'},kem:{bg:'#F1ECE1',ink:'#7E1F1B',sub:'#3D4530',line:'#C9A25B',slot:'#E2D9C6',lt:1},noir:{bg:'#141311',ink:'#F3DDB0',sub:'#C9C4AF',line:'#C9A25B',slot:'#2A2824'},giay:{bg:'#FFFFFF',ink:'#141311',sub:'#6E6A62',line:'#141311',slot:'#E8E2D6',lt:1},
+ caro:{bg:'#F6EEE6',ink:'#8E1F1A',sub:'#3D4530',line:'#8E1F1A',slot:'#E8D9CC',lt:1,pat:'caro'},beo:{bg:'#D4A56A',ink:'#2A1A10',sub:'#3A2416',line:'#2A1A10',slot:'#3A2416',lt:1,pat:'beo'}};
+if(!THEMES[theme])theme='tuyet';
+const LAY={strip:{W:900,H:2040},card:{W:1500,H:1100}};
+let capIdx=store.get('tunia-cap')??0,capOwn=store.get('tunia-capt')||'',capFont=store.get('tunia-capf')||'tay',layout=store.get('tunia-lay')==='card'?'card':'strip',
+ xtra=Object.assign({stk:true,date:true},store.get('tunia-xtra')||{}),adj={b:0,w:0,g:0},stks=[],sel=-1;
+const capText=()=>capOwn.trim()||t('caps')[capIdx]||'Merry Christmas';
 function cover(x,img,X,Y,W,H){const s=Math.max(W/img.width,H/img.height),w=img.width*s,h=img.height*s;x.drawImage(img,X+(W-w)/2,Y+(H-h)/2,w,h)}
 function rr(x,X,Y,W,H,r){x.beginPath();x.roundRect?x.roundRect(X,Y,W,H,r):x.rect(X,Y,W,H)}
 function holly(x,cx,cy,s,flip){x.save();x.translate(cx,cy);x.scale(flip?-s:s,s);x.fillStyle='#2F5A2E';for(const a of[-.5,.5]){x.save();x.rotate(a);x.beginPath();x.ellipse(0,-30,14,32,0,0,Math.PI*2);x.fill();x.restore()}x.fillStyle='#C8312A';[[-8,0],[8,2],[0,-10]].forEach(([a,b])=>{x.beginPath();x.arc(a,b,9,0,Math.PI*2);x.fill()});x.restore()}
+/* --- stickers: vẽ bằng code, tâm (0,0), cỡ khoảng 100 --- */
+const star5=(x,R,r,n)=>{x.beginPath();for(let i=0;i<n*2;i++){const a=-Math.PI/2+i*Math.PI/n,d=i%2?r:R;x.lineTo(Math.cos(a)*d,Math.sin(a)*d)}x.closePath()};
+const heartP=(x,s)=>{x.beginPath();x.moveTo(0,30*s);x.bezierCurveTo(-62*s,-8*s,-30*s,-58*s,0,-24*s);x.bezierCurveTo(30*s,-58*s,62*s,-8*s,0,30*s);x.closePath()};
+const STK={
+ star:x=>{star5(x,48,20,5);x.fillStyle='#F1C24B';x.fill();x.lineWidth=4;x.strokeStyle='#B5861F';x.stroke()},
+ heart:x=>{heartP(x,1.25);x.fillStyle='#D2453B';x.fill();x.beginPath();x.ellipse(-18,-20,8,5,-.6,0,7);x.fillStyle='rgba(255,255,255,.55)';x.fill()},
+ snow:x=>{x.strokeStyle='#fff';x.lineCap='round';x.lineWidth=7;for(let i=0;i<6;i++){x.save();x.rotate(i*Math.PI/3);x.beginPath();x.moveTo(0,0);x.lineTo(0,-44);x.moveTo(0,-26);x.lineTo(-12,-36);x.moveTo(0,-26);x.lineTo(12,-36);x.stroke();x.restore()}x.strokeStyle='rgba(120,160,200,.6)';x.lineWidth=2;for(let i=0;i<6;i++){x.save();x.rotate(i*Math.PI/3);x.beginPath();x.moveTo(0,0);x.lineTo(0,-44);x.stroke();x.restore()}},
+ bow:x=>{x.fillStyle='#C8312A';x.strokeStyle='#8E1F1A';x.lineWidth=3;for(const s of[-1,1]){x.beginPath();x.moveTo(0,0);x.bezierCurveTo(s*50,-40,s*56,30,0,0);x.fill();x.stroke();x.beginPath();x.moveTo(s*4,6);x.lineTo(s*26,46);x.lineTo(s*14,44);x.lineTo(s*2,10);x.fill()}x.beginPath();x.arc(0,0,10,0,7);x.fill();x.stroke()},
+ cane:x=>{x.lineCap='round';x.lineWidth=18;const p=()=>{x.beginPath();x.moveTo(10,46);x.lineTo(10,-18);x.arc(-8,-18,18,0,Math.PI,true)};p();x.strokeStyle='#fff';x.stroke();x.setLineDash([12,12]);p();x.strokeStyle='#D2453B';x.stroke();x.setLineDash([])},
+ holly:x=>holly(x,0,14,1.05,false),
+ gift:x=>{x.fillStyle='#3E7A3A';x.fillRect(-36,-16,72,56);x.fillStyle='#4E9147';x.fillRect(-42,-30,84,18);x.fillStyle='#F1C24B';x.fillRect(-7,-30,14,70);x.beginPath();x.ellipse(-14,-36,14,9,-.5,0,7);x.ellipse(14,-36,14,9,.5,0,7);x.fill()},
+ tree:x=>{x.fillStyle='#2F6B2E';for(const[y,w]of[[-44,26],[-18,38],[10,50]]){x.beginPath();x.moveTo(0,y-14);x.lineTo(-w,y+26);x.lineTo(w,y+26);x.closePath();x.fill()}x.fillStyle='#6B4226';x.fillRect(-8,36,16,14);star5(x,10,4,5);x.save();x.translate(0,-60);star5(x,12,5,5);x.fillStyle='#F1C24B';x.fill();x.restore();['#D2453B','#F1C24B','#fff'].forEach((c,i)=>{x.fillStyle=c;x.beginPath();x.arc([-12,14,-4][i],[-14,6,24][i],5,0,7);x.fill()})},
+ hat:x=>{x.fillStyle='#D2453B';x.beginPath();x.moveTo(-40,20);x.quadraticCurveTo(-10,-60,40,-36);x.quadraticCurveTo(20,-10,40,20);x.fill();x.fillStyle='#fff';rr(x,-48,14,96,22,11);x.fill();x.beginPath();x.arc(42,-36,12,0,7);x.fill()},
+ spark:x=>{x.fillStyle='#fff';x.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,d=i%2?9:46;x.lineTo(Math.cos(a)*d,Math.sin(a)*d)}x.fill();x.fillStyle='#F6E3A6';x.beginPath();x.arc(30,-30,6,0,7);x.fill()},
+ xoxo:x=>{x.font='700 52px "Dancing Script",cursive';x.textAlign='center';x.textBaseline='middle';x.lineWidth=8;x.strokeStyle='#fff';x.strokeText('xoxo',0,0);x.fillStyle='#C8312A';x.fillText('xoxo',0,0)},
+ noel:x=>{x.font='700 44px "Dancing Script",cursive';x.textAlign='center';x.textBaseline='middle';x.lineWidth=8;x.strokeStyle='#fff';x.strokeText('Noel ♥',0,0);x.fillStyle='#2F5A2E';x.fillText('Noel ♥',0,0)}};
+const STKK=Object.keys(STK);
+function stkImg(k){const c=document.createElement('canvas');c.width=c.height=120;const x=c.getContext('2d');x.translate(60,60);STK[k](x);return c.toDataURL()}
+/* --- chỉnh ảnh: sáng, ấm, hạt film --- */
+const procCache={};
+function proc(img,src){if(!img)return null;if(!adj.b&&!adj.w)return img;const key=src.length+'|'+src.slice(-40)+'|'+adj.b+'|'+adj.w;if(procCache[key])return procCache[key];
+  const c=document.createElement('canvas');c.width=img.width;c.height=img.height;const x=c.getContext('2d'),ops=[['brightness',1+adj.b/100],['sepia',adj.w/100*.55],['saturate',1+adj.w/400]];
+  if(CF){x.filter=ops.map(([a,v])=>`${a}(${v})`).join(' ');x.drawImage(img,0,0)}else{x.drawImage(img,0,0);const d=x.getImageData(0,0,c.width,c.height);applyOps(d.data,ops);x.putImageData(d,0,0)}
+  return procCache[key]=c}
+let noiseC=null;function noise(){if(noiseC)return noiseC;noiseC=document.createElement('canvas');noiseC.width=noiseC.height=200;const x=noiseC.getContext('2d'),d=x.createImageData(200,200);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}x.putImageData(d,0,0);return noiseC}
+/* --- nền có hoạ tiết --- */
+function paintBg(x,W,H,T){x.fillStyle=T.bg;x.fillRect(0,0,W,H);
+  if(T.pat==='caro'){x.fillStyle='rgba(168,50,42,.32)';for(let i=0;i<W;i+=64)x.fillRect(i,0,32,H);for(let j=0;j<H;j+=64)x.fillRect(0,j,W,32)}
+  if(T.pat==='beo'){let sd=11;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;for(let i=0;i<W*H/6500;i++){const cx=r()*W,cy=r()*H,s=11+r()*12;x.save();x.translate(cx,cy);x.rotate(r()*6);
+    x.fillStyle='#B97E40';x.beginPath();x.ellipse(0,0,s*.9,s*.7,0,0,7);x.fill();x.fillStyle='#2E1C10';const n=3+Math.floor(r()*3);
+    for(let k=0;k<n;k++){const a=k*2*Math.PI/n+r()*.5;x.save();x.translate(Math.cos(a)*s*1.05,Math.sin(a)*s*.85);x.rotate(a+1.6);x.beginPath();x.ellipse(0,0,s*(.42+r()*.2),s*(.2+r()*.1),0,0,7);x.fill();x.restore()}x.restore()}
+    for(let i=0;i<W*H/9000;i++){x.fillStyle='#2E1C10';x.beginPath();x.ellipse(r()*W,r()*H,3+r()*4,2+r()*3,r()*3,0,7);x.fill()}}}
+function slotRects(W){if(layout==='card'){const cw=(W-120-40)/2,ch=cw/2,top=225;return[0,1,2,3].map(i=>[60+(i%2)*(cw+40),top+Math.floor(i/2)*(ch+30),cw,ch])}
+  const Wd=W-120,rowH=(Wd-16)/2;return[0,1,2,3].map(i=>[60,220+i*(rowH+22),Wd,rowH])}
+let drawing=null;
 async function draw(cv,S){S=S||1;
-  try{await Promise.all(['italic 700 70px "Playfair Display"','800 40px "Playfair Display"','italic 500 34px "Playfair Display"','500 22px "Be Vietnam Pro"'].map(f=>document.fonts.load(f)))}catch(e){}
-  const T=THEMES[theme],c=cv||$('#out'),x=c.getContext('2d'),W=900,H=2040;if(S!==1){c.width=Math.round(W*S);c.height=Math.round(H*S)}x.setTransform(S,0,0,S,0,0);
-  x.fillStyle=T.bg;x.fillRect(0,0,W,H);
-  let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;x.fillStyle=theme==='kem'?'rgba(126,31,27,.12)':'rgba(255,255,255,.18)';for(let i=0;i<130;i++){x.beginPath();x.arc(rnd()*W,rnd()*H,1.5+rnd()*3.5,0,Math.PI*2);x.fill()}
-  x.strokeStyle=T.line;x.lineWidth=3;x.strokeRect(24,24,W-48,H-48);x.lineWidth=1;x.strokeRect(34,34,W-68,H-68);
-  holly(x,90,95,1,false);holly(x,W-90,95,1,true);
+  try{await Promise.all(['700 92px "Dancing Script"','800 40px "Playfair Display"','italic 500 34px "Playfair Display"','500 22px "Be Vietnam Pro"','900 60px Archivo'].map(f=>document.fonts.load(f)))}catch(e){}
+  const T=THEMES[theme],c=cv||$('#out'),x=c.getContext('2d'),{W,H}=LAY[layout],cw=Math.round(W*S),ch=Math.round(H*S);if(c.width!==cw)c.width=cw;if(c.height!==ch)c.height=ch;
   const me=$('#n1').value.trim(),ot=$('#n2').value.trim(),cm=$('#c1').value.trim(),co=$('#c2').value.trim();
   const sec=mode==='second'||isGuest(),left=sec?[ot,co]:[me,cm],right=sec?[me,cm]:[ot,co];
-  x.textAlign='center';x.fillStyle=T.ink;x.font='italic 700 70px "Playfair Display",serif';x.fillText('Merry Christmas',W/2,135);
+  const As=sec?theirs:mine,Bs=mode==='second'?mine:mode==='live'?(sec?mine:theirs):[];
+  const A=await Promise.all(As.map(loadImg)),B=await Promise.all(Bs.map(loadImg));
+  x.setTransform(S,0,0,S,0,0);paintBg(x,W,H,T);
+  let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  if(xtra.stk&&!T.pat){x.fillStyle=T.lt?'rgba(126,31,27,.12)':'rgba(255,255,255,.18)';for(let i=0;i<W*H/14000;i++){x.beginPath();x.arc(rnd()*W,rnd()*H,1.5+rnd()*3.5,0,Math.PI*2);x.fill()}}
+  x.strokeStyle=T.line;x.lineWidth=3;x.strokeRect(24,24,W-48,H-48);x.lineWidth=1;x.strokeRect(34,34,W-68,H-68);
+  const card=layout==='card',rects=slotRects(W),last=rects[3],by=last[1]+last[3];
+  if(T.pat){x.fillStyle='rgba(251,246,236,.94)';rr(x,70,58,W-140,card?150:152,18);x.fill();rr(x,W/2-260,by+22,520,card?120:166,18);x.fill()}
+  if(xtra.stk){holly(x,90,95,1,false);holly(x,W-90,95,1,true)}
+  x.textAlign='center';x.textBaseline='alphabetic';x.fillStyle=T.ink;
+  {const cp=capText(),F=capFont==='co'?s=>`italic 700 ${s}px "Playfair Display",serif`:capFont==='dam'?s=>`900 ${s}px Archivo,"Arial Narrow",sans-serif`:s=>`700 ${s}px "Dancing Script",cursive`;
+   const txt=capFont==='dam'?cp.toUpperCase():cp;let fs=capFont==='dam'?78:92;x.font=F(fs);if(capFont==='dam')try{x.fontStretch='condensed'}catch(e){}
+   while(fs>40&&x.measureText(txt).width>W-260){fs-=4;x.font=F(fs)}x.fillText(txt,W/2,card?135:140);try{x.fontStretch='normal'}catch(e){}}
   const nm=left[0]&&right[0]?left[0]+' & '+right[0]:(left[0]||right[0]);
-  x.fillStyle=T.sub;x.font='italic 500 34px "Playfair Display",serif';x.fillText(nm||t('cvSub'),W/2,188);
-  const Lx=60,Wd=W-120,top=220,gap=22,half=(Wd-16)/2,rowH=half;
-  const A=await Promise.all((sec?theirs:mine).map(loadImg)),B=await Promise.all((mode==='second'?mine:mode==='live'?(sec?mine:theirs):[]).map(loadImg));
-  for(let r=0;r<N;r++){const y=top+r*(rowH+gap);const slots=mode==='both'?[[Lx,Wd,A[r]]]:[[Lx,half,A[r]],[Lx+half+16,half,B[r]]];
-    for(const[X,w,img]of slots){x.save();rr(x,X,y,w,rowH,8);x.fillStyle=T.slot;x.fill();x.clip();if(img)cover(x,img,X,y,w,rowH);x.restore()}
-    if(mode!=='both'){const hx=W/2,hy=y+rowH/2;x.fillStyle=T.bg;x.beginPath();x.arc(hx,hy,20,0,Math.PI*2);x.fill();x.fillStyle='#D2564C';x.beginPath();x.moveTo(hx,hy+9);x.bezierCurveTo(hx-20,hy-5,hx-9,hy-18,hx,hy-7);x.bezierCurveTo(hx+9,hy-18,hx+20,hy-5,hx,hy+9);x.fill()}}
-  const d=new Date(),ds=`${d.getDate()}.${d.getMonth()+1}.${d.getFullYear()}`,by=top+N*rowH+(N-1)*gap;
-  x.fillStyle=T.sub;x.font='500 22px "Be Vietnam Pro",sans-serif';x.fillText(mode!=='both'&&left[1]&&right[1]?`${left[1]}  ·  ${right[1]}  ·  ${ds}`:ds,W/2,by+60);
-  x.fillStyle=T.ink;x.font='800 40px "Playfair Display",serif';x.fillText('T U N I A',W/2,by+124);
-  x.fillStyle=T.sub;x.font='italic 500 26px "Playfair Display",serif';x.fillText(t('cvFoot'),W/2,by+164)}
-async function finish(){if(!mine.some(Boolean))return;await draw();const first=mode==='first';
-  $('#sendBox').hidden=!first;$('#doneBox').hidden=first;$('#result').classList.add('show');$('#result').scrollIntoView({behavior:'smooth',block:'center'});
-  setPose(first?'poseHalf':'poseDone');setStatus(first?'':'doneOk',true)}
-$('#sw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;theme=b.dataset.k;document.querySelectorAll('#sw button').forEach(k=>k.setAttribute('aria-pressed',k===b));draw()});
-function showSave(url){$('#saveImg').src=url;$('#saveM').classList.add('show')}
+  x.fillStyle=T.sub;x.font='italic 500 34px "Playfair Display",serif';x.fillText(nm||t('cvSub'),W/2,card?186:188);
+  const gr=adj.g?noise():null;
+  for(let r=0;r<N;r++){const[X,Y,Wd,Hh]=rects[r],half=(Wd-16)/2;
+    const slots=mode==='both'?[[X,Wd,A[r],As[r]]]:[[X,half,A[r],As[r]],[X+half+16,half,B[r],Bs[r]]];
+    for(const[sx,w,img,src]of slots){x.save();rr(x,sx,Y,w,Hh,8);x.fillStyle=T.slot;x.fill();x.clip();if(img){cover(x,proc(img,src),sx,Y,w,Hh);if(gr){x.globalAlpha=adj.g/100*.32;x.globalCompositeOperation='overlay';x.fillStyle=x.createPattern(gr,'repeat');x.fillRect(sx,Y,w,Hh);x.globalCompositeOperation='source-over';x.globalAlpha=1}}x.restore()}
+    if(mode!=='both'){const hx=X+Wd/2,hy=Y+Hh/2;x.fillStyle=T.pat?'#FBF6EC':T.bg;x.beginPath();x.arc(hx,hy,20,0,Math.PI*2);x.fill();x.fillStyle='#D2564C';x.beginPath();x.moveTo(hx,hy+9);x.bezierCurveTo(hx-20,hy-5,hx-9,hy-18,hx,hy-7);x.bezierCurveTo(hx+9,hy-18,hx+20,hy-5,hx,hy+9);x.fill()}}
+  const d=new Date(),ds=`${d.getDate()}.${d.getMonth()+1}.${d.getFullYear()}`;
+  x.fillStyle=T.sub;x.font='500 22px "Be Vietnam Pro",sans-serif';{const parts=mode!=='both'&&left[1]&&right[1]?[left[1],right[1]]:[];if(xtra.date)parts.push(ds);x.fillText(parts.join('  ·  '),W/2,by+(card?60:60))}
+  x.fillStyle=T.ink;x.font='800 40px "Playfair Display",serif';x.fillText('T U N I A',W/2,by+(card?112:124));
+  if(!card){x.fillStyle=T.sub;x.font='italic 500 26px "Playfair Display",serif';x.fillText(t('cvFoot'),W/2,by+164)}
+  try{await document.fonts.load('700 52px "Dancing Script"')}catch(e){}
+  stks.forEach((s,i)=>{x.save();x.translate(s.x*W,s.y*H);x.rotate(s.r);x.scale(s.s,s.s);x.shadowColor='rgba(0,0,0,.25)';x.shadowBlur=8;x.shadowOffsetY=3;STK[s.k](x);x.restore();
+    if(!cv&&i===sel){x.save();x.setLineDash([10,8]);x.lineWidth=3;x.strokeStyle=T.lt?'#141311':'#fff';x.beginPath();x.arc(s.x*W,s.y*H,62*s.s,0,7);x.stroke();x.restore()}})}
+let rq=false;const redraw=()=>{if(!$('#result').classList.contains('show')||busy||rq)return;rq=true;requestAnimationFrame(async()=>{await draw();rq=false})};
+/* --- âm thanh: tạo bằng code --- */
+let AC=null,sndOn=store.get('tunia-snd')!==0;
+const ac=()=>{try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}return AC};
+function nBuf(a,sec){const b=a.createBuffer(1,a.sampleRate*sec,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b}
+function sClick(){if(!sndOn)return;const a=ac();if(!a)return;const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain(),t0=a.currentTime;s.buffer=nBuf(a,.08);f.type='highpass';f.frequency.value=2500;g.gain.setValueAtTime(.5,t0);g.gain.exponentialRampToValueAtTime(.001,t0+.07);s.connect(f).connect(g).connect(a.destination);s.start(t0)}
+function sPrint(){if(!sndOn)return;const a=ac();if(!a)return;const t0=a.currentTime+.05,s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain(),l=a.createOscillator(),lg=a.createGain();
+  s.buffer=nBuf(a,2.3);f.type='bandpass';f.frequency.value=1400;f.Q.value=1.4;g.gain.value=0;l.type='square';l.frequency.value=26;lg.gain.value=.07;l.connect(lg).connect(g.gain);
+  const env=a.createGain();env.gain.setValueAtTime(0,t0);env.gain.linearRampToValueAtTime(1,t0+.1);env.gain.setValueAtTime(1,t0+2);env.gain.linearRampToValueAtTime(0,t0+2.2);
+  s.connect(f).connect(g).connect(env).connect(a.destination);s.start(t0);l.start(t0);s.stop(t0+2.3);l.stop(t0+2.3);
+  const o=a.createOscillator(),og=a.createGain(),t1=t0+2.25;o.frequency.setValueAtTime(160,t1);o.frequency.exponentialRampToValueAtTime(60,t1+.15);og.gain.setValueAtTime(.35,t1);og.gain.exponentialRampToValueAtTime(.001,t1+.2);o.connect(og).connect(a.destination);o.start(t1);o.stop(t1+.25)}
+const renderSnd=()=>{$('#snd').textContent=sndOn?'🔊':'🔇';$('#snd').setAttribute('aria-pressed',sndOn);$('#snd').setAttribute('aria-label',t(sndOn?'sndOff':'sndOn'))};
+$('#snd').onclick=()=>{sndOn=!sndOn;store.set('tunia-snd',sndOn?1:0);renderSnd()};
+async function finish(){if(!mine.some(Boolean))return;sel=-1;await draw();const first=mode==='first';const pr=$('#printer');pr.classList.remove('printing');void pr.offsetWidth;pr.classList.add('printing');$('#vMsg').textContent='';
+  $('#sendBox').hidden=!first;$('#doneBox').hidden=first;$('#result').classList.add('show');$('#result').scrollIntoView({behavior:'smooth',block:'start'});sPrint();
+  $('#mHint').textContent='';setTimeout(()=>{if(!first)$('#mHint').textContent=t('mHint')},3000);
+  setPose(first?'poseHalf':'poseDone');setStatus(first?'':'doneOk',true);updShut()}
+$('#sw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;theme=b.dataset.k;document.querySelectorAll('#sw button').forEach(k=>k.setAttribute('aria-pressed',k===b));redraw()});
+function renderCap(){$('#cap').innerHTML=t('caps').map((c,i)=>`<button type="button" data-k="${i}" aria-pressed="${!capOwn.trim()&&i===capIdx}">${esc(c)}</button>`).join('');$('#capTxt').value=capOwn;const pt=document.querySelector('.ptag i');if(pt)pt.textContent=capText();
+  document.querySelectorAll('#xtra button').forEach(b=>b.setAttribute('aria-pressed',!!xtra[b.dataset.k]));
+  document.querySelectorAll('#capF button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===capFont));
+  document.querySelectorAll('#lay button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===layout));
+  document.querySelectorAll('#sw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===theme));
+  $('#saveOne').textContent=t(layout==='card'?'saveCard':'saveOne');renderSnd()}
+$('#cap').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;capIdx=+b.dataset.k;capOwn='';store.set('tunia-cap',capIdx);store.set('tunia-capt','');renderCap();redraw()});
+$('#capTxt').addEventListener('input',e=>{capOwn=e.target.value;store.set('tunia-capt',capOwn);document.querySelectorAll('#cap button').forEach(b=>b.setAttribute('aria-pressed',!capOwn.trim()&&+b.dataset.k===capIdx));const pt=document.querySelector('.ptag i');if(pt)pt.textContent=capText();redraw()});
+$('#capF').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;capFont=b.dataset.k;store.set('tunia-capf',capFont);renderCap();redraw()});
+$('#xtra').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;xtra[b.dataset.k]=!xtra[b.dataset.k];store.set('tunia-xtra',xtra);renderCap();redraw()});
+$('#lay').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;layout=b.dataset.k;store.set('tunia-lay',layout);renderCap();redraw()});
+['aB','aW','aG'].forEach(id=>$('#'+id).addEventListener('input',()=>{adj={b:+$('#aB').value,w:+$('#aW').value,g:+$('#aG').value};redraw()}));
+$('#aR').onclick=()=>{['aB','aW','aG'].forEach(id=>$('#'+id).value=0);adj={b:0,w:0,g:0};redraw()};
+/* tabs */
+function openTab(p){document.querySelectorAll('#etabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.p===p));document.querySelectorAll('.epan').forEach(e=>e.hidden=e.id!=='p-'+p);
+  $('#result').classList.toggle('stkmode',p==='stk');if(p!=='stk'&&sel>=0){sel=-1;updStkCtl();redraw()}}
+$('#etabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openTab(b.dataset.p)});
+/* sticker: thêm, kéo, chỉnh */
+$('#stkPal').innerHTML=STKK.map(k=>`<button type="button"${/snow|spark/.test(k)?' class="dk"':''} data-k="${k}" aria-label="${k}"><img src="${stkImg(k)}" alt=""></button>`).join('');
+setTimeout(()=>{try{document.fonts.load('700 52px "Dancing Script"').then(()=>{document.querySelectorAll('#stkPal button').forEach(b=>{if(/xoxo|noel/.test(b.dataset.k))b.querySelector('img').src=stkImg(b.dataset.k)})})}catch(e){}},800);
+const updStkCtl=()=>{$('#stkCtl').hidden=sel<0;$('#stkClr').hidden=!stks.length};
+$('#stkPal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=stks.length;stks.push({k:b.dataset.k,x:.3+((n*.17)%.4),y:layout==='card'?.45+((n*.13)%.2):.3+((n*.11)%.45),s:layout==='card'?1:1.15,r:(Math.random()-.5)*.5});sel=stks.length-1;updStkCtl();redraw()});
+$('#stkCtl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||sel<0)return;const s=stks[sel],a=b.dataset.a;
+  if(a==='s+')s.s=Math.min(3,s.s*1.18);if(a==='s-')s.s=Math.max(.4,s.s/1.18);if(a==='r')s.r+=Math.PI/8;if(a==='d'){stks.splice(sel,1);sel=-1}updStkCtl();redraw()});
+$('#stkClr').onclick=()=>{stks=[];sel=-1;updStkCtl();redraw()};
+{const cv=$('#out');let drag=null;
+  const pt=e=>{const r=cv.getBoundingClientRect(),{W,H}=LAY[layout];return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]};
+  cv.addEventListener('pointerdown',e=>{if(!$('#result').classList.contains('stkmode'))return;const[px,py]=pt(e),{W,H}=LAY[layout];let hit=-1;
+    for(let i=stks.length-1;i>=0;i--){const s=stks[i];if(Math.hypot(px-s.x*W,py-s.y*H)<80*s.s){hit=i;break}}
+    sel=hit;updStkCtl();if(hit>=0){drag={dx:stks[hit].x*W-px,dy:stks[hit].y*H-py};cv.setPointerCapture(e.pointerId);e.preventDefault()}redraw()});
+  cv.addEventListener('pointermove',e=>{if(!drag||sel<0)return;const[px,py]=pt(e),{W,H}=LAY[layout];stks[sel].x=Math.min(1,Math.max(0,(px+drag.dx)/W));stks[sel].y=Math.min(1,Math.max(0,(py+drag.dy)/H));redraw()});
+  const up=()=>{drag=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  cv.addEventListener('click',()=>{if(!$('#result').classList.contains('stkmode')&&!$('#doneBox').hidden)openTab('stk')})}
+const fname=ext=>`TUNIA-christmas-${layout==='card'?'card':'strip'}.${ext}`;
+async function shareStrip(){sel=-1;updStkCtl();await draw();const c=$('#out'),blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.93)),f=new File([blob],fname('jpg'),{type:'image/jpeg'});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'TUNIA Christmas Booth',text:'#TUNIAbooth @tuniafilm_frame'});nudge();return}}catch(e){if(e&&e.name==='AbortError')return}
+  const url=c.toDataURL('image/jpeg',.93);dl(url,fname('jpg'));showSave(url);nudge()}
+$('#shareS').onclick=shareStrip;
+const VMIME=(()=>{try{if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream)return'';return['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9','video/webm'].find(m=>MediaRecorder.isTypeSupported(m))||''}catch(e){return''}})();
+function vMachine(x,cx,top,w){x.save();x.shadowColor='rgba(0,0,0,.3)';x.shadowBlur=30;x.shadowOffsetY=14;const g=x.createLinearGradient(0,top,0,top+190);g.addColorStop(0,'#B83A30');g.addColorStop(1,'#97291F');x.fillStyle=g;rr(x,cx-w/2,top,w,190,34);x.fill();x.restore();
+  x.fillStyle='#F8E7C9';x.textAlign='center';x.font='900 58px Archivo,"Arial Narrow",sans-serif';x.fillText('T U N I A',cx,top+78);
+  for(let i=0;i<11;i++){x.fillStyle='#F3D27A';x.globalAlpha=(i+Math.floor(performance.now()/300))%2?.45:1;x.beginPath();x.arc(cx-150+i*30,top+108,6,0,7);x.fill()}x.globalAlpha=1;
+  x.font='600 20px "Be Vietnam Pro",sans-serif';x.fillText('C H R I S T M A S   B O O T H',cx,top+146);x.fillStyle='#1a1311';rr(x,cx-w/2+30,top+164,w-60,18,9);x.fill()}
+async function makeVideo(){const b=$('#vid'),msg=$('#vMsg');if(!VMIME){msg.textContent=t('vNo');return}
+  b.disabled=true;msg.textContent=t('vMaking');
+  try{sel=-1;updStkCtl();await draw();try{await document.fonts.load('900 64px Archivo')}catch(e){}
+    const src=$('#out'),{W,H}=LAY[layout],V=document.createElement('canvas');V.width=1080;V.height=1920;const x=V.getContext('2d');
+    const k=Math.min(900/W,1440/H),SW=Math.round(W*k),SH=Math.round(H*k),SX=(1080-SW)/2,MT=Math.round(Math.max(150,(1920-180-SH-120)/2)),SY=MT+180,D=5600,ease=p=>1-Math.pow(1-p,2.4);
+    const frame=ms=>{x.fillStyle='#EFEBE4';x.fillRect(0,0,1080,1920);
+      const p=ease(Math.min(1,ms/2600));let y=SY-(1-p)*(SH+20),rot=0;
+      if(ms>2600){const q=Math.min(1,(ms-2600)/700),b=Math.sin(q*Math.PI*2.2)*(1-q);y+=34*Math.min(1,q*2.5)-10*b;rot=-.035*b}
+      x.save();x.beginPath();x.rect(0,SY-4,1080,1920);x.clip();x.translate(540,y+SH/2);x.rotate(rot);x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=40;x.shadowOffsetY=18;x.drawImage(src,-SW/2,-SH/2,SW,SH);x.restore();
+      vMachine(x,540,MT,Math.max(SW+90,520));
+      const a=Math.max(0,Math.min(1,(ms-3500)/600));x.globalAlpha=a;x.fillStyle='#A8322A';x.textAlign='center';x.font='700 56px "Dancing Script", cursive';x.fillText('@tuniafilm_frame',540,1870);x.globalAlpha=1};
+    frame(0);const st=V.captureStream(30),rec=new MediaRecorder(st,{mimeType:VMIME,videoBitsPerSecond:6e6}),parts=[];
+    rec.ondataavailable=e=>{if(e.data&&e.data.size)parts.push(e.data)};const done=new Promise(r=>rec.onstop=r);
+    rec.start(250);const t0=performance.now();
+    await new Promise(res=>{const tick=()=>{const ms=performance.now()-t0;frame(Math.min(ms,D));if(ms<D)requestAnimationFrame(tick);else res()};requestAnimationFrame(tick)});
+    rec.stop();await done;st.getTracks().forEach(k=>k.stop());
+    const type=VMIME.split(';')[0],ext=type.includes('mp4')?'mp4':'webm',blob=new Blob(parts,{type}),f=new File([blob],'TUNIA-christmas.'+ext,{type});
+    msg.textContent='';
+    try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'TUNIA Christmas Booth'});nudge();return}}catch(e){if(e&&e.name==='AbortError')return}
+    const url=URL.createObjectURL(blob);dl(url,'TUNIA-christmas.'+ext);showVid(url);nudge()}
+  catch(e){msg.textContent=t('vNo')}finally{b.disabled=false}}
+$('#vid').onclick=makeVideo;
+function showSave(url){const v=$('#saveVid');v.pause();v.hidden=true;$('#saveImg').hidden=false;$('#saveImg').src=url;$('#saveM .in h3').textContent=t('saveH');$('#saveP').textContent=t('saveP');$('#saveM').classList.add('show')}
+function showVid(url){const v=$('#saveVid');$('#saveImg').hidden=true;v.hidden=false;v.src=url;v.play().catch(()=>{});$('#saveM .in h3').textContent=t('saveVH');$('#saveP').textContent=t('saveVP');$('#saveM').classList.add('show')}
 function dl(url,name){const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove()}
-async function makeA4(){const SC=document.createElement('canvas');await draw(SC,1.6);
-  const A=document.createElement('canvas');A.width=2480;A.height=3508;const x=A.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,2480,3508);
-  const sw=1100,sh=Math.round(sw*2040/900),gap=100,x0=Math.round((2480-2*sw-gap)/2),y0=Math.round((3508-sh)/2);x.imageSmoothingQuality='high';
-  [x0,x0+sw+gap].forEach(X=>{x.drawImage(SC,X,y0,sw,sh);x.strokeStyle='#9a958a';x.lineWidth=2;const m=34,o=10;
-    [[X,y0],[X+sw,y0],[X,y0+sh],[X+sw,y0+sh]].forEach(([a,b],i)=>{const dx=i%2?1:-1,dy=i<2?-1:1;x.beginPath();x.moveTo(a+dx*o,b);x.lineTo(a+dx*(o+m),b);x.moveTo(a,b+dy*o);x.lineTo(a,b+dy*(o+m));x.stroke()})});
-  return A.toDataURL('image/jpeg',.93)}
-$('#save').onclick=async()=>{const b=$('#save');b.disabled=true;try{const url=await makeA4();dl(url,'TUNIA-christmas-A4.jpg');showSave(url)}finally{b.disabled=false}};
-$('#saveOne').onclick=()=>{const url=$('#out').toDataURL('image/jpeg',.93);dl(url,'TUNIA-christmas-strip.jpg');showSave(url)};
+function marks(x,X,Y,w,h){x.strokeStyle='#9a958a';x.lineWidth=2;const m=34,o=10;[[X,Y],[X+w,Y],[X,Y+h],[X+w,Y+h]].forEach(([a,b],i)=>{const dx=i%2?1:-1,dy=i<2?-1:1;x.beginPath();x.moveTo(a+dx*o,b);x.lineTo(a+dx*(o+m),b);x.moveTo(a,b+dy*o);x.lineTo(a,b+dy*(o+m));x.stroke()})}
+async function makeA4(){sel=-1;updStkCtl();const SC=document.createElement('canvas');await draw(SC,1.6);
+  const A=document.createElement('canvas');A.width=2480;A.height=3508;const x=A.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,2480,3508);x.imageSmoothingQuality='high';
+  if(layout==='card'){const w=2200,h=Math.round(w*1100/1500),gap=120,X=(2480-w)/2,y0=Math.round((3508-2*h-gap)/2);[y0,y0+h+gap].forEach(Y=>{x.drawImage(SC,X,Y,w,h);marks(x,X,Y,w,h)})}
+  else{const sw=1100,sh=Math.round(sw*2040/900),gap=100,x0=Math.round((2480-2*sw-gap)/2),y0=Math.round((3508-sh)/2);[x0,x0+sw+gap].forEach(X=>{x.drawImage(SC,X,y0,sw,sh);marks(x,X,y0,sw,sh)})}
+  draw();return A.toDataURL('image/jpeg',.93)}
+$('#save').onclick=async()=>{const b=$('#save');b.disabled=true;try{const url=await makeA4();dl(url,'TUNIA-christmas-A4.jpg');showSave(url);nudge()}finally{b.disabled=false}};
+$('#saveOne').onclick=async()=>{sel=-1;updStkCtl();await draw();const url=$('#out').toDataURL('image/jpeg',.93);dl(url,fname('jpg'));showSave(url);nudge()};
+/* --- gợi ý in tại tiệm: nhẹ nhàng, lịch sự --- */
+const hhNow=()=>{const d=new Date(),m=d.getHours()*60+d.getMinutes();return SHOP.hhDays.includes(d.getDay())&&m>=toMin(SHOP.hhFrom)&&m<toMin(SHOP.hhTo)};
+function renderUps(){$('#upP').textContent=t('upP')+' '+(hhNow()?t('upHHnow')(SHOP.hhTo):t('upHH')(`${dayTxt()}, ${SHOP.hhFrom}–${SHOP.hhTo}`));
+  const later=(()=>{try{return sessionStorage.getItem('tunia-uplater')==='1'}catch(e){return false}})();$('#ups').hidden=later;$('#upMini').hidden=!later}
+$('#upLater').onclick=()=>{try{sessionStorage.setItem('tunia-uplater','1')}catch(e){}renderUps()};
+$('#upMini').onclick=()=>$('#toPrint').click();
+let toastT=0;function nudge(){let seen=false;try{seen=sessionStorage.getItem('tunia-nudge')==='1';sessionStorage.setItem('tunia-nudge','1')}catch(e){}if(seen)return;
+  setTimeout(()=>{$('#toastT').textContent=t('nudge');$('#toastGo').textContent=t('nudgeGo');$('#toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('#toast').classList.remove('on'),9000)},1200)}
+$('#toastX').onclick=()=>$('#toast').classList.remove('on');
+$('#toastGo').onclick=()=>{$('#toast').classList.remove('on');closeM();$('#toPrint').click()};
 $('#sendHalf').onclick=async()=>{const c=document.createElement('canvas');c.width=700;c.height=700*N;const x=c.getContext('2d');
   (await Promise.all(mine.map(loadImg))).forEach((im,i)=>im&&cover(x,im,0,i*700,700,700));
   const url=c.toDataURL('image/jpeg',.9),blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.9)),f=new File([blob],'TUNIA-nua-cua-ban.jpg',{type:'image/jpeg'});
@@ -890,7 +1149,8 @@ $('#brX').onclick=cl;m.addEventListener('click',e=>{if(e.target===m)cl()})}
 const openCt=()=>{setZalo();$('#ctM').classList.add('show')},closeCt=()=>$('#ctM').classList.remove('show');
 $('#zaloOA').onclick=openCt;['icZ','icI'].forEach(id=>$('#'+id).addEventListener('click',async()=>{if($('#'+id).classList.contains('off'))return;try{await navigator.clipboard.writeText(msg);$('#copyOk').textContent=t('copied2')}catch(e){}}));
 $('#ctX').onclick=closeCt;$('#ctM').addEventListener('click',e=>{if(e.target.id==='ctM')closeCt()});
-$('#toPrint').onclick=()=>{attached=$('#out').toDataURL('image/jpeg',.6);renderAttach();$('#book').scrollIntoView({behavior:'smooth'})};
+$('#toPrint').onclick=async()=>{sel=-1;updStkCtl();await draw();const c=$('#out');dl(c.toDataURL('image/jpeg',.93),fname('jpg'));attached=c.toDataURL('image/jpeg',.6);renderAttach();
+  $('#book').scrollIntoView({behavior:'smooth'});setTimeout(()=>{const f=$('#bookForm');f.classList.remove('hl');void f.offsetWidth;f.classList.add('hl');try{$('#bName').focus({preventScroll:true})}catch(e){}},700)};
 
 /* ===== happy hour + booking ===== */
 const dayTxt=()=>{const D=t('days'),h=SHOP.hhDays;return h.length>1&&h.every((v,i,a)=>!i||v===a[i-1]+1)?`${D[h[0]]} – ${D[h[h.length-1]]}`:h.map(d=>D[d]).join(', ')};
@@ -930,6 +1190,7 @@ function applyLang(l){lang=l;document.documentElement.lang=l;store.set('tunia-la
   $('#hhTime').textContent=`${SHOP.hhFrom} – ${SHOP.hhTo}`;$('#hhDay').textContent=dayTxt();
   $('#vAddr').textContent=SHOP.address||t('tbd');$('#vOpen').textContent=SHOP.open||t('tbd');
   $('#vContact').textContent=[SHOP.zalo&&'Zalo '+SHOP.zalo,SHOP.oa&&'Zalo OA',SHOP.instagram&&'Instagram @'+SHOP.instagram].filter(Boolean).join(' · ')||t('tbd');
+  renderCap();renderUps();$('#hhPill').textContent=`${t('hhPill')} · ${SHOP.hhFrom}–${SHOP.hhTo}`;
   renderChips();renderSet();renderSamples();renderAttach();slots();renderTicket();setZalo();if(typeof admInfo==='function'&&isAdm)admInfo();
   if($('#modal').classList.contains('show')&&items.length)openItem(sc,true);
   if($('#result').classList.contains('show')&&!busy)draw()}
