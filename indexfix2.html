@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TUNIA · Christmas Booth</title>
+<meta name="description" content="TUNIA Film & Frame: chụp chung dải ảnh Giáng Sinh online, in tại quán ở Sài Gòn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500;1,700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: editorial, gọn, hơi tinh nghịch, kiểu tạp chí phong cách Âu Mỹ
+   IDEA: dải ảnh photobooth chia đôi, giấy kem trên nền olive TUNIA
+   PICTURE: ba dải ảnh thật của TUNIA xếp quạt, và dải 4 ô trong phòng chụp
+   COLOUR and TYPE: kem giấy, mực đen, olive TUNIA, đỏ Noel chỉ làm điểm nhấn; Playfair Display + Be Vietnam Pro
+   LAYOUT: nhiều khoảng trắng, đường kẻ mảnh, lưới rõ, một dải chữ chạy */
+:root{color-scheme:light;--bg:#F5F1EA;--paper:#FBF9F5;--ink:#181714;--mute:#6B675E;--line:#E1DACB;--olive:#3D4530;--olive2:#2F3625;--red:#A8322A;--gold:#C9A25B;--cream:#F1ECE1}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1.04;letter-spacing:-.015em;text-wrap:balance;margin:0}
+h2{font-size:clamp(34px,4.6vw,56px)}
+h2 em,h1 em{font-style:italic;font-weight:500}
+p{margin:0 0 1em;max-width:58ch}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(64px,9vw,128px) 0}
+.kick{font-size:13px;font-weight:600;color:var(--mute);display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.kick::before{content:"";width:28px;height:1px;background:currentColor}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--mute);line-height:1.6}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:24px 64px;align-items:end;margin-bottom:clamp(32px,5vw,56px)}
+.head p{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 24px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:600 15px "Be Vietnam Pro",sans-serif;cursor:pointer;text-decoration:none;transition:background .2s,color .2s,transform .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ink{background:var(--ink);color:var(--bg)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.olive{background:var(--olive);border-color:var(--olive);color:var(--cream)}
+.btn.light{border-color:rgba(241,236,225,.5);color:var(--cream)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.arrow::after{content:"→";font-weight:400}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+/* nav */
+nav{position:sticky;top:0;z-index:30;background:rgba(245,241,234,.86);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
+.logo{font:800 21px "Playfair Display",serif;letter-spacing:.14em;text-decoration:none;display:flex;align-items:baseline;gap:8px}
+.logo small{font:italic 500 14px "Playfair Display",serif;letter-spacing:0;color:var(--mute)}
+.links{display:flex;gap:26px;margin-left:auto;font-size:14px;font-weight:500}
+.links a{text-decoration:none;color:var(--mute);padding:8px 0}.links a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;font:600 12px "Be Vietnam Pro",sans-serif;padding:7px 11px;border-radius:999px;cursor:pointer;color:var(--mute);min-height:32px}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+nav .btn{min-height:40px;padding:8px 18px;font-size:14px}
+/* hero */
+.hero{padding:clamp(48px,7vw,96px) 0 clamp(40px,6vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(46px,7vw,92px);margin-bottom:28px}
+.hero h1 em{color:var(--red)}
+.hero .lead{margin-bottom:32px}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:44px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.facts b{display:block;font:700 24px "Playfair Display",serif;color:var(--ink)}
+.fan{position:relative;aspect-ratio:1/1.02;max-width:540px;width:100%;justify-self:center}
+.fan img{position:absolute;bottom:4%;width:29%;height:auto;background:#fff;padding:6px;box-shadow:0 24px 40px -18px rgba(24,23,20,.45);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.fan img:nth-child(1){left:8%;transform:rotate(-9deg)}
+.fan img:nth-child(2){left:36%;bottom:9%;transform:rotate(1deg);z-index:2}
+.fan img:nth-child(3){left:63%;transform:rotate(8deg)}
+.fan:hover img:nth-child(1){transform:rotate(-13deg) translateX(-10px)}.fan:hover img:nth-child(3){transform:rotate(12deg) translateX(10px)}
+.sticker{position:absolute;right:2%;top:4%;z-index:3;width:clamp(96px,11vw,128px);aspect-ratio:1;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;text-align:center;transform:rotate(12deg);font:700 13px/1.25 "Be Vietnam Pro",sans-serif;padding:12px}
+.sticker b{display:block;font:italic 700 30px/1 "Playfair Display",serif}
+/* marquee */
+.marq{background:var(--ink);color:var(--cream);overflow:hidden;white-space:nowrap;padding:14px 0;font:italic 500 18px "Playfair Display",serif}
+.marq div{display:inline-flex;gap:40px;padding-right:40px;animation:mq 36s linear infinite}
+.marq span::after{content:"✦";margin-left:40px;color:var(--gold);font-style:normal;font-size:13px}
+@keyframes mq{to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.marq div{animation:none}html{scroll-behavior:auto}.fan img{transition:none}}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
+.step{padding:22px 22px 0 0}
+.step+.step{padding-left:22px;border-left:1px solid var(--line)}
+.step i{font:italic 500 15px "Playfair Display",serif;color:var(--red)}
+.step b{display:block;font:700 21px/1.2 "Playfair Display",serif;margin:6px 0 8px}
+.step span{color:var(--mute);font-size:15px}
+/* booth */
+.dk{background:var(--olive);color:var(--cream)}
+.dk .kick,.dk .lead{color:#C9C4AF}
+.bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,390px);gap:28px clamp(40px,7vw,110px);align-items:start}
+.bL{display:grid;gap:26px;align-content:start}
+.bL h2{color:#fff;font-size:clamp(40px,5.4vw,68px)}
+.bL h2 em{color:var(--gold)}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid rgba(241,236,225,.28);border-radius:16px;padding:4px;gap:4px}
+.tab{border:0;border-radius:12px;background:transparent;color:var(--cream);text-align:left;padding:12px 14px;cursor:pointer;font:600 14px/1.3 "Be Vietnam Pro",sans-serif;min-height:64px}
+.tab small{display:block;font-weight:400;font-size:12.5px;color:#B9B49F;margin-top:3px}
+.tab[aria-pressed=true]{background:var(--cream);color:var(--ink)}.tab[aria-pressed=true] small{color:var(--mute)}
+.imp{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.imp .btn{position:relative;overflow:hidden;background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.imp input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.imp span.note{font-size:13px;color:#C9C4AF}
+.live{display:grid;gap:12px;padding:16px;border:1px dashed rgba(241,236,225,.35);border-radius:16px}
+.live[hidden]{display:none}
+.lrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.live .btn{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.live .lor{font-size:13px;color:#C9C4AF}
+.live input{width:112px;text-transform:uppercase;letter-spacing:.18em;text-align:center}
+.lbox{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px;color:#F3DDB0}
+.lbox b{font:800 26px "Playfair Display",serif;letter-spacing:.18em;color:#fff}
+.live .note{margin:0;font-size:13.5px;color:#C9C4AF}.live .note.ok{color:#CFE7B8}
+.opts{display:grid;gap:12px}
+.orow{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;font-size:13px;color:#C9C4AF}
+.orow>span{min-width:62px}
+.chp{display:flex;gap:6px;flex-wrap:wrap}
+.chp button{border:1px solid rgba(241,236,225,.35);background:transparent;color:var(--cream);border-radius:999px;padding:6px 13px;min-height:34px;font:500 13px "Be Vietnam Pro",sans-serif;cursor:pointer}
+.chp button[aria-pressed=true]{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.h video{filter:var(--vf,none)}.h video.rem{filter:var(--vfr,none)}
+.go{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.start{min-height:58px;padding:14px 38px;border:0;border-radius:999px;background:var(--red);color:#fff;font:700 15px "Be Vietnam Pro",sans-serif;letter-spacing:.12em;cursor:pointer;display:inline-flex;gap:10px;align-items:center;box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}
+.start:disabled{opacity:.55;cursor:not-allowed}
+.status{font-size:14px;color:#C9C4AF;margin:0}.status.ok{color:#CFE7B8}
+.names{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding-top:22px;border-top:1px solid rgba(241,236,225,.18)}
+.dk label{font-size:12.5px;font-weight:500;color:#C9C4AF;display:grid;gap:6px}
+.dk input{background:transparent;border:0;border-bottom:1px solid rgba(241,236,225,.35);border-radius:0;color:#fff;padding:8px 0;min-height:40px;font:16px "Be Vietnam Pro",sans-serif}
+.dk input::placeholder{color:rgba(241,236,225,.35)}
+.dk details{font-size:14px;color:#C9C4AF}.dk summary{cursor:pointer;font-weight:600;color:var(--cream)}
+.dk details label{margin-top:10px}
+.dk input[type=file]{border:0;font-size:14px}
+.bR{position:sticky;top:88px}
+.pose{min-height:2.6em;margin:0 auto 14px;max-width:390px;text-align:center;font:italic 500 20px/1.3 "Playfair Display",serif;color:#F3DDB0}
+.paper{position:relative;padding:15px;width:100%;max-width:390px;margin:0 auto}
+.paper::before{content:"";position:absolute;inset:0;background:#F8F3E7;filter:url(#rough);box-shadow:0 34px 60px -24px rgba(0,0,0,.65)}
+.strip{position:relative;z-index:1;display:grid;gap:7px}
+.slot{position:relative;aspect-ratio:2/1;background:#141210;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;scroll-margin:120px}
+.slot::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(255,255,255,.26);z-index:3}
+.strip.solo .slot{grid-template-columns:1fr}.strip.solo .slot::after,.strip.solo .hr{display:none}
+.slot.first::before{content:"";position:absolute;left:50%;top:50%;width:32px;height:29px;transform:translate(-50%,-50%);z-index:4;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 20C4 14 2 9 2 6.5A4.5 4.5 0 0 1 12 5a4.5 4.5 0 0 1 10 1.5C22 9 20 14 12 20z' fill='none' stroke='white' stroke-width='1.6' stroke-dasharray='3 2.2'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
+.strip.solo .slot.first::before{display:none}
+.slot.live{box-shadow:inset 0 0 0 3px var(--gold)}
+.h{position:relative;overflow:hidden}
+.h video,.h img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.h video{z-index:1;transform:scaleX(-1)}.h img{z-index:2}
+.ph{position:absolute;inset:10%;z-index:0;display:none;place-items:center;text-align:center;border:1px dashed rgba(255,255,255,.36);font:600 11.5px/1.3 "Be Vietnam Pro",sans-serif;color:#E9E2D0;padding:4px}
+.strip[data-my=l] .slot.first .hr .ph,.strip[data-my=r] .slot.first .hl .ph{display:grid}
+.cd{position:absolute;inset:0;z-index:4;display:grid;place-items:center;font:800 62px "Playfair Display",serif;color:#fff;text-shadow:0 4px 22px rgba(0,0,0,.6);pointer-events:none}
+.flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:60;transition:opacity .3s}
+.hold{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
+.result{background:var(--paper);color:var(--ink);border-radius:24px;padding:clamp(20px,4vw,48px);margin-top:56px;display:none;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.result.show{display:grid}
+.result canvas{width:100%;height:auto;display:block;box-shadow:0 28px 48px -26px rgba(0,0,0,.6)}
+.result h3{font-size:clamp(30px,3.4vw,42px);margin-bottom:12px}
+.result p{color:var(--mute)}
+.swatch{display:flex;gap:10px;margin:8px 0 26px}
+.swatch button{width:44px;height:44px;border-radius:50%;border:3px solid var(--paper);box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.swatch button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.small{font-size:13px;color:var(--mute);margin-top:16px}
+/* frames */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px}
+.chip{min-height:42px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 14px "Be Vietnam Pro",sans-serif;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.setview{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(28px,4vw,64px);align-items:start}
+.sheet{position:sticky;top:96px}
+.sheet .card .pic{aspect-ratio:2480/3508;padding:0;background:#fff}
+.sheet p{font-size:13px;color:var(--mute);margin-top:10px}
+.setTop{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline;padding-bottom:16px;margin-bottom:24px;border-bottom:1px solid var(--line)}
+.setTop h3{font-size:30px}.setTop span{font-size:14px;color:var(--mute)}
+.setInfo{color:var(--mute);margin:-8px 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:28px 20px}
+.card{border:0;padding:0;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit;display:block;width:100%}
+.card .pic{background:var(--paper);border:1px solid var(--line);aspect-ratio:3/4;display:grid;place-items:center;padding:14px;overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.card:hover .pic{transform:translateY(-4px);box-shadow:0 20px 34px -24px rgba(24,23,20,.5)}
+.card .pic img,.card .pic svg{max-width:100%;max-height:100%;width:auto;height:auto;display:block}
+.card b{display:block;margin-top:12px;font-size:14px;font-weight:600}
+.card span{display:block;font-size:13px;color:var(--mute)}
+.lock{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--red)}
+.lock::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.samples{column-count:4;column-gap:20px}
+.samples .card{break-inside:avoid;margin-bottom:24px}
+.samples .card .pic{aspect-ratio:auto;padding:12px}
+.demo{font-size:13px;color:var(--mute);margin-top:8px}
+/* happy hour */
+.hh{background:var(--red);color:#fff}
+.hh .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px 64px;align-items:end}
+.hh h2{font-size:clamp(52px,8vw,112px);line-height:.95;color:#fff}
+.hh h2 em{color:#F6D7A7}
+.hh .lead{color:#F6DCD7}
+.when{border-top:1px solid rgba(255,255,255,.35)}
+.when div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.35);font-size:15px}
+.when b{font-weight:600}
+/* booking */
+.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.book form{display:grid;gap:22px}
+.book label{font-size:13px;font-weight:600;display:grid;gap:4px;color:var(--mute)}
+.book input,.book select{font:16px "Be Vietnam Pro",sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:10px 0;min-height:46px;width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.attach{display:flex;gap:14px;align-items:center;padding:14px;border:1px dashed var(--line);border-radius:14px;font-size:14px;color:var(--mute)}
+.attach img{width:46px;height:auto}
+.hint{font-size:13px;color:var(--mute);margin:0}
+.hint.hot{color:var(--red);font-weight:600}
+.ticket{display:none;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:28px}
+.ticket.show{display:block}
+.ticket .code{font:700 34px "Playfair Display",serif;letter-spacing:.06em;margin:4px 0 16px}
+.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0 0 20px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ticket dt{color:var(--mute);font-size:14px}.ticket dd{margin:0;font-weight:500}
+.side h3{font-size:24px;margin-bottom:10px}.side p{color:var(--mute)}
+/* footer */
+footer{background:var(--ink);color:#BDB7A8;padding:clamp(56px,8vw,96px) 0 28px}
+.fwrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+.big{font:800 clamp(56px,11vw,150px)/.9 "Playfair Display",serif;letter-spacing:.06em;color:var(--cream);margin:0 0 56px}
+footer b{display:block;color:var(--cream);font-size:13px;margin-bottom:6px}
+footer .fine{margin-top:48px;padding-top:20px;border-top:1px solid #34322c;font-size:12.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* modal */
+.modal{position:fixed;inset:0;z-index:70;background:rgba(18,17,14,.82);display:none;place-items:center;padding:16px}
+.modal.show{display:grid}
+.modal .in{background:var(--paper);border-radius:22px;max-width:940px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:28px;padding:24px;position:relative}
+.modal .big2{background:var(--bg);display:grid;place-items:center;padding:18px;border-radius:12px}
+.modal .big2 img,.modal .big2 svg{max-width:100%;max-height:74vh;width:auto;height:auto;display:block}
+.modal h3{font-size:30px;margin:8px 44px 12px 0}
+.modal p{color:var(--mute)}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font-size:22px;cursor:pointer;z-index:2}
+.modal .in.solo{grid-template-columns:1fr;max-width:520px;text-align:center}
+.saveImg{max-width:100%;max-height:68vh;display:block;margin:0 auto}
+@media(max-width:960px){.samples{column-count:3}.fwrap{grid-template-columns:1fr 1fr}.fwrap>:first-child{grid-column:1/-1}}
+@media(max-width:860px){.hero .wrap,.head,.bgrid,.setview,.hh .wrap,.book,.result{grid-template-columns:1fr}.links{display:none}.steps{grid-template-columns:1fr 1fr}.step:nth-child(3){padding-left:0;border-left:0}.bR{position:static}.sheet{position:static;max-width:320px}.modal .in{grid-template-columns:1fr}.names{grid-template-columns:1fr 1fr}.result canvas{max-width:300px;margin:0 auto}}
+@media(max-width:600px){nav .btn{display:none}.steps{grid-template-columns:1fr}.step,.step+.step{padding:18px 0;border-left:0;border-bottom:1px solid var(--line)}.tabs{grid-template-columns:1fr}.tab{min-height:54px}.paper,.pose{max-width:290px}.cd{font-size:44px}.paper{padding:11px}.samples{column-count:2;column-gap:14px}.two{grid-template-columns:1fr}.fan{max-width:360px}.facts{gap:20px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top">TUNIA<small>Film &amp; Frame</small></a>
+  <div class="links"><a href="#booth" data-t="nBooth"></a><a href="#frames" data-t="nFrames"></a><a href="#samples" data-t="nSamples"></a><a href="#happy" data-t="nHappy"></a><a href="#book" data-t="nBook"></a></div>
+  <div class="lang" role="group" aria-label="Ngôn ngữ / Language"><button type="button" data-l="vi" aria-pressed="true">VI</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+  <a class="btn ink" href="#booth" data-t="navCta"></a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <div class="kick" data-t="heroKick"></div>
+    <h1 data-th="heroH1"></h1>
+    <p class="lead" data-t="heroLead"></p>
+    <div class="acts"><a class="btn red arrow" href="#booth" data-t="heroCta1"></a><a class="btn" href="#frames" data-t="heroCta2"></a></div>
+    <div class="facts"><div><b>4</b><span data-t="f1"></span></div><div><b>0đ</b><span data-t="f2"></span></div><div><b>1+1</b><span data-t="f3"></span></div></div>
+  </div>
+  <div class="fan" aria-hidden="true">
+    <img src="frames/hk-1.webp" alt=""><img src="frames/hkv2-5.webp" alt=""><img src="frames/hkv2-4.webp" alt="">
+    <div class="sticker"><div><b>1+1</b><span data-t="sticker"></span></div></div>
+  </div>
+</div></header>
+
+<div class="marq" aria-hidden="true"><div id="mq1"></div><div id="mq2"></div></div>
+
+<section class="band" aria-labelledby="howT"><div class="wrap">
+  <div class="head"><div><div class="kick" data-t="howKick"></div><h2 id="howT" data-th="howH"></h2></div><p class="lead" data-t="howLead"></p></div>
+  <div class="steps">
+    <div class="step"><i>i.</i><b data-t="s1b"></b><span data-t="s1"></span></div>
+    <div class="step"><i>ii.</i><b data-t="s2b"></b><span data-t="s2"></span></div>
+    <div class="step"><i>iii.</i><b data-t="s3b"></b><span data-t="s3"></span></div>
+    <div class="step"><i>iv.</i><b data-t="s4b"></b><span data-t="s4"></span></div>
+  </div>
+</div></section>
+
+<section class="band dk" id="booth" aria-labelledby="boothT">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="8"/></filter></svg>
+<div class="wrap">
+  <div class="bgrid">
+    <div class="bL">
+      <div><div class="kick" data-t="bKick"></div><h2 id="boothT" data-th="bH"></h2></div>
+      <p class="lead" data-t="bLead" style="margin:0"></p>
+      <div class="tabs" role="group" aria-label="Mode">
+        <button class="tab" type="button" id="mFirst" aria-pressed="true"><span data-t="m1"></span><small data-t="m1s"></small></button>
+        <button class="tab" type="button" id="mSecond" aria-pressed="false"><span data-t="m2"></span><small data-t="m2s"></small></button>
+        <button class="tab" type="button" id="mBoth" aria-pressed="false"><span data-t="m3"></span><small data-t="m3s"></small></button>
+        <button class="tab" type="button" id="mLive" aria-pressed="false"><span data-t="m4"></span><small data-t="m4s"></small></button>
+      </div>
+      <div class="imp" id="impBox" hidden><span class="btn"><span data-t="impBtn"></span><input type="file" id="fHalf" accept="image/*"></span><span class="note" id="impMsg"></span></div>
+      <div class="live" id="livePanel" hidden>
+        <div class="lrow"><button class="btn" type="button" id="lMake" data-t="lMake"></button><span class="lor" data-t="lOr"></span><input id="lCode" maxlength="6" autocomplete="off" autocapitalize="characters" data-tp="pCode"><button class="btn" type="button" id="lJoin" data-t="lJoin"></button></div>
+        <div class="lbox" id="lBox" hidden><span data-t="lShare"></span><b id="lRoom"></b><button class="btn" type="button" id="lCopy" data-t="lCopy"></button></div>
+        <p class="note" id="lMsg" role="status"></p>
+      </div>
+      <div class="opts">
+        <div class="orow"><span data-t="oTimer"></span><div class="chp" id="tmr"><button type="button" data-k="3">3s</button><button type="button" data-k="5">5s</button><button type="button" data-k="10">10s</button></div></div>
+        <div class="orow"><span data-t="oFilter"></span><div class="chp" id="flt"></div></div>
+      </div>
+      <div class="go"><button class="start" type="button" id="shoot"><span data-t="start"></span> <span aria-hidden="true">♥</span></button><p class="status" id="status" role="status"></p></div>
+      <div class="names">
+        <label><span data-t="lN1"></span><input id="n1" maxlength="18" data-tp="pN1"></label>
+        <label><span id="lN2"></span><input id="n2" maxlength="18" data-tp="pN2"></label>
+        <label class="city"><span data-t="lC1"></span><input id="c1" maxlength="18" data-tp="pC1"></label>
+        <label class="city"><span data-t="lC2"></span><input id="c2" maxlength="18" data-tp="pC2"></label>
+      </div>
+      <details><summary data-t="noCam"></summary><p class="hint" style="color:#C9C4AF;margin-top:8px" data-t="noCamP"></p><label><span data-t="yourPics"></span><input type="file" id="fMe" accept="image/*" multiple></label></details>
+    </div>
+    <div class="bR">
+      <div class="pose" id="pose"></div>
+      <div class="paper"><div class="strip" id="strip" data-my="l"></div></div>
+    </div>
+  </div>
+  <div class="hold" id="hold"><video id="vMe" autoplay playsinline muted></video><video id="vOther" class="rem" autoplay playsinline muted></video></div>
+  <div class="result" id="result">
+    <canvas id="out" width="900" height="2040"></canvas>
+    <div>
+      <div id="sendBox"><div class="kick" data-t="halfKick"></div><h3 data-t="halfH"></h3><p data-th="halfP"></p><div class="row"><button class="btn red" type="button" id="sendHalf" data-t="sendHalf"></button><button class="btn" type="button" id="again2" data-t="again"></button></div></div>
+      <div id="doneBox"><div class="kick" data-t="doneKick"></div><h3 data-t="doneH"></h3><p data-t="doneP"></p>
+        <div class="swatch" role="group" id="sw"><button type="button" data-k="tuyet" aria-pressed="true" style="background:#7E1F1B" aria-label="Red"></button><button type="button" data-k="thong" aria-pressed="false" style="background:#3D4530" aria-label="Olive"></button><button type="button" data-k="kem" aria-pressed="false" style="background:#F1ECE1" aria-label="Cream"></button></div>
+        <div class="row"><button class="btn ink" type="button" id="save" data-t="save"></button><button class="btn olive" type="button" id="toPrint" data-t="toPrint"></button><button class="btn" type="button" id="again" data-t="again"></button></div>
+        <p class="small" data-t="doneHint"></p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="frames" aria-labelledby="frT"><div class="wrap">
+  <div class="head"><div><div class="kick" data-t="frKick"></div><h2 id="frT" data-th="frH"></h2></div><p class="lead" data-t="frLead"></p></div>
+  <div class="chips" id="chips" role="group"></div>
+  <div class="setview">
+    <div class="sheet" id="sheetBox"><button class="card" type="button" id="sheetBtn"><div class="pic"><img id="sheetImg" alt=""></div></button><p data-t="sheetCap"></p></div>
+    <div><div class="setTop"><h3 id="setName"></h3><span id="setNen"></span></div><p class="setInfo" id="setInfo"></p><div class="grid" id="frameGrid"></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="samples" style="background:var(--paper);border-top:1px solid var(--line)" aria-labelledby="saT"><div class="wrap">
+  <div class="head"><div><div class="kick" data-t="saKick"></div><h2 id="saT" data-th="saH"></h2></div><p class="lead" data-t="saLead"></p></div>
+  <div class="chips" id="chips2" role="group"></div>
+  <div class="samples" id="sampleGrid"></div>
+  <p class="demo" data-t="demo"></p>
+</div></section>
+
+<section class="band hh" id="happy" aria-labelledby="hhT"><div class="wrap">
+  <div><div class="kick" style="color:#F6DCD7" data-t="hhKick"></div><h2 id="hhT" data-th="hhH"></h2></div>
+  <div><p class="lead" data-t="hhLead"></p><div class="when"><div><span data-t="hhWhen"></span><b id="hhTime"></b></div><div><span data-t="hhDays"></span><b id="hhDay"></b></div><div><span data-t="hhFor"></span><b data-t="hhForV"></b></div></div></div>
+</div></section>
+
+<section class="band" id="book" aria-labelledby="bkT"><div class="wrap">
+  <div class="head"><div><div class="kick" data-t="bkKick"></div><h2 id="bkT" data-th="bkH"></h2></div><p class="lead" data-t="bkLead"></p></div>
+  <div class="book">
+    <form id="bookForm" novalidate>
+      <div class="attach" id="attach" data-t="noAttach"></div>
+      <div class="two"><label><span data-t="fName"></span><input id="bName" autocomplete="name"></label><label><span data-t="fPhone"></span><input id="bPhone" inputmode="tel" autocomplete="tel"></label></div>
+      <div class="two"><label><span data-t="fDate"></span><input type="date" id="bDate"></label><label><span data-t="fSlot"></span><select id="bSlot"></select></label></div>
+      <div class="two"><label><span data-t="fQty"></span><select id="bQty"><option>1</option><option>2</option><option>3</option><option>4</option></select></label><label><span data-t="fNote"></span><input id="bNote" maxlength="80" data-tp="pNote"></label></div>
+      <p class="hint" id="hhCheck"></p>
+      <div><button class="btn red arrow" type="submit" data-t="getCode"></button></div>
+      <p class="hint hot" id="formErr" role="alert"></p>
+    </form>
+    <div>
+      <div class="ticket" id="ticket" aria-live="polite">
+        <div class="kick" data-t="tKick"></div><div class="code" id="tCode"></div><dl id="tList"></dl>
+        <p class="hint" style="margin-bottom:16px" data-t="tP"></p>
+        <div class="row"><button class="btn ink" type="button" id="copyMsg" data-t="copyMsg"></button><a class="btn" id="zaloLink" href="#" target="_blank" rel="noopener" data-t="openZalo"></a></div>
+        <p class="hint" id="copyOk" style="margin-top:10px"></p>
+      </div>
+      <div class="side" id="bookHelp"><h3 data-t="helpH"></h3><p data-t="helpP"></p></div>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p class="big">TUNIA</p>
+  <div class="fwrap">
+    <p data-t="fAbout"></p>
+    <div><b data-t="fAddr"></b><span id="vAddr"></span></div>
+    <div><b data-t="fOpen"></b><span id="vOpen"></span></div>
+    <div><b data-t="fContact"></b><span id="vContact"></span></div>
+  </div>
+  <div class="fine"><span>© 2026 TUNIA Film &amp; Frame · Sài Gòn</span><span data-t="fine"></span></div>
+</div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mT"><div class="in">
+  <button class="x" type="button" id="mX" aria-label="Close">×</button>
+  <div class="big2" id="mBig"></div>
+  <div><span class="lock" data-t="lock"></span><h3 id="mT"></h3><p id="mD"></p>
+    <div class="row" style="margin-top:20px"><button class="btn" type="button" id="mTog"></button></div>
+    <div class="row" style="margin-top:10px"><button class="btn" type="button" id="mPrev" data-t="prev"></button><button class="btn" type="button" id="mNext" data-t="next"></button></div></div>
+</div></div>
+<div class="modal" id="saveM" role="dialog" aria-modal="true"><div class="in solo">
+  <button class="x" type="button" id="sX" aria-label="Close">×</button>
+  <h3 style="margin:8px 44px 10px" data-t="saveH"></h3><p class="hint" style="margin:0 auto 14px" data-t="saveP"></p>
+  <img id="saveImg" class="saveImg" alt="">
+</div></div>
+<div class="flash" id="flash"></div>
+
+<script>
+{
+/* ===== Thông tin quán: điền vào đây ===== */
+const SHOP={
+  address:'',       // ví dụ: '123 Lê Lợi, Quận 1, TP.HCM'
+  open:'',          // ví dụ: '9:00 – 21:00 mỗi ngày'
+  zalo:'',          // số Zalo quán, ví dụ 0901234567
+  instagram:'',     // ví dụ tunia.filmframe
+  hhDays:[1,2,3,4], // happy hour: 0=CN,1=T2 ... 6=T7
+  hhFrom:'14:00',hhTo:'17:00',
+  slots:['10:00 – 12:00','12:00 – 14:00','14:00 – 15:30','15:30 – 17:00','17:00 – 19:00','19:00 – 21:00']
+};
+
+const I={vi:{
+ nBooth:'Chụp Noel',nFrames:'Khung tại quán',nSamples:'Ảnh mẫu',nHappy:'Happy hour',nBook:'Hẹn lấy ảnh',navCta:'Chụp ngay',
+ heroKick:'Giáng Sinh 2026 · TUNIA Film & Frame',heroH1:'Chia đôi khung hình, <em>nhân đôi</em> Noel.',
+ heroLead:'Bạn chụp một nửa, người ấy chụp nửa còn lại, dù cách nhau một con phố hay nửa vòng trái đất. TUNIA ghép thành một dải ảnh, in ra còn được tặng thêm.',
+ heroCta1:'Bắt đầu chụp',heroCta2:'Xem khung tại quán',f1:'tư thế mỗi dải',f2:'chụp online',f3:'giờ happy hour',sticker:'in 1 tặng 1',
+ mq:['Xa mặt, gần khung','Chụp online, in tại quán','Happy hour in 1 tặng 1','Một dải ảnh, hai thành phố','Made in Sài Gòn'],
+ howKick:'Cách chơi',howH:'Bốn bước, <em>một dải ảnh</em>.',howLead:'Không cần hẹn giờ, không cần cùng online. Mỗi người chụp phần mình lúc tiện nhất.',
+ s1b:'Chụp nửa của bạn',s1:'4 tư thế liên tiếp, mỗi lần có gợi ý và đếm ngược.',s2b:'Gửi cho người ấy',s2:'Một tấm ảnh qua Zalo, Messenger hay Instagram.',s3b:'Người ấy ghép nốt',s3:'Mở trang này, tải ảnh lên, chụp nửa còn lại.',s4b:'Lưu, hoặc ghé quán in',s4:'Ở Sài Gòn thì đặt lịch, ghé TUNIA lấy ảnh in.',
+ bKick:'Phòng chụp Giáng Sinh',bH:'4 tư thế. 1 dải ảnh. <em>0 khoảng cách.</em>',bLead:'Chọn cách chụp, bấm bắt đầu và làm theo gợi ý trên dải ảnh.',
+ m1:'Mình chụp trước',m1s:'Chụp nửa trái, gửi đi',m2:'Ghép với ảnh nhận được',m2s:'Tải ảnh lên, chụp nửa phải',m3:'Chụp chung',m3s:'Hai người, một điện thoại',m4:'Chụp từ xa, cùng lúc',m4s:'Hai máy, cùng thấy nhau',
+ lMake:'Tạo phòng',lOr:'hoặc vào phòng',pCode:'MÃ PHÒNG',lJoin:'Vào phòng',lShare:'Mã phòng',lCopy:'Gửi link cho người ấy',lCopied:'Đã sao chép link. Dán gửi cho người ấy nhé.',
+ lConn:'Đang kết nối…',lWait:'Phòng đã mở. Gửi mã hoặc link cho người ấy, chờ họ vào nhé.',lOn:'Đã kết nối. Hai bạn đang thấy nhau. Người tạo phòng bấm Bắt đầu.',lLost:'Mất kết nối với người ấy. Tạo hoặc vào lại phòng nhé.',
+ lNoRoom:'Không tìm thấy phòng này. Kiểm tra lại mã nhé.',lErr:'Chưa kết nối được. Thử đổi mạng (Wi-Fi hoặc 4G) rồi tạo phòng mới.',lNoLib:'Không tải được phần kết nối. Kiểm tra mạng rồi thử lại.',
+ lNeed:'Tạo phòng hoặc vào phòng, chờ người ấy kết nối rồi bấm Bắt đầu.',lHostOnly:'Người tạo phòng sẽ bấm Bắt đầu. Bạn chỉ cần chuẩn bị tạo dáng.',lJoinHint:'Bạn được mời vào phòng chụp. Bấm Vào phòng để bắt đầu.',
+ poseLive:'Tạo phòng hoặc nhập mã để chụp cùng lúc.',oTimer:'Hẹn giờ',oFilter:'Filter',
+ fl_goc:'Gốc',fl_film:'Film ấm',fl_bw:'Đen trắng',fl_hk:'Hong Kong xưa',fl_noel:'Noel đỏ',fl_mo:'Mờ mộng',
+ impBtn:'Chọn ảnh người ấy gửi',impNote:'Ảnh có tên dạng TUNIA-nua-cua-ban.jpg',impBad:'Ảnh này không phải nửa ảnh của TUNIA. Chọn đúng ảnh người ấy vừa gửi nhé.',impOk:'Đã nhận nửa của người ấy. Bấm Bắt đầu để chụp phần còn lại.',
+ start:'BẮT ĐẦU',lN1:'Tên bạn',lN2:'Tên người ấy',lN2b:'Tên người thứ hai',lC1:'Bạn đang ở',lC2:'Người ấy ở',pN1:'Minh',pN2:'An',pC1:'Sài Gòn',pC2:'Hà Nội',
+ noCam:'Không mở được camera?',noCamP:'Chọn tối đa 4 ảnh có sẵn của bạn, web sẽ ghép vào dải như bình thường.',yourPics:'Ảnh của bạn',
+ phOther:'nửa của người ấy',poseIdle:'Chọn cách chụp rồi bấm Bắt đầu.',poseNeed:'Tải ảnh người ấy gửi, rồi bấm Bắt đầu.',poseLast:'Bấm Bắt đầu để chụp nửa còn lại.',poseAgain:'Bấm Bắt đầu để chụp lại.',
+ poseN:(i,n,p)=>`Tư thế ${i}/${n} · ${p}`,poses:['Cười thật tươi, nhìn thẳng ống kính','Nghiêng đầu về phía giữa khung','Giơ tay thả tim hoặc chữ V','Gửi một nụ hôn gió qua vạch giữa'],
+ poseHalf:'Nửa của bạn đã xong. Gửi cho người ấy nhé.',poseDone:'Xong rồi, dải ảnh của hai bạn đây.',
+ needHalf:'Chọn ảnh người ấy gửi trước nhé.',camErr:'Không mở được camera. Hãy cho phép camera, hoặc mở trang bằng Chrome hay Safari. Bạn vẫn có thể chọn ảnh có sẵn ở mục bên dưới.',
+ halfKick:'Bước 2 / 3',halfH:'Nửa của bạn đã xong',halfP:'Gửi ảnh này cho người ấy. Người ấy mở trang này, chọn <b>Ghép với ảnh nhận được</b>, tải ảnh lên và chụp nửa còn lại.',
+ sendHalf:'Gửi cho người ấy',again:'Chụp lại',halfMade:'Đã tạo nửa ảnh của bạn. Lưu về rồi gửi cho người ấy.',shareText:'Nửa ảnh Noel của mình đây, bạn chụp nửa còn lại nhé: ',
+ doneKick:'Hoàn tất',doneH:'Dải ảnh của hai bạn',doneP:'Chọn màu khung rồi lưu về máy. Dải dọc 4 ô, 900 × 2040 px.',save:'Lưu ảnh',toPrint:'Gửi quán in',doneHint:'Ở Sài Gòn: lưu ảnh, bấm Gửi quán in để đặt lịch, rồi gửi ảnh kèm mã cho TUNIA.',doneOk:'Bạn có thể lưu ảnh hoặc gửi quán in.',
+ cvSub:'Giáng Sinh 2026',cvFoot:'Film & Frame · Sài Gòn',
+ frKick:'Bộ sưu tập',frH:'Ngắm thôi, <em>ghép thì ghé.</em>',frLead:'Các bộ khung TUNIA đang có ở quán. Trên web chỉ để xem, muốn ghép ảnh và in thì ghé quán chụp nhé.',sheetCap:'Tấm A4 mẫu khi in. Bộ Hong Kong 1 và 2 dùng ảnh thật, các bộ khác là hình minh hoạ.',
+ saKick:'Ảnh mẫu',saH:'Trông thế này <em>khi lên khung.</em>',saLead:'Chạm vào từng tấm để xem lớn, bật qua lại giữa khung trống và khung có ảnh.',demo:'Bộ Hong Kong 1 và 2 là ảnh thật chụp tại TUNIA. Các bộ còn lại là hình minh hoạ để thấy vị trí ô ảnh, ảnh thật sẽ sớm cập nhật.',
+ all:'Tất cả',lock:'Chỉ ghép và in tại quán',prev:'← Trước',next:'Sau →',showFilled:'Xem khi có ảnh',showEmpty:'Xem khung trống',a4:'tấm A4 mẫu',
+ hhKick:'Happy hour',hhH:'In 1, <em>tặng 1.</em>',hhLead:'Đến đúng giờ, ảnh nhân đôi. Mang dải ảnh chụp trên web tới TUNIA trong khung giờ happy hour, in một tấm được tặng thêm một tấm.',
+ hhWhen:'Khung giờ',hhDays:'Ngày áp dụng',hhFor:'Áp dụng cho',hhForV:'Ảnh chụp trên web',
+ bkKick:'Hẹn lấy ảnh',bkH:'Chọn ngày, <em>quán in sẵn.</em>',bkLead:'Đặt lịch ghé quán, nhận mã hẹn, rồi gửi ảnh kèm mã cho TUNIA qua Zalo hoặc Instagram.',
+ noAttach:'Chưa có ảnh đính kèm. Chụp ở phòng chụp phía trên, hoặc gửi ảnh cho quán sau khi đặt lịch.',attached:'Dải ảnh vừa chụp. Nhớ bấm Lưu ảnh để gửi file gốc cho quán.',
+ fName:'Tên của bạn',fPhone:'Số Zalo / điện thoại',fDate:'Ngày ghé quán',fSlot:'Khung giờ',fQty:'Số tấm in',fNote:'Ghi chú',pNote:'Ví dụ: in thêm cho người ấy',
+ hhSlot:' · in 1 tặng 1',hhYes:'Khung giờ này đang happy hour: in 1 tặng 1.',hhNo:t=>`Happy hour in 1 tặng 1: ${t}.`,getCode:'Lấy mã hẹn',formErr:'Điền tên, số điện thoại và ngày ghé quán nhé.',
+ tKick:'Mã hẹn của bạn',tP:'Gửi ảnh và mã này cho TUNIA qua Zalo hoặc Instagram để quán in sẵn.',copyMsg:'Sao chép tin nhắn',openZalo:'Mở Zalo quán',copied:'Đã sao chép. Dán vào Zalo cùng ảnh nhé.',
+ rName:'Tên',rPhone:'Liên hệ',rDate:'Ngày',rSlot:'Giờ',rQty:'Số tấm',rNote:'Ghi chú',none:'Không',gift:n=>` (tặng thêm ${n})`,msgHead:c=>`Chào TUNIA, mình đặt in ảnh Giáng Sinh.\nMã hẹn: ${c}\n`,msgTail:'\n(Ảnh gửi kèm tin nhắn này)',
+ helpH:'Lấy ảnh thế nào',helpP:'Quán in ảnh từ file bạn gửi và giữ tới ngày hẹn. Tới quán đọc mã là nhận. Muốn ghép thêm khung khác của TUNIA thì làm ngay tại quán.',
+ fAbout:'TUNIA Film & Frame là tiệm selfbooth ở Sài Gòn, chuyên khung ảnh retro và ảnh in lấy liền.',fAddr:'Địa chỉ',fOpen:'Giờ mở cửa',fContact:'Liên hệ',tbd:'Đang cập nhật',fine:'Ảnh chụp trên web chỉ lưu trên máy của bạn.',
+ saveH:'Lưu ảnh',saveP:'Nếu ảnh chưa tự tải về: trên điện thoại nhấn giữ vào ảnh và chọn Lưu ảnh, trên máy tính bấm chuột phải. Nếu đây là nửa của bạn, gửi nó cho người ấy nhé.',
+ days:['CN','T2','T3','T4','T5','T6','T7']
+},en:{
+ nBooth:'Christmas booth',nFrames:'In-store frames',nSamples:'Samples',nHappy:'Happy hour',nBook:'Book pickup',navCta:'Start shooting',
+ heroKick:'Christmas 2026 · TUNIA Film & Frame',heroH1:'Split the frame, <em>double</em> the merry.',
+ heroLead:'You take your half, they take theirs, whether they live across town or across the world. TUNIA stitches it into one strip, and printing it in-store comes with a bonus copy.',
+ heroCta1:'Start shooting',heroCta2:'See in-store frames',f1:'poses per strip',f2:'to shoot online',f3:'at happy hour',sticker:'print one, get one',
+ mq:['Miles apart, one frame','Shoot online, print in-store','Happy hour: buy one, get one','One strip, two cities','Made in Saigon'],
+ howKick:'How it works',howH:'Four steps, <em>one strip</em>.',howLead:'No scheduling, no need to be online together. Each of you shoots your half whenever it suits.',
+ s1b:'Shoot your half',s1:'Four poses in a row, each with a cue and a countdown.',s2b:'Send it over',s2:'One photo via WhatsApp, Messenger or Instagram.',s3b:'They finish it',s3:'They open this page, upload it and shoot the other half.',s4b:'Save it, or print it',s4:'In Saigon? Book a slot and pick up prints at TUNIA.',
+ bKick:'The Christmas booth',bH:'4 poses. 1 strip. <em>0 distance.</em>',bLead:'Pick a mode, press start and follow the cues on the strip.',
+ m1:'I go first',m1s:'Shoot the left half, send it',m2:'Finish a strip',m2s:'Upload theirs, shoot the right',m3:'Together',m3s:'Two people, one phone',m4:'Far apart, live',m4s:'Two phones, see each other',
+ lMake:'Create a room',lOr:'or join a room',pCode:'ROOM CODE',lJoin:'Join',lShare:'Room code',lCopy:'Send them the link',lCopied:'Link copied. Paste it to them.',
+ lConn:'Connecting…',lWait:'Room is open. Send the code or link and wait for them to join.',lOn:'Connected. You can see each other. The room creator presses Start.',lLost:'Lost the connection. Create or join a room again.',
+ lNoRoom:'We could not find that room. Check the code.',lErr:'Could not connect. Try another network (Wi-Fi or mobile data) and create a new room.',lNoLib:'Could not load the connection module. Check your network and retry.',
+ lNeed:'Create or join a room, wait until they connect, then press Start.',lHostOnly:'The room creator presses Start. You just get ready to pose.',lJoinHint:'You are invited to a booth room. Tap Join to begin.',
+ poseLive:'Create a room or enter a code to shoot together.',oTimer:'Timer',oFilter:'Filter',
+ fl_goc:'Original',fl_film:'Warm film',fl_bw:'B&W',fl_hk:'Old Hong Kong',fl_noel:'Noel red',fl_mo:'Dreamy',
+ impBtn:'Choose the photo they sent',impNote:'It is named like TUNIA-nua-cua-ban.jpg',impBad:'That is not a TUNIA half-strip. Pick the photo they just sent you.',impOk:'Got their half. Press Start to shoot yours.',
+ start:'START',lN1:'Your name',lN2:'Their name',lN2b:'Second name',lC1:'You are in',lC2:'They are in',pN1:'Minh',pN2:'Alex',pC1:'Saigon',pC2:'London',
+ noCam:'Camera not working?',noCamP:'Pick up to 4 photos you already have and we will place them in the strip.',yourPics:'Your photos',
+ phOther:'their half',poseIdle:'Pick a mode, then press Start.',poseNeed:'Upload the photo they sent, then press Start.',poseLast:'Press Start to shoot the other half.',poseAgain:'Press Start to retake.',
+ poseN:(i,n,p)=>`Pose ${i}/${n} · ${p}`,poses:['Big smile, eyes on the lens','Lean in toward the middle','Hands up: a heart or a peace sign','Blow a kiss across the line'],
+ poseHalf:'Your half is done. Send it over.',poseDone:'Done. Here is your strip together.',
+ needHalf:'Choose the photo they sent first.',camErr:'We could not open the camera. Allow camera access, or open this page in Chrome or Safari. You can still pick photos below.',
+ halfKick:'Step 2 of 3',halfH:'Your half is ready',halfP:'Send this photo to them. They open this page, choose <b>Finish a strip</b>, upload it and shoot the other half.',
+ sendHalf:'Send it to them',again:'Retake',halfMade:'Your half is ready. Save it and send it over.',shareText:'Here is my half of our Christmas strip, take yours: ',
+ doneKick:'All done',doneH:'Your strip, together',doneP:'Pick a frame colour and save. A 4-photo vertical strip, 900 × 2040 px.',save:'Save photo',toPrint:'Print in-store',doneHint:'In Saigon? Save it, tap Print in-store to book, then send the photo and code to TUNIA.',doneOk:'Save it or send it to print.',
+ cvSub:'Christmas 2026',cvFoot:'Film & Frame · Saigon',
+ frKick:'The collection',frH:'Browse here, <em>frame in-store.</em>',frLead:'The frame sets waiting at TUNIA. They are view-only online; to put your photos in them, come shoot with us.',sheetCap:'A sample A4 print sheet. Hong Kong I and II use real shots; other sets are illustrations.',
+ saKick:'Samples',saH:'How it looks <em>once framed.</em>',saLead:'Tap any print to see it large, and flip between the empty frame and a filled one.',demo:'Hong Kong I and II are real TUNIA shots. Other sets are illustrations showing where photos go; real photos are coming soon.',
+ all:'All',lock:'Framed and printed in-store only',prev:'← Prev',next:'Next →',showFilled:'Show with photos',showEmpty:'Show empty frame',a4:'sample A4 sheet',
+ hhKick:'Happy hour',hhH:'Print one, <em>get one.</em>',hhLead:'Right on time, twice the prints. Bring a strip shot on this site to TUNIA during happy hour: print one and the second is on us.',
+ hhWhen:'Hours',hhDays:'Days',hhFor:'Valid for',hhForV:'Strips shot on this site',
+ bkKick:'Book pickup',bkH:'Pick a day, <em>we print it.</em>',bkLead:'Book a visit, get a pickup code, then send your photo and code to TUNIA on Zalo or Instagram.',
+ noAttach:'No photo attached yet. Shoot one in the booth above, or send it to us after booking.',attached:'Your new strip. Remember to tap Save photo so you can send us the full file.',
+ fName:'Your name',fPhone:'Phone / WhatsApp / Zalo',fDate:'Visit date',fSlot:'Time slot',fQty:'Prints',fNote:'Note',pNote:'e.g. an extra copy for them',
+ hhSlot:' · buy one, get one',hhYes:'This slot is happy hour: print one, get one.',hhNo:t=>`Happy hour, print one get one: ${t}.`,getCode:'Get my code',formErr:'Please add your name, phone number and visit date.',
+ tKick:'Your pickup code',tP:'Send your photo and this code to TUNIA on Zalo or Instagram so we can print it ahead.',copyMsg:'Copy message',openZalo:'Open TUNIA on Zalo',copied:'Copied. Paste it into the chat with your photo.',
+ rName:'Name',rPhone:'Contact',rDate:'Date',rSlot:'Time',rQty:'Prints',rNote:'Note',none:'None',gift:n=>` (+${n} free)`,msgHead:c=>`Hi TUNIA, I would like to print my Christmas strip.\nCode: ${c}\n`,msgTail:'\n(Photo attached)',
+ helpH:'How pickup works',helpP:'We print from the file you send and hold it until your date. Read us your code and it is yours. Want another TUNIA frame too? We can do that in-store.',
+ fAbout:'TUNIA Film & Frame is a selfie-booth studio in Saigon, known for retro frames and instant prints.',fAddr:'Address',fOpen:'Hours',fContact:'Contact',tbd:'Coming soon',fine:'Photos taken here stay on your device.',
+ saveH:'Save photo',saveP:'If it did not download: on a phone, press and hold the photo and choose Save; on a computer, right-click it. If this is your half, send it to them.',
+ days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']
+}};
+let lang='vi';
+const $=s=>document.querySelector(s);
+const t=k=>I[lang][k]??I.vi[k];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ===== frames data ===== */
+const SETS=[
+ {id:'noel',name:{vi:'Giáng Sinh 2026',en:'Christmas 2026'},nen:{vi:'Chụp online',en:'Shot online'},info:{vi:'Dải 4 ô dùng miễn phí trên web này. Ở quán có thêm bản in giấy nhũ.',en:'The free 4-photo strip on this site. In-store we also print it on shimmer paper.'},sheet:null,
+  frames:[['noel',{vi:'Dải Giáng Sinh 4 ô',en:'Christmas 4-photo strip'}]]},
+ {id:'leopard',name:{vi:'Bộ Leopard',en:'Leopard set'},nen:{vi:'Nền Da Beo',en:'Leopard backdrop'},info:{vi:'5 khung, 14 ô ảnh. Hoạ tiết da beo, hợp ảnh thời trang và hội bạn thân.',en:'5 frames, 14 photos. Leopard print for fashion shots and best-friend squads.'},sheet:'frames/sheet-leopard.webp',
+  frames:[['leopard-1',{vi:'Khung 1 · Collage',en:'Frame 1 · Collage'}],['leopard-3',{vi:'Khung 2 · Dải 3 ô',en:'Frame 2 · 3-photo strip'}],['leopard-2',{vi:'Khung 3 · 3 ô ngang',en:'Frame 3 · 3 landscape'}],['leopard-4',{vi:'Khung 4 · 2 ô dọc',en:'Frame 4 · 2 portrait'}],['leopard-5',{vi:'Khung 5 · Polaroid',en:'Frame 5 · Polaroid'}]]},
+ {id:'hongkong',name:{vi:'Bộ Hong Kong 1',en:'Hong Kong set I'},nen:{vi:'Nền Việt Xưa',en:'Vintage Vietnam backdrop'},info:{vi:'5 khung, 12 ô ảnh. Bưu thiếp Hong Kong xưa, có tem và dấu bưu điện. Ảnh thật chụp tại TUNIA.',en:'5 frames, 12 photos. Old Hong Kong postcards with stamps and postmarks. Real TUNIA shots.'},sheet:'frames/sheet-hongkong.webp',
+  frames:[['hk-1',{vi:'Khung 1 · Dải 3 ô',en:'Frame 1 · 3-photo strip'}],['hk-2',{vi:'Khung 2 · Bưu thiếp',en:'Frame 2 · Postcard'}],['hk-3',{vi:'Khung 3 · Dải 2 ô',en:'Frame 3 · 2-photo strip'}],['hk-4',{vi:'Khung 4 · Ngang 2 ô',en:'Frame 4 · 2 landscape'}],['hk-5',{vi:'Khung 5 · Ngang 3 ô',en:'Frame 5 · 3 landscape'}]]},
+ {id:'hongkong-v2',name:{vi:'Bộ Hong Kong 2',en:'Hong Kong set II'},nen:{vi:'Nền Việt Xưa',en:'Vintage Vietnam backdrop'},info:{vi:'6 khung, 11 ô ảnh. Ảnh thật chụp tại TUNIA: khung đĩa than, Quang Phục và TUNIA 香港.',en:'6 frames, 11 photos. Real TUNIA shots: vinyl record, Quang Phục and TUNIA 香港 frames.'},sheet:'frames/sheet-hongkong-v2.webp',
+  frames:[['hkv2-1',{vi:'Khung 1 · Đĩa than',en:'Frame 1 · Vinyl'}],['hkv2-2',{vi:'Khung 2 · Hong Kong lớn',en:'Frame 2 · Big Hong Kong'}],['hkv2-3',{vi:'Khung 3 · Quang Phục',en:'Frame 3 · Quang Phục'}],['hkv2-4',{vi:'Khung 4 · Đỏ lớn + dải',en:'Frame 4 · Red feature + strip'}],['hkv2-5',{vi:'Khung 5 · Đỏ 3 ô',en:'Frame 5 · Red 3-photo'}],['hkv2-6',{vi:'Khung 6 · Tunia 香港',en:'Frame 6 · Tunia 香港'}]]},
+ {id:'rifle-green',name:{vi:'Bộ Olive',en:'Olive set'},nen:{vi:'Nền Olive',en:'Olive backdrop'},info:{vi:'5 khung, 15 ô ảnh. Tông olive của TUNIA, có khung một ảnh dài.',en:'5 frames, 15 photos. TUNIA olive, including a frame with one long panoramic shot.'},sheet:'frames/sheet-rifle-green.webp',
+  frames:[['gr-2',{vi:'Khung 1 · Dải 3 ô',en:'Frame 1 · 3-photo strip'}],['gr-3',{vi:'Khung 2 · Lưới, hàng giữa 1 ảnh dài',en:'Frame 2 · Grid with a long middle shot'}],['gr-5',{vi:'Khung 3 · Bồ câu 1 ô',en:'Frame 3 · Dove, 1 photo'}],['gr-6',{vi:'Khung 4 · Love 2 ô',en:'Frame 4 · Love, 2 photos'}],['gr-7',{vi:'Khung 5 · Je t’aime 2 ô',en:'Frame 5 · Je t’aime, 2 photos'}]]}
+].map(s=>({...s,frames:s.frames.map(([id,name])=>({id,name}))}));
+SETS.find(s=>s.id==='hongkong-v2').photos=Array.from({length:10},(_,i)=>({id:'hkv2-p'+(i+1),name:{vi:'Ảnh mẫu '+(i+1),en:'Sample '+(i+1)}}));
+SETS.find(s=>s.id==='hongkong').photos=Array.from({length:12},(_,i)=>({id:'hk-p'+(i+1),name:{vi:'Ảnh mẫu '+(i+1),en:'Sample '+(i+1)}}));
+const ALL=SETS.flatMap(s=>[...s.frames,...(s.photos||[])].map(f=>({...f,set:s})));
+const L=o=>o[lang]||o.vi;
+function noelArt(){const slot=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#E9D9BC"/><svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="-50 -50 100 ${100*h/w}" preserveAspectRatio="xMidYMid slice"><g transform="translate(0 10) scale(1.3)"><circle cy="-14" r="16" fill="#E2B992"/><path d="M-18-12a18 19 0 0 1 36 0q-18-11-36 0z" fill="#2B2118"/><path d="M-30 34q0-30 30-30t30 30z" fill="${c}"/></g></svg>`;
+  return `<svg viewBox="0 0 300 400" width="300" height="400"><rect width="300" height="400" fill="#7E1F1B"/><rect x="8" y="8" width="284" height="384" fill="none" stroke="#C9A25B"/><text x="150" y="44" text-anchor="middle" font-family="Playfair Display" font-style="italic" font-size="25" fill="#F3DDB0">Merry Christmas</text>${[0,1,2,3].map(r=>slot(24,56+r*80,122,72,'#3D4530')+slot(154,56+r*80,122,72,'#9E2B25')).join('')}<text x="150" y="390" text-anchor="middle" font-family="Playfair Display" font-weight="800" font-size="13" letter-spacing="3" fill="#F3DDB0">TUNIA</text></svg>`}
+const pic=(f,filled)=>f.id==='noel'?noelArt():`<img src="frames/${esc(f.id)}${filled?'':'-trong'}.webp" alt="${esc(L(f.name))}" loading="lazy">`;
+
+let setI=0,sampI=-1,items=[],cur=0,showFilled=false,modalKind='';
+function renderChips(){
+  $('#chips').innerHTML=SETS.map((s,i)=>`<button class="chip" type="button" data-k="${i}" aria-pressed="${i===setI}">${esc(L(s.name))}</button>`).join('');
+  $('#chips2').innerHTML=`<button class="chip" type="button" data-k="-1" aria-pressed="${sampI<0}">${esc(t('all'))}</button>`+SETS.map((s,i)=>`<button class="chip" type="button" data-k="${i}" aria-pressed="${i===sampI}">${esc(L(s.name))}</button>`).join('')}
+function renderSet(){const s=SETS[setI];$('#setName').textContent=L(s.name);$('#setNen').textContent=L(s.nen);$('#setInfo').textContent=L(s.info);
+  $('#sheetBox').hidden=!s.sheet;if(s.sheet){$('#sheetImg').src=s.sheet;$('#sheetImg').alt=L(s.name)}
+  $('#frameGrid').innerHTML=s.frames.map((f,i)=>`<button class="card" type="button" data-kind="f" data-i="${i}"><div class="pic">${pic(f,false)}</div><b>${esc(L(f.name))}</b><span class="lock">${esc(t('lock'))}</span></button>`).join('')}
+const sampList=()=>sampI<0?ALL:ALL.filter(f=>f.set===SETS[sampI]);
+function renderSamples(){$('#sampleGrid').innerHTML=sampList().map(f=>`<button class="card" type="button" data-kind="s" data-id="${esc(f.id)}"><div class="pic">${pic(f,true)}</div><b>${esc(L(f.name))}</b><span>${esc(L(f.set.name))}</span></button>`).join('')}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;setI=+b.dataset.k;renderChips();renderSet()});
+$('#chips2').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;sampI=+b.dataset.k;renderChips();renderSamples()});
+function openItem(i,keep){if(!items.length)return;cur=(i+items.length)%items.length;const f=items[cur];if(!keep)showFilled=modalKind==='s';
+  $('#mBig').innerHTML=pic(f,showFilled);$('#mT').textContent=L(f.name);$('#mD').textContent=L(f.set.name)+' · '+L(f.set.nen)+'. '+L(f.set.info);
+  $('#mTog').hidden=f.id==='noel';$('#mTog').textContent=showFilled?t('showEmpty'):t('showFilled');$('#mPrev').hidden=$('#mNext').hidden=items.length<2;
+  $('#modal').classList.add('show');$('#mX').focus()}
+document.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;
+  if(c.id==='sheetBtn'){const s=SETS[setI];items=[];$('#mBig').innerHTML=`<img src="${esc(s.sheet)}" alt="">`;$('#mT').textContent=L(s.name)+' · '+t('a4');$('#mD').textContent=L(s.info);$('#mTog').hidden=true;$('#mPrev').hidden=$('#mNext').hidden=true;$('#modal').classList.add('show');$('#mX').focus();return}
+  modalKind=c.dataset.kind;
+  if(modalKind==='f'){items=SETS[setI].frames.map(f=>({...f,set:SETS[setI]}));openItem(+c.dataset.i)}
+  else{items=sampList();openItem(items.findIndex(f=>f.id===c.dataset.id))}});
+const closeM=()=>{$('#modal').classList.remove('show');$('#saveM').classList.remove('show')};
+$('#mX').onclick=closeM;$('#sX').onclick=closeM;$('#mTog').onclick=()=>{showFilled=!showFilled;openItem(cur,true)};
+$('#mPrev').onclick=()=>openItem(cur-1,true);$('#mNext').onclick=()=>openItem(cur+1,true);
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeM()}));
+document.addEventListener('keydown',e=>{const open=$('#modal').classList.contains('show');if(!open&&!$('#saveM').classList.contains('show'))return;if(e.key==='Escape')closeM();if(open&&items.length>1){if(e.key==='ArrowLeft')openItem(cur-1,true);if(e.key==='ArrowRight')openItem(cur+1,true)}});
+
+/* ===== booth ===== */
+const N=4;
+let mode='first',stream=null,busy=false,theme='tuyet',poseState='poseIdle',statusKey='',statusOk=false;
+let mine=Array(N).fill(null),theirs=Array(N).fill(null);
+const strip=$('#strip'),vMe=$('#vMe'),vOther=$('#vOther');
+let role=null,peer=null,conn=null,rstream=null,curSlot=0,liveKey='',tsec=Number((store.get('tunia-timer')||3))||3,curFilter=store.get('tunia-filter')||'goc';
+const isGuest=()=>mode==='live'&&role==='guest';
+const setStatus=(k,ok)=>{statusKey=k||'';statusOk=!!ok;$('#status').textContent=k?t(k):'';$('#status').classList.toggle('ok',statusOk)};
+const setPose=(k)=>{poseState=k;$('#pose').textContent=typeof k==='string'?t(k):k()};
+const myHalf=()=>(mode==='second'||isGuest())?'hr':'hl';
+const theirHalf=()=>myHalf()==='hl'?'hr':'hl';
+function buildStrip(){strip.innerHTML=Array.from({length:N},(_,i)=>`<div class="slot${i===0?' first':''}"><div class="h hl"><div class="ph">${i===0?esc(t('phOther')):''}</div><img alt="" hidden></div><div class="h hr"><div class="ph">${i===0?esc(t('phOther')):''}</div><img alt="" hidden></div></div>`).join('')}
+buildStrip();
+const slotEl=i=>strip.children[i];
+const still=(i,half,src)=>{const im=slotEl(i).querySelector('.'+half+' img');im.src=src;im.hidden=false};
+const clearStills=half=>strip.querySelectorAll(half?'.'+half+' img':'img').forEach(im=>{im.hidden=true;im.removeAttribute('src')});
+const padImgs=a=>{const o=a.filter(Boolean);while(o.length&&o.length<N)o.push(o[o.length-1]);return o.length?o:Array(N).fill(null)};
+['n1','n2','c1','c2'].forEach(k=>{const sv=store.get('tunia-names')||{};if(sv[k])$('#'+k).value=sv[k];$('#'+k).addEventListener('input',()=>{const o={};['n1','n2','c1','c2'].forEach(j=>o[j]=$('#'+j).value);store.set('tunia-names',o);if($('#result').classList.contains('show')&&!busy)draw()})});
+function setMode(m){if(busy)return;mode=m;
+  [['mFirst','first'],['mSecond','second'],['mBoth','both'],['mLive','live']].forEach(([id,k])=>$('#'+id).setAttribute('aria-pressed',k===m));
+  strip.classList.toggle('solo',m==='both');strip.dataset.my=m==='second'?'r':m==='both'?'s':'l';
+  $('#impBox').hidden=m!=='second';$('#livePanel').hidden=m!=='live';if(m!=='live')closeLive();else updateLiveUi();document.querySelectorAll('.city').forEach(c=>c.hidden=m==='both');$('#lN2').textContent=t(m==='both'?'lN2b':'lN2');
+  $('#result').classList.remove('show');mine=Array(N).fill(null);
+  if(m==='second'){clearStills('hr');theirs.forEach((u,i)=>u&&still(i,'hl',u))}else{theirs=Array(N).fill(null);clearStills()}
+  if(stream)place(0);setPose(m==='live'?'poseLive':m==='second'&&!theirs.every(Boolean)?'poseNeed':'poseIdle');setStatus('')}
+$('#mFirst').onclick=()=>setMode('first');$('#mSecond').onclick=()=>setMode('second');$('#mBoth').onclick=()=>setMode('both');$('#mLive').onclick=()=>setMode('live');
+function place(i){if(!stream)return;curSlot=i;[...strip.children].forEach(x=>x.classList.remove('live'));const sl=slotEl(i);sl.classList.add('live');sl.querySelector('.'+myHalf()).prepend(vMe);vMe.play().catch(()=>{});
+  if(mode==='live'&&rstream){sl.querySelector('.'+theirHalf()).prepend(vOther);vOther.play().catch(()=>{})}}
+async function camOn(){if(stream)return true;
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:960}},audio:false})}
+  catch(e){setStatus('camErr');$('#booth details').open=true;return false}
+  vMe.srcObject=stream;return true}
+function grab(aspect){const vw=vMe.videoWidth||640,vh=vMe.videoHeight||480;let sw=vw,sh=vw/aspect;if(sh>vh){sh=vh;sw=vh*aspect}
+  const sx=(vw-sw)/2,sy=(vh-sh)/2,ow=aspect>1?1200:700,oh=Math.round(ow/aspect);
+  const c=document.createElement('canvas');c.width=ow;c.height=oh;const x=c.getContext('2d'),F=FILTERS.find(f=>f.k===curFilter)||FILTERS[0];
+  if(CF&&F.ops.length)x.filter=cssOf(F);x.translate(ow,0);x.scale(-1,1);x.drawImage(vMe,sx,sy,sw,sh,0,0,ow,oh);x.setTransform(1,0,0,1,0,0);x.filter='none';
+  if(!CF&&F.ops.length){const id=x.getImageData(0,0,ow,oh);applyOps(id.data,F.ops);x.putImageData(id,0,0)}
+  if(F.glow){const g=document.createElement('canvas');g.width=Math.round(ow/14);g.height=Math.round(oh/14);const gx=g.getContext('2d');gx.drawImage(c,0,0,g.width,g.height);x.save();x.globalAlpha=.38;x.globalCompositeOperation='screen';x.imageSmoothingQuality='high';x.drawImage(g,0,0,ow,oh);x.restore()}
+  return c.toDataURL('image/jpeg',.88)}
+$('#shoot').onclick=async()=>{if(busy)return;
+  if(mode==='live'){await liveShoot();return}
+  if(mode==='second'&&!theirs.every(Boolean)){setStatus('needHalf');$('#impBox').scrollIntoView({block:'center',behavior:'smooth'});return}
+  if(!await camOn())return;run()};
+async function run(){busy=true;$('#shoot').disabled=true;$('#result').classList.remove('show');setStatus('');
+  mine=Array(N).fill(null);clearStills(myHalf());const asp=mode==='both'?2.05:1;
+  for(let i=0;i<N;i++){place(i);slotEl(i).scrollIntoView({block:'center',behavior:'smooth'});
+    const k=i;setPose(()=>t('poseN')(k+1,N,t('poses')[k]));await sleep(i===0?2200:1700);
+    const cd=document.createElement('div');cd.className='cd';slotEl(i).querySelector('.'+myHalf()).appendChild(cd);
+    for(let n=tsec;n>0;n--){cd.textContent=n;await sleep(1000)}
+    cd.remove();$('#flash').style.opacity=.8;mine[i]=grab(asp);still(i,myHalf(),mine[i]);await sleep(140);$('#flash').style.opacity=0;await sleep(600)}
+  busy=false;$('#shoot').disabled=false;finish()}
+const imgCache={};
+const loadImg=src=>src?(imgCache[src]||(imgCache[src]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src}))):Promise.resolve(null);
+const readFile=f=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.onerror=()=>r(null);fr.readAsDataURL(f)});
+let impKey='impNote';const setImp=k=>{impKey=k;$('#impMsg').textContent=t(k)};
+$('#fHalf').onchange=async e=>{const f=e.target.files[0];if(!f)return;const im=await loadImg(await readFile(f));
+  if(!im||Math.abs(im.height/im.width-4)>.25){setImp('impBad');theirs=Array(N).fill(null);return}
+  const h=im.height/N;theirs=Array.from({length:N},(_,i)=>{const c=document.createElement('canvas');c.width=c.height=700;c.getContext('2d').drawImage(im,0,i*h,im.width,h,0,0,700,700);return c.toDataURL('image/jpeg',.88)});
+  clearStills('hl');theirs.forEach((u,i)=>still(i,'hl',u));setImp('impOk');setPose('poseLast');setStatus('')};
+$('#fMe').onchange=async e=>{const a=padImgs(await Promise.all([...e.target.files].slice(0,N).map(readFile)));if(!a.some(Boolean))return;
+  if(mode==='second'&&!theirs.every(Boolean)){setStatus('needHalf');return}
+  mine=a;clearStills(myHalf());mine.forEach((u,i)=>still(i,myHalf(),u));finish()};
+/* ===== filters & timer ===== */
+const FILTERS=[
+ {k:'goc',ops:[]},
+ {k:'film',ops:[['sepia',.25],['saturate',1.15],['contrast',1.06],['brightness',1.03]]},
+ {k:'bw',ops:[['grayscale',1],['contrast',1.15]]},
+ {k:'hk',ops:[['sepia',.45],['saturate',.9],['contrast',1.12],['brightness',.97]]},
+ {k:'noel',ops:[['sepia',.35],['saturate',1.7],['hue-rotate',-12],['contrast',1.05]]},
+ {k:'mo',ops:[['brightness',1.07],['contrast',.92],['saturate',1.1]],glow:1}];
+const cssOf=f=>f.ops.map(([a,v])=>`${a}(${v}${a==='hue-rotate'?'deg':''})`).join(' ')||'none';
+const CF=(()=>{try{const c=document.createElement('canvas');c.width=c.height=1;const x=c.getContext('2d');x.filter='grayscale(1)';x.fillStyle='#f00';x.fillRect(0,0,1,1);const d=x.getImageData(0,0,1,1).data;return Math.abs(d[0]-d[1])<8}catch(e){return false}})();
+function applyOps(d,ops){const cl=v=>v<0?0:v>255?255:v;
+  for(let i=0;i<d.length;i+=4){let r=d[i],g=d[i+1],b=d[i+2];
+    for(const[a,v]of ops){
+      if(a==='grayscale'){const l=.2126*r+.7152*g+.0722*b;r+=(l-r)*v;g+=(l-g)*v;b+=(l-b)*v}
+      else if(a==='sepia'){const R=.393*r+.769*g+.189*b,G=.349*r+.686*g+.168*b,B=.272*r+.534*g+.131*b;r+=(R-r)*v;g+=(G-g)*v;b+=(B-b)*v}
+      else if(a==='saturate'){const l=.2126*r+.7152*g+.0722*b;r=l+(r-l)*v;g=l+(g-l)*v;b=l+(b-l)*v}
+      else if(a==='contrast'){r=(r-128)*v+128;g=(g-128)*v+128;b=(b-128)*v+128}
+      else if(a==='brightness'){r*=v;g*=v;b*=v}
+      else if(a==='hue-rotate'){const k=v*Math.PI/180,c=Math.cos(k),n=Math.sin(k);
+        const R=r*(.213+c*.787-n*.213)+g*(.715-c*.715-n*.715)+b*(.072-c*.072+n*.928),G=r*(.213-c*.213+n*.143)+g*(.715+c*.285+n*.140)+b*(.072-c*.072-n*.283),B=r*(.213-c*.213-n*.787)+g*(.715-c*.715+n*.715)+b*(.072+c*.928+n*.072);r=R;g=G;b=B}
+      r=cl(r);g=cl(g);b=cl(b)}
+    d[i]=r;d[i+1]=g;d[i+2]=b}}
+function renderFilters(){$('#flt').innerHTML=FILTERS.map(f=>`<button type="button" data-k="${f.k}" aria-pressed="${f.k===curFilter}">${esc(t('fl_'+f.k))}</button>`).join('')}
+function setFilter(k,silent){curFilter=k;store.set('tunia-filter',k);$('#booth').style.setProperty('--vf',cssOf(FILTERS.find(f=>f.k===k)||FILTERS[0]));renderFilters();if(!silent)send({t:'filter',k})}
+$('#flt').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!busy)setFilter(b.dataset.k)});
+function setTimer(n){tsec=n;store.set('tunia-timer',n);document.querySelectorAll('#tmr button').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.k)===n))}
+$('#tmr').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!busy)setTimer(Number(b.dataset.k))});
+/* ===== live (peer to peer) ===== */
+const PFX='tunia-noel-',ICE={iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:global.stun.twilio.com:3478'},{urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'}]};
+const send=m=>{try{if(conn&&conn.open)conn.send(m)}catch(e){}};
+const setLiveMsg=(k,ok)=>{liveKey=k||'';const n=$('#lMsg');n.textContent=k?t(k):'';n.classList.toggle('ok',!!ok)};
+function updateLiveUi(){strip.dataset.my=role==='guest'?'r':'l';$('#shoot').disabled=busy||isGuest();if(!liveKey)setLiveMsg('lNeed')}
+function loadPeerJS(){return new Promise((res,rej)=>{if(window.Peer)return res();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+function closeLive(){try{conn&&conn.close()}catch(e){}try{peer&&peer.destroy()}catch(e){}conn=peer=null;rstream=null;role=null;vOther.srcObject=null;$('#lBox').hidden=true;setLiveMsg('');$('#shoot').disabled=busy;strip.dataset.my=mode==='second'?'r':mode==='both'?'s':'l'}
+function gotRemote(s){rstream=s;vOther.srcObject=s;place(curSlot||0);setLiveMsg('lOn',true);updateLiveUi()}
+function bindConn(c){conn=c;const opened=()=>{send({t:'hello',n:$('#n1').value.trim(),c:$('#c1').value.trim()});send({t:'filter',k:curFilter});setLiveMsg(rstream?'lOn':'lConn',!!rstream)};
+  if(c.open)opened();else c.on('open',opened);
+  c.on('data',onMsg);c.on('close',()=>{conn=null;rstream=null;setLiveMsg('lLost');updateLiveUi()});c.on('error',()=>setLiveMsg('lErr'))}
+function onMsg(m){if(!m||typeof m!=='object')return;
+  if(m.t==='hello'){if(m.n&&!$('#n2').value)$('#n2').value=m.n;if(m.c&&!$('#c2').value)$('#c2').value=m.c}
+  else if(m.t==='filter'){$('#booth').style.setProperty('--vfr',cssOf(FILTERS.find(f=>f.k===m.k)||FILTERS[0]))}
+  else if(m.t==='go'&&isGuest()&&!busy){tsec=Number(m.timer)||3;setTimer(tsec);liveRun()}
+  else if(m.t==='photo'&&typeof m.d==='string'&&m.i>=0&&m.i<N){theirs[m.i]=m.d;still(m.i,theirHalf(),m.d)}}
+async function liveStart(kind,code){
+  if(!await camOn())return;setLiveMsg('lConn');
+  try{await loadPeerJS()}catch(e){setLiveMsg('lNoLib');return}
+  closeLive();role=kind;updateLiveUi();place(0);
+  const onErr=e=>{const ty=e&&e.type;if(ty==='unavailable-id'&&kind==='host'){liveStart('host');return}setLiveMsg(ty==='peer-unavailable'?'lNoRoom':'lErr')};
+  if(kind==='host'){
+    const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';code='';for(let i=0;i<5;i++)code+=A[Math.floor(Math.random()*A.length)];
+    peer=new Peer(PFX+code,{config:ICE});
+    peer.on('open',()=>{$('#lRoom').textContent=code;$('#lBox').hidden=false;setLiveMsg('lWait')});
+    peer.on('connection',c=>{if(conn&&conn.open){c.close();return}bindConn(c)});
+    peer.on('call',call=>{call.answer(stream);call.on('stream',gotRemote)});
+  }else{
+    peer=new Peer(undefined,{config:ICE});
+    peer.on('open',()=>{bindConn(peer.connect(PFX+code,{reliable:true}));const call=peer.call(PFX+code,stream);call.on('stream',gotRemote)});
+  }
+  peer.on('error',onErr);peer.on('disconnected',()=>{try{peer.reconnect()}catch(e){}})}
+$('#lMake').onclick=()=>{if(!busy)liveStart('host')};
+$('#lJoin').onclick=()=>{const c=$('#lCode').value.trim().toUpperCase();if(!c||busy)return;liveStart('guest',c)};
+$('#lCopy').onclick=async()=>{const code=$('#lRoom').textContent,url=location.origin+location.pathname+'?room='+code+'#booth';
+  try{if(navigator.share){await navigator.share({title:'TUNIA Christmas booth',text:t('lShare')+' '+code,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(url)}catch(e){}setLiveMsg('lCopied',true)};
+async function liveShoot(){
+  if(isGuest()){setStatus('lHostOnly');return}
+  if(!conn||!conn.open||!rstream){setStatus('lNeed');return}
+  setStatus('');send({t:'go',timer:tsec});await sleep(250);liveRun()}
+async function liveRun(){if(busy)return;busy=true;$('#shoot').disabled=true;$('#result').classList.remove('show');setStatus('');
+  mine=Array(N).fill(null);theirs=Array(N).fill(null);clearStills();
+  for(let i=0;i<N;i++){place(i);slotEl(i).scrollIntoView({block:'center',behavior:'smooth'});
+    const k=i;setPose(()=>t('poseN')(k+1,N,t('poses')[k]));await sleep(i===0?2200:1700);
+    const cd=document.createElement('div');cd.className='cd';slotEl(i).querySelector('.'+myHalf()).appendChild(cd);
+    for(let n=tsec;n>0;n--){cd.textContent=n;await sleep(1000)}
+    cd.remove();$('#flash').style.opacity=.8;mine[i]=grab(1);still(i,myHalf(),mine[i]);send({t:'photo',i,d:mine[i]});await sleep(140);$('#flash').style.opacity=0;await sleep(600)}
+  for(let w=0;w<50&&!theirs.every(Boolean);w++)await sleep(200);
+  busy=false;updateLiveUi();finish()}
+/* compose */
+const THEMES={tuyet:{bg:'#7E1F1B',ink:'#F3DDB0',sub:'#F1D9C9',line:'#C9A25B',slot:'#5d1714'},thong:{bg:'#3D4530',ink:'#F1ECE1',sub:'#D9D3BF',line:'#C9A25B',slot:'#2C3223'},kem:{bg:'#F1ECE1',ink:'#7E1F1B',sub:'#3D4530',line:'#C9A25B',slot:'#E2D9C6'}};
+function cover(x,img,X,Y,W,H){const s=Math.max(W/img.width,H/img.height),w=img.width*s,h=img.height*s;x.drawImage(img,X+(W-w)/2,Y+(H-h)/2,w,h)}
+function rr(x,X,Y,W,H,r){x.beginPath();x.roundRect?x.roundRect(X,Y,W,H,r):x.rect(X,Y,W,H)}
+function holly(x,cx,cy,s,flip){x.save();x.translate(cx,cy);x.scale(flip?-s:s,s);x.fillStyle='#2F5A2E';for(const a of[-.5,.5]){x.save();x.rotate(a);x.beginPath();x.ellipse(0,-30,14,32,0,0,Math.PI*2);x.fill();x.restore()}x.fillStyle='#C8312A';[[-8,0],[8,2],[0,-10]].forEach(([a,b])=>{x.beginPath();x.arc(a,b,9,0,Math.PI*2);x.fill()});x.restore()}
+async function draw(){
+  try{await Promise.all(['italic 700 70px "Playfair Display"','800 40px "Playfair Display"','italic 500 34px "Playfair Display"','500 22px "Be Vietnam Pro"'].map(f=>document.fonts.load(f)))}catch(e){}
+  const T=THEMES[theme],c=$('#out'),x=c.getContext('2d'),W=900,H=2040;
+  x.fillStyle=T.bg;x.fillRect(0,0,W,H);
+  let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;x.fillStyle=theme==='kem'?'rgba(126,31,27,.12)':'rgba(255,255,255,.18)';for(let i=0;i<130;i++){x.beginPath();x.arc(rnd()*W,rnd()*H,1.5+rnd()*3.5,0,Math.PI*2);x.fill()}
+  x.strokeStyle=T.line;x.lineWidth=3;x.strokeRect(24,24,W-48,H-48);x.lineWidth=1;x.strokeRect(34,34,W-68,H-68);
+  holly(x,90,95,1,false);holly(x,W-90,95,1,true);
+  const me=$('#n1').value.trim(),ot=$('#n2').value.trim(),cm=$('#c1').value.trim(),co=$('#c2').value.trim();
+  const sec=mode==='second'||isGuest(),left=sec?[ot,co]:[me,cm],right=sec?[me,cm]:[ot,co];
+  x.textAlign='center';x.fillStyle=T.ink;x.font='italic 700 70px "Playfair Display",serif';x.fillText('Merry Christmas',W/2,135);
+  const nm=left[0]&&right[0]?left[0]+' & '+right[0]:(left[0]||right[0]);
+  x.fillStyle=T.sub;x.font='italic 500 34px "Playfair Display",serif';x.fillText(nm||t('cvSub'),W/2,188);
+  const Lx=60,Wd=W-120,top=220,gap=22,half=(Wd-16)/2,rowH=half;
+  const A=await Promise.all((sec?theirs:mine).map(loadImg)),B=await Promise.all((mode==='second'?mine:mode==='live'?(sec?mine:theirs):[]).map(loadImg));
+  for(let r=0;r<N;r++){const y=top+r*(rowH+gap);const slots=mode==='both'?[[Lx,Wd,A[r]]]:[[Lx,half,A[r]],[Lx+half+16,half,B[r]]];
+    for(const[X,w,img]of slots){x.save();rr(x,X,y,w,rowH,8);x.fillStyle=T.slot;x.fill();x.clip();if(img)cover(x,img,X,y,w,rowH);x.restore()}
+    if(mode!=='both'){const hx=W/2,hy=y+rowH/2;x.fillStyle=T.bg;x.beginPath();x.arc(hx,hy,20,0,Math.PI*2);x.fill();x.fillStyle='#D2564C';x.beginPath();x.moveTo(hx,hy+9);x.bezierCurveTo(hx-20,hy-5,hx-9,hy-18,hx,hy-7);x.bezierCurveTo(hx+9,hy-18,hx+20,hy-5,hx,hy+9);x.fill()}}
+  const d=new Date(),ds=`${d.getDate()}.${d.getMonth()+1}.${d.getFullYear()}`,by=top+N*rowH+(N-1)*gap;
+  x.fillStyle=T.sub;x.font='500 22px "Be Vietnam Pro",sans-serif';x.fillText(mode!=='both'&&left[1]&&right[1]?`${left[1]}  ·  ${right[1]}  ·  ${ds}`:ds,W/2,by+60);
+  x.fillStyle=T.ink;x.font='800 40px "Playfair Display",serif';x.fillText('T U N I A',W/2,by+124);
+  x.fillStyle=T.sub;x.font='italic 500 26px "Playfair Display",serif';x.fillText(t('cvFoot'),W/2,by+164)}
+async function finish(){if(!mine.some(Boolean))return;await draw();const first=mode==='first';
+  $('#sendBox').hidden=!first;$('#doneBox').hidden=first;$('#result').classList.add('show');$('#result').scrollIntoView({behavior:'smooth',block:'center'});
+  setPose(first?'poseHalf':'poseDone');setStatus(first?'':'doneOk',true)}
+$('#sw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;theme=b.dataset.k;document.querySelectorAll('#sw button').forEach(k=>k.setAttribute('aria-pressed',k===b));draw()});
+function showSave(url){$('#saveImg').src=url;$('#saveM').classList.add('show')}
+function dl(url,name){const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove()}
+$('#save').onclick=()=>{const url=$('#out').toDataURL('image/jpeg',.93);dl(url,'TUNIA-christmas.jpg');showSave(url)};
+$('#sendHalf').onclick=async()=>{const c=document.createElement('canvas');c.width=700;c.height=700*N;const x=c.getContext('2d');
+  (await Promise.all(mine.map(loadImg))).forEach((im,i)=>im&&cover(x,im,0,i*700,700,700));
+  const url=c.toDataURL('image/jpeg',.9),blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.9)),f=new File([blob],'TUNIA-nua-cua-ban.jpg',{type:'image/jpeg'});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'TUNIA Christmas',text:t('shareText')+location.href.split('#')[0]});return}}catch(e){if(e&&e.name==='AbortError')return}
+  dl(url,'TUNIA-nua-cua-ban.jpg');showSave(url);setStatus('halfMade',true)};
+const again=()=>{if(busy)return;$('#result').classList.remove('show');mine=Array(N).fill(null);clearStills(myHalf());if(mode==='live'){theirs=Array(N).fill(null);clearStills()}else if(mode!=='second')theirs=Array(N).fill(null);if(stream)place(0);setPose('poseAgain');$('#booth').scrollIntoView({behavior:'smooth'})};
+$('#again').onclick=again;$('#again2').onclick=again;
+let attached=null;
+function renderAttach(){const a=$('#attach');if(!attached){a.textContent=t('noAttach');return}a.innerHTML='';const im=new Image();im.src=attached;im.alt='';const sp=document.createElement('span');sp.textContent=t('attached');a.append(im,sp)}
+$('#toPrint').onclick=()=>{attached=$('#out').toDataURL('image/jpeg',.6);renderAttach();$('#book').scrollIntoView({behavior:'smooth'})};
+
+/* ===== happy hour + booking ===== */
+const dayTxt=()=>{const D=t('days'),h=SHOP.hhDays;return h.length>1&&h.every((v,i,a)=>!i||v===a[i-1]+1)?`${D[h[0]]} – ${D[h[h.length-1]]}`:h.map(d=>D[d]).join(', ')};
+const toMin=s=>{const[h,m]=s.split(':').map(Number);return h*60+m};
+const isHH=(ds,slot)=>{if(!ds)return false;const[y,mo,da]=ds.split('-').map(Number);const wd=new Date(y,mo-1,da).getDay();const[s,e]=slot.split('–').map(v=>toMin(v.trim()));return SHOP.hhDays.includes(wd)&&s>=toMin(SHOP.hhFrom)&&e<=toMin(SHOP.hhTo)};
+const p2=n=>String(n).padStart(2,'0');const now=new Date(),tmr=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);
+$('#bDate').min=`${tmr.getFullYear()}-${p2(tmr.getMonth()+1)}-${p2(tmr.getDate())}`;$('#bDate').value=$('#bDate').min;
+function slots(){const d=$('#bDate').value,v=$('#bSlot').value;$('#bSlot').innerHTML=SHOP.slots.map(s=>`<option value="${s}">${s}${isHH(d,s)?esc(t('hhSlot')):''}</option>`).join('');if(v)$('#bSlot').value=v;
+  const hh=isHH(d,$('#bSlot').value),el=$('#hhCheck');el.textContent=hh?t('hhYes'):t('hhNo')(`${SHOP.hhFrom} – ${SHOP.hhTo}, ${dayTxt()}`);el.classList.toggle('hot',hh)}
+$('#bDate').onchange=slots;$('#bSlot').onchange=slots;
+const bs=store.get('tunia-book');if(bs){$('#bName').value=bs.name||'';$('#bPhone').value=bs.phone||''}
+let booking=null,msg='';
+function renderTicket(){if(!booking)return;const b=booking,[y,mo,da]=b.date.split('-');
+  const rows=[[t('rName'),b.name],[t('rPhone'),b.phone],[t('rDate'),`${t('days')[new Date(+y,mo-1,+da).getDay()]}, ${da}/${mo}/${y}`],[t('rSlot'),b.slot],[t('rQty'),b.qty+(b.hh?t('gift')(b.qty):'')],[t('rNote'),b.note||t('none')]];
+  $('#tCode').textContent=b.code;const dlst=$('#tList');dlst.textContent='';rows.forEach(([k,v])=>{const dt=document.createElement('dt');dt.textContent=k;const dd=document.createElement('dd');dd.textContent=v;dlst.append(dt,dd)});
+  msg=t('msgHead')(b.code)+rows.map(([k,v])=>`${k}: ${v}`).join('\n')+t('msgTail')}
+$('#bookForm').onsubmit=e=>{e.preventDefault();const name=$('#bName').value.trim(),phone=$('#bPhone').value.replace(/[\s.-]/g,'');
+  if(!name||!/^\+?\d{9,15}$/.test(phone)||!$('#bDate').value){$('#formErr').textContent=t('formErr');return}
+  $('#formErr').textContent='';store.set('tunia-book',{name,phone});
+  const code='NOEL-'+Array.from({length:4},()=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*31)]).join('');
+  booking={code,name,phone,date:$('#bDate').value,slot:$('#bSlot').value,qty:$('#bQty').value,note:$('#bNote').value.trim(),hh:isHH($('#bDate').value,$('#bSlot').value)};
+  renderTicket();const z=$('#zaloLink');z.hidden=!SHOP.zalo;if(SHOP.zalo)z.href='https://zalo.me/'+SHOP.zalo;
+  $('#ticket').classList.add('show');$('#bookHelp').hidden=true;$('#copyOk').textContent='';$('#ticket').scrollIntoView({behavior:'smooth',block:'center'})};
+$('#copyMsg').onclick=async()=>{try{await navigator.clipboard.writeText(msg);$('#copyOk').textContent=t('copied')}catch(e){$('#copyOk').textContent=msg}};
+
+/* ===== language ===== */
+function applyLang(l){lang=l;document.documentElement.lang=l;store.set('tunia-lang',l);
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  document.querySelectorAll('[data-t]').forEach(el=>{const v=t(el.dataset.t);if(typeof v==='string')el.textContent=v});
+  document.querySelectorAll('[data-th]').forEach(el=>el.innerHTML=t(el.dataset.th));
+  document.querySelectorAll('[data-tp]').forEach(el=>el.placeholder=t(el.dataset.tp));
+  const mq=t('mq').concat(t('mq')).map(s=>`<span>${esc(s)}</span>`).join('');$('#mq1').innerHTML=mq;$('#mq2').innerHTML=mq;
+  $('#lN2').textContent=t(mode==='both'?'lN2b':'lN2');
+  strip.querySelectorAll('.slot.first .ph').forEach(p=>p.textContent=t('phOther'));
+  setPose(poseState);setStatus(statusKey,statusOk);setImp(impKey);renderFilters();if(liveKey)setLiveMsg(liveKey,$('#lMsg').classList.contains('ok'));
+  $('#hhTime').textContent=`${SHOP.hhFrom} – ${SHOP.hhTo}`;$('#hhDay').textContent=dayTxt();
+  $('#vAddr').textContent=SHOP.address||t('tbd');$('#vOpen').textContent=SHOP.open||t('tbd');
+  $('#vContact').textContent=[SHOP.zalo&&'Zalo '+SHOP.zalo,SHOP.instagram&&'Instagram @'+SHOP.instagram].filter(Boolean).join(' · ')||t('tbd');
+  renderChips();renderSet();renderSamples();renderAttach();slots();renderTicket();
+  if($('#modal').classList.contains('show')&&items.length)openItem(cur,true);
+  if($('#result').classList.contains('show')&&!busy)draw()}
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)applyLang(b.dataset.l)});
+setMode('first');setTimer(tsec);setFilter(curFilter,true);
+applyLang(store.get('tunia-lang')||((navigator.language||'vi').toLowerCase().startsWith('vi')?'vi':'en'));
+try{const rc=new URLSearchParams(location.search).get('room');if(rc){setMode('live');$('#lCode').value=rc.toUpperCase().slice(0,6);setLiveMsg('lJoinHint');setTimeout(()=>$('#booth').scrollIntoView(),300)}}catch(e){}
+}
+</script>
+</body>
+</html>
