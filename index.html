@@ -459,6 +459,21 @@ body.fs{overflow:hidden}body.fs .shut{display:none}
 @keyframes fPulse{50%{box-shadow:0 0 0 12px rgba(168,50,42,.18)}}
 @media (max-width:860px),(orientation:portrait){.fMain{flex-direction:column;gap:12px;padding:6px 14px}.fStrip{flex-direction:row;transform:none;padding:5px;gap:5px}.fStrip::after{display:none}.fStrip button{width:54px}.fStrip.wide button{width:74px}}
 @media (max-height:560px) and (orientation:landscape){.fPose,.fStat{display:none}.fBar{padding:4px 20px 8px}.fShot{width:64px;height:64px}.fTop{padding:6px 14px 2px}.fH p{display:none}.fCar{--ch:min(56svh,400px)}}
+
+/* ===== responsive polish (up19) ===== */
+.paper{container-type:inline-size}
+@container (max-width:270px){.ptag{font-size:9.5px;letter-spacing:.1em}.ptag i{font-size:15px}}
+@container (max-width:215px){.ptag span:last-child{display:none}.ptag{justify-content:space-around}}
+.links a{white-space:nowrap}
+@media(min-width:861px){
+ .bR{--sw:min(400px,calc((100svh - 300px)/2.12),32vw)}
+ @supports (font-size:1cqw){.bTxt{container-type:inline-size}.bTxt h1{font-size:clamp(40px,min(15.6cqw,12.5svh),124px)}}
+}
+@media(min-width:861px) and (max-width:1280px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1060px){.links{display:none}}
+@media(min-width:861px) and (max-width:1060px){.bgrid{gap:0 36px}}
+.shut.idle{padding:8px 24px 8px 10px;gap:12px}.shut.idle .si small,.shut.idle .st,.shut.idle .si span{display:none}.shut.idle .si b{white-space:nowrap}.shut.idle .si b{font-size:15px;letter-spacing:.04em}.shut.idle .si{max-width:none}
+.shut.idle .sb{width:50px;height:50px}
 </style>
 </head>
 <body>
@@ -915,11 +930,11 @@ function updStage(){const on=mode==='live'&&!!stream,st=$('#stage');st.hidden=!o
   $('#sWt').textContent=rstream?'':t('stWait');$('#sWt').hidden=!!rstream;
   $('#sMeN').textContent=$('#n1').value.trim()||t('you');$('#sOtN').textContent=$('#n2').value.trim()||t('them')}
 function updShut(){updStage();if(typeof shutVis!=='undefined')$('#shut').classList.toggle('on',shutVis&&!fsOn&&(!!stream||MOB.matches)&&!$('#result').classList.contains('show'));const b=$('#shBtn');let st='on',info;
-  if(!stream){st='off';info=t('shOpen')}
+  if(!stream){st='off';info=t('start')+' ♥'}
   else if(busy){st='wait';info=t('shBusy')}
   else if(mine.every(Boolean)&&sc<0){st='done';info=t('shView')}
   else info=t('shNth')((sc<0?0:sc)+1,N);
-  b.dataset.s=st;$('#shInfo').textContent=info;$('#shCancel').hidden=!(busy&&abortTok);
+  b.dataset.s=st;$('#shut').classList.toggle('idle',st==='off');$('#shInfo').textContent=info;$('#shCancel').hidden=!(busy&&abortTok);
   $('#shTmr').textContent='⏱ '+(tsec?tsec+'s':t('tOff'));$('#shTmr').disabled=busy;$('#shBtn').disabled=busy;
   $('#shHint').textContent=stream&&mine.some(Boolean)?t('shHint'):'';strip.classList.toggle('can',!!stream&&!busy);renderFs()}
 async function takeShot(i,sec){if(busy)return false;busy=true;const tok={c:false};abortTok=tok;sc=i;place(i);
