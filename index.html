@@ -300,6 +300,14 @@ body.adm .shut{bottom:70px}
 .tkIc.off{opacity:.45;pointer-events:none;filter:grayscale(.4)}
 .tkSoc.hot .tkIc:not(.off){animation:pl 1.2s ease-in-out 3}
 @keyframes pl{0%,100%{box-shadow:0 0 0 0 rgba(168,50,42,.45)}50%{box-shadow:0 0 0 9px rgba(168,50,42,0)}}
+
+.quick{display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap;margin:0 0 26px;padding:16px 18px;border:2px dashed #181714;border-radius:18px;background:#FFF9EC}
+.quick>b{font:700 16px "Be Vietnam Pro",sans-serif;flex:1 1 220px}
+.quick>b small{display:block;font-weight:400;font-size:13px;color:#6b665c;margin-top:2px}
+.quick .soc2,.fsoc{display:flex;gap:12px;flex-wrap:wrap}
+.fsoc{margin-top:10px}
+.qSteps{flex:1 1 100%;display:flex;gap:8px;flex-wrap:wrap;list-style:none;margin:2px 0 0;padding:0;counter-reset:q}.qSteps li{counter-increment:q;font:600 13px 'Be Vietnam Pro',sans-serif;background:#fff;border:1.5px solid #181714;border-radius:999px;padding:6px 12px}.qSteps li:before{content:counter(q);display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#A8322A;color:#fff;font-size:12px;margin-right:7px}
+footer .tkIc{border-color:#F5F1EA}
 </style>
 </head>
 <body>
@@ -418,6 +426,7 @@ body.adm .shut{bottom:70px}
 
 <section class="band" id="book" aria-labelledby="bkT"><div class="wrap">
   <div class="head"><div><div class="kick" data-t="bkKick"></div><h2 id="bkT" data-th="bkH"></h2></div><p class="lead" data-t="bkLead"></p></div>
+  <div class="quick"><b><span data-t="qH"></span><small data-t="qS"></small></b><div class="soc2" id="quickSoc"></div><ol class="qSteps"><li data-t="qs1"></li><li data-t="qs2"></li><li data-t="qs3"></li><li data-t="qs4"></li></ol></div>
   <div class="book">
     <form id="bookForm" novalidate>
       <div class="attach" id="attach" data-t="noAttach"></div>
@@ -437,8 +446,8 @@ body.adm .shut{bottom:70px}
         <div class="tkSteps">
           <div class="tkStp"><b>1</b><span data-t="tS1"></span><div class="tkAct"><button class="btn ink" type="button" id="copyMsg" data-t="copyMsg"></button></div></div>
           <div class="tkStp"><b>2</b><span data-t="tS2"></span><div class="tkAct"><div class="tkSoc" id="soc">
-            <a class="tkIc z" id="icZ" target="_blank" rel="noopener"><i>Zalo</i><span>Zalo OA<small id="icZs"></small></span></a>
-            <a class="tkIc g" id="icI" target="_blank" rel="noopener"><i><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".6" fill="#fff"/></svg></i><span>Instagram<small id="icIs"></small></span></a>
+            <a class="tkIc z jsZ" id="icZ" target="_blank" rel="noopener"><i>Zalo</i><span>Zalo OA<small id="icZs" class="jsZs"></small></span></a>
+            <a class="tkIc g jsI" id="icI" target="_blank" rel="noopener"><i><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".6" fill="#fff"/></svg></i><span>Instagram<small id="icIs" class="jsIs"></small></span></a>
           </div></div></div>
         </div>
         <p class="hint" id="copyOk" style="margin-top:10px"></p>
@@ -454,7 +463,7 @@ body.adm .shut{bottom:70px}
     <p data-t="fAbout"></p>
     <div><b data-t="fAddr"></b><span id="vAddr"></span></div>
     <div><b data-t="fOpen"></b><span id="vOpen"></span></div>
-    <div><b data-t="fContact"></b><span id="vContact"></span></div>
+    <div><b data-t="fContact"></b><span id="vContact"></span><div class="fsoc" id="footSoc"></div></div>
   </div>
   <div class="fine"><span>© 2026 TUNIA Film &amp; Frame · Sài Gòn</span><span data-t="fine"></span></div>
 </div></footer>
@@ -515,7 +524,7 @@ const I={vi:{
  needHalf:'Chọn ảnh người ấy gửi trước nhé.',camErr:'Không mở được camera. Hãy cho phép camera, hoặc mở trang bằng Chrome hay Safari. Bạn vẫn có thể chọn ảnh có sẵn ở mục bên dưới.',
  halfKick:'Bước 2 / 3',halfH:'Nửa của bạn đã xong',halfP:'Gửi ảnh này cho người ấy. Người ấy mở trang này, chọn <b>Ghép với ảnh nhận được</b>, tải ảnh lên và chụp nửa còn lại.',
  sendHalf:'Gửi cho người ấy',again:'Chụp lại',halfMade:'Đã tạo nửa ảnh của bạn. Lưu về rồi gửi cho người ấy.',shareText:'Nửa ảnh Noel của mình đây, bạn chụp nửa còn lại nhé: ',
- doneKick:'Hoàn tất',doneH:'Dải ảnh của hai bạn',doneP:'Chọn màu khung rồi lưu về máy. File khổ A4 gồm 2 dải ảnh cạnh nhau, đúng để in 1 tặng 1 và cắt theo vạch.',save:'Lưu ảnh khổ A4',saveOne:'Lưu dải đơn',toPrint:'Gửi quán in',sendZalo:'Nhắn TUNIA',ctH:'Gửi ảnh cho TUNIA',ctP:'Chọn nơi bạn muốn nhắn. Nhớ gửi kèm ảnh vừa lưu và mã hẹn nhé.',ctZ:'Zalo OA TUNIA',ctZs:'Nhắn trực tiếp với quán',ctI:'Instagram TUNIA',ctX:'Để sau',ctSoon:'Sắp có',doneHint:'Ở Sài Gòn: lưu ảnh, bấm Gửi quán in để đặt lịch, rồi gửi ảnh kèm mã cho TUNIA.',doneOk:'Bạn có thể lưu ảnh hoặc gửi quán in.',
+ doneKick:'Hoàn tất',doneH:'Dải ảnh của hai bạn',doneP:'Chọn màu khung rồi lưu về máy. File khổ A4 gồm 2 dải ảnh cạnh nhau, đúng để in 1 tặng 1 và cắt theo vạch.',save:'Lưu ảnh khổ A4',saveOne:'Lưu dải đơn',toPrint:'Gửi quán in',sendZalo:'Nhắn TUNIA',ctH:'Gửi ảnh cho TUNIA',ctP:'Chọn nơi bạn muốn nhắn. Nhớ gửi kèm ảnh vừa lưu và mã hẹn nhé.',ctZ:'Zalo OA TUNIA',ctZs:'Nhắn trực tiếp với quán',ctI:'Instagram TUNIA',ctX:'Để sau',ctSoon:'Sắp có',qH:'Nhắn TUNIA ngay',qs1:'Điền form đặt lịch bên dưới',qs2:'Bấm Sao chép tin nhắn',qs3:'Bấm icon Zalo hoặc Instagram',qs4:'Dán tin nhắn và gửi',qS:'Bấm vào Zalo hoặc Instagram để hỏi giờ, gửi ảnh và nhận mã hẹn.',doneHint:'Ở Sài Gòn: lưu ảnh, bấm Gửi quán in để đặt lịch, rồi gửi ảnh kèm mã cho TUNIA.',doneOk:'Bạn có thể lưu ảnh hoặc gửi quán in.',
  cvSub:'Giáng Sinh 2026',cvFoot:'Film & Frame · Sài Gòn',
  frKick:'Bộ sưu tập',frH:'Ngắm thôi, <em>ghép thì ghé.</em>',frLead:'Các bộ khung TUNIA đang có ở quán. Trên web chỉ để xem, muốn ghép ảnh và in thì ghé quán chụp nhé.',sheetCap:'Tấm A4 mẫu khi in. Bộ Hong Kong 1 và 2 dùng ảnh thật, các bộ khác là hình minh hoạ.',
  saKick:'Ảnh mẫu',saH:'Trông thế này <em>khi lên khung.</em>',saLead:'Chạm vào từng tấm để xem lớn, bật qua lại giữa khung trống và khung có ảnh.',demo:'Bộ Hong Kong 1 và 2 là ảnh thật chụp tại TUNIA. Các bộ còn lại là hình minh hoạ để thấy vị trí ô ảnh, ảnh thật sẽ sớm cập nhật.',
@@ -557,7 +566,7 @@ const I={vi:{
  needHalf:'Choose the photo they sent first.',camErr:'We could not open the camera. Allow camera access, or open this page in Chrome or Safari. You can still pick photos below.',
  halfKick:'Step 2 of 3',halfH:'Your half is ready',halfP:'Send this photo to them. They open this page, choose <b>Finish a strip</b>, upload it and shoot the other half.',
  sendHalf:'Send it to them',again:'Retake',halfMade:'Your half is ready. Save it and send it over.',shareText:'Here is my half of our Christmas strip, take yours: ',
- doneKick:'All done',doneH:'Your strip, together',doneP:'Pick a frame colour and save. The A4 file holds 2 strips side by side, ready for print one get one, cut along the marks.',save:'Save as A4',saveOne:'Save single strip',toPrint:'Print in-store',sendZalo:'Message TUNIA',ctH:'Send your photo to TUNIA',ctP:'Pick where to message us. Attach the photo you saved and your pickup code.',ctZ:'TUNIA Zalo OA',ctZs:'Chat with the shop directly',ctI:'TUNIA on Instagram',ctX:'Later',ctSoon:'Coming soon',doneHint:'In Saigon? Save it, tap Print in-store to book, then send the photo and code to TUNIA.',doneOk:'Save it or send it to print.',
+ doneKick:'All done',doneH:'Your strip, together',doneP:'Pick a frame colour and save. The A4 file holds 2 strips side by side, ready for print one get one, cut along the marks.',save:'Save as A4',saveOne:'Save single strip',toPrint:'Print in-store',sendZalo:'Message TUNIA',ctH:'Send your photo to TUNIA',ctP:'Pick where to message us. Attach the photo you saved and your pickup code.',ctZ:'TUNIA Zalo OA',ctZs:'Chat with the shop directly',ctI:'TUNIA on Instagram',ctX:'Later',ctSoon:'Coming soon',qH:'Message TUNIA now',qs1:'Fill in the booking form below',qs2:'Tap Copy message',qs3:'Tap the Zalo or Instagram icon',qs4:'Paste the message and send',qS:'Tap Zalo or Instagram to ask about times, send your photo and get your pickup code.',doneHint:'In Saigon? Save it, tap Print in-store to book, then send the photo and code to TUNIA.',doneOk:'Save it or send it to print.',
  cvSub:'Christmas 2026',cvFoot:'Film & Frame · Saigon',
  frKick:'The collection',frH:'Browse here, <em>frame in-store.</em>',frLead:'The frame sets waiting at TUNIA. They are view-only online; to put your photos in them, come shoot with us.',sheetCap:'A sample A4 print sheet. Hong Kong I and II use real shots; other sets are illustrations.',
  saKick:'Samples',saH:'How it looks <em>once framed.</em>',saLead:'Tap any print to see it large, and flip between the empty frame and a filled one.',demo:'Hong Kong I and II are real TUNIA shots. Other sets are illustrations showing where photos go; real photos are coming soon.',
@@ -848,10 +857,15 @@ const again=()=>{if(busy)return;$('#result').classList.remove('show');mine=Array
 $('#again').onclick=again;$('#again2').onclick=again;
 let attached=null;
 function renderAttach(){const a=$('#attach');if(!attached){a.textContent=t('noAttach');return}a.innerHTML='';const im=new Image();im.src=attached;im.alt='';const sp=document.createElement('span');sp.textContent=t('attached');a.append(im,sp)}
+const SOC='<a class="tkIc z jsZ" target="_blank" rel="noopener"><i>Zalo</i><span>Zalo OA<small class="jsZs"></small></span></a><a class="tkIc g jsI" target="_blank" rel="noopener"><i><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".6" fill="#fff"/></svg></i><span>Instagram<small class="jsIs"></small></span></a>';
+$('#quickSoc').innerHTML=SOC;$('#footSoc').innerHTML=SOC;
 const zaloUrl=()=>{const o=(SHOP.oa||'').trim();if(o)return /^https?:/i.test(o)?o:'https://zalo.me/'+o.replace(/^\/+/,'');return SHOP.zalo?'https://zalo.me/'+SHOP.zalo:''};
 const igUrl=()=>{const o=(SHOP.instagram||'').trim().replace(/^@/,'');return o?(/^https?:/i.test(o)?o:'https://instagram.com/'+o):''};
 function setZalo(){const any=!!(zaloUrl()||igUrl());$('#zaloOA').hidden=!any;
-  const z=zaloUrl(),g=igUrl();{const iz=$('#icZ'),ii=$('#icI');iz.classList.toggle('off',!z);ii.classList.toggle('off',!g);if(z)iz.href=z;else iz.removeAttribute('href');if(g)ii.href=g;else ii.removeAttribute('href');$('#icZs').textContent=z?'':t('icSoon');$('#icIs').textContent=g?'@'+(SHOP.instagram||'').replace(/^@/,'').replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/\/$/,''):t('icSoon')}
+  const z=zaloUrl(),g=igUrl();{const igTxt=g?'@'+(SHOP.instagram||'').replace(/^@/,'').replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/\/$/,''):t('icSoon');
+  document.querySelectorAll('.jsZ').forEach(a=>{a.classList.toggle('off',!z);if(z)a.href=z;else a.removeAttribute('href')});
+  document.querySelectorAll('.jsI').forEach(a=>{a.classList.toggle('off',!g);if(g)a.href=g;else a.removeAttribute('href')});
+  document.querySelectorAll('.jsZs').forEach(e=>e.textContent=z?'':t('icSoon'));document.querySelectorAll('.jsIs').forEach(e=>e.textContent=igTxt)}
   $('#ctZ').classList.toggle('off',!z);if(z)$('#ctZ').href=z;$('#ctI').classList.toggle('off',!g);if(g)$('#ctI').href=g;$('#ctIs').textContent=g?'@'+(SHOP.instagram||'').replace(/^@/,'').replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/\/$/,''):t('ctSoon')}
 const openCt=()=>{setZalo();$('#ctM').classList.add('show')},closeCt=()=>$('#ctM').classList.remove('show');
 $('#zaloOA').onclick=openCt;['icZ','icI'].forEach(id=>$('#'+id).addEventListener('click',async()=>{if($('#'+id).classList.contains('off'))return;try{await navigator.clipboard.writeText(msg);$('#copyOk').textContent=t('copied2')}catch(e){}}));
