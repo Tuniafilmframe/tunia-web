@@ -382,6 +382,61 @@ footer .tkIc{border-color:#F5F1EA}
  .sheet{position:static;max-width:320px}.modal .in{grid-template-columns:1fr}.names{grid-template-columns:1fr 1fr}
  .machine{max-width:250px}}
 @media(max-width:600px){.hhpill{display:none}.steps{grid-template-columns:1fr}.step,.step+.step{padding:18px 0;border-left:0;border-bottom:1px solid var(--line)}.tab{min-height:56px;padding:9px 10px}.cd{font-size:48px}.paper{padding:10px;width:calc(var(--sw) + 20px)}.samples{column-count:2;column-gap:14px}.two{grid-template-columns:1fr}.start{width:100%;justify-content:center}}
+
+/* ===== bảng ghim ===== */
+.board{position:relative;overflow:hidden}
+.bdBar{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between;margin-bottom:30px}.bdBar .chips{margin:0}
+.bdFrame{position:relative;border-radius:12px;padding:clamp(12px,2vw,24px);margin-top:26px;
+ background:linear-gradient(90deg,rgba(0,0,0,.28),transparent 4%,transparent 96%,rgba(0,0,0,.28)),linear-gradient(180deg,rgba(255,255,255,.07),transparent 6%,transparent 94%,rgba(0,0,0,.25)),repeating-linear-gradient(92deg,#5d3b22 0 9px,#68432a 9px 15px,#56351f 15px 26px,#62402a 26px 31px);
+ box-shadow:0 40px 70px -24px rgba(0,0,0,.85),0 0 0 1px rgba(201,162,91,.35),inset 0 0 0 2px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.1)}
+.bdCork{position:relative;border-radius:4px;min-height:480px;padding:78px clamp(12px,2.4vw,32px) 34px;overflow:hidden;
+ background:radial-gradient(circle at 30% 30%,rgba(60,30,8,.16) 0 1px,transparent 1.6px) 0 0/6px 6px,radial-gradient(circle at 60% 70%,rgba(255,240,210,.12) 0 1px,transparent 1.8px) 2px 3px/9px 9px,radial-gradient(circle at 50% 50%,rgba(70,35,10,.1) 0 2px,transparent 3px) 4px 1px/17px 17px,radial-gradient(130% 100% at 50% 30%,#CFA06A 0%,#B5844F 60%,#9C6D3E 100%);
+ box-shadow:inset 0 0 50px rgba(60,28,6,.55),inset 0 0 0 1px rgba(0,0,0,.35)}
+.bdCork .garland{z-index:4}
+.bdBow{position:absolute;left:50%;top:-34px;width:96px;height:64px;transform:translateX(-50%);z-index:6;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
+.bdPine{position:absolute;top:-22px;width:min(36%,300px);height:90px;z-index:5;pointer-events:none;filter:drop-shadow(0 6px 6px rgba(0,0,0,.4))}.bdPine.l{left:-14px}.bdPine.r{right:-14px;transform:scaleX(-1)}
+.bdGrid{columns:5 190px;column-gap:clamp(16px,2.2vw,30px)}
+.pin{position:relative;display:inline-block;width:100%;break-inside:avoid;margin:14px 0 34px;transform:rotate(var(--r,0deg));transition:transform .3s cubic-bezier(.2,1.3,.4,1),filter .3s;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+.pin:hover{transform:rotate(0deg) scale(1.045);z-index:3}
+.pin .ph{position:relative;display:block;background:#3a2617;box-shadow:0 14px 20px -10px rgba(40,18,4,.7),0 2px 4px rgba(0,0,0,.3)}
+.pin .ph img,.pin .ph canvas{display:block;width:100%;height:100%;object-fit:cover}
+.pin::before{content:"";position:absolute;z-index:2;pointer-events:none}
+.pin.k-pin::before{left:50%;top:-9px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FF8A7A 0 18%,#D4302A 40%,#7E1512 100%);box-shadow:3px 5px 4px rgba(40,10,0,.45)}
+.pin.k-tape::before{left:50%;top:-13px;width:84px;height:24px;margin-left:-42px;transform:rotate(calc(var(--r,0deg)*-2 - 3deg));opacity:.88;background:repeating-linear-gradient(45deg,rgba(196,71,60,.85) 0 7px,rgba(250,240,222,.85) 7px 14px);box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.pin.k-tape.g::before{background:radial-gradient(circle,rgba(201,162,91,.95) 0 2px,transparent 2.5px) 0 0/9px 9px,rgba(244,236,221,.85)}
+.pin.k-clip::before{left:50%;top:-20px;width:14px;height:38px;margin-left:-7px;border-radius:3px;background:linear-gradient(90deg,#B98A55,#E2BF8A 45%,#C79A62);box-shadow:2px 3px 3px rgba(40,18,4,.45),inset 0 0 0 1px rgba(90,55,20,.35)}
+.pin.k-clip::after{content:"";position:absolute;left:50%;top:-2px;width:18px;height:4px;margin-left:-9px;background:#8a8a8a;border-radius:2px;z-index:3}
+.pin .cap{display:block;width:max-content;max-width:96%;margin:-10px auto 0;position:relative;z-index:2;padding:5px 11px 6px;background:#FBF5E8;color:#3B2414;font:700 clamp(14px,1.2vw,16px)/1.2 "Dancing Script",cursive;transform:rotate(calc(var(--r,0deg)*-1.4));box-shadow:0 4px 8px -3px rgba(40,18,4,.5);text-align:center;overflow-wrap:anywhere}
+.pin .lk{position:absolute;right:6px;bottom:6px;z-index:2;padding:3px 8px;border-radius:20px;background:rgba(20,12,6,.62);color:#fff;font:700 11px/1 var(--body);backdrop-filter:blur(3px)}
+.pin .lk.on b{color:#FF7A7A}
+.pin .smp{position:absolute;left:6px;top:8px;z-index:2;padding:3px 7px;border-radius:3px;background:rgba(20,12,6,.6);color:#F4ECDD;font:700 9px/1 var(--body);letter-spacing:.14em}
+.pin.pend .ph::after{content:attr(data-p);position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:10px;background:rgba(20,12,6,.5);color:#FBF5E8;font:700 11px/1.3 var(--body);letter-spacing:.12em;text-transform:uppercase}
+.pin .rm{position:absolute;right:-8px;top:-8px;z-index:4;width:28px;height:28px;border-radius:50%;border:0;background:#141311;color:#fff;font-size:16px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.pin.drop{animation:pinDrop .9s cubic-bezier(.2,1.3,.4,1)}
+@keyframes pinDrop{0%{transform:translateY(-120px) rotate(-14deg) scale(1.25);opacity:0}60%{opacity:1}100%{transform:rotate(var(--r,0deg))}}
+.dcard{position:relative;display:inline-block;width:100%;break-inside:avoid;margin:14px 0 34px;transform:rotate(var(--r,0deg))}
+.dcard.note{padding:22px 16px 18px;background:repeating-linear-gradient(180deg,#FFFDF6 0 23px,#D9E3EE 23px 24px);color:#7E1F1B;font:700 22px/1.1 "Dancing Script",cursive;text-align:center;box-shadow:0 12px 18px -10px rgba(40,18,4,.6)}
+.dcard.tix{padding:14px 12px;background:#7E1F1B;color:#F3DDB0;text-align:center;font:800 13px/1.3 var(--disp);letter-spacing:.22em;border:2px dashed rgba(243,221,176,.6);outline:6px solid #7E1F1B;box-shadow:0 14px 18px -10px rgba(40,18,4,.7)}
+.dcard.tix small{display:block;font:italic 500 13px var(--serif);letter-spacing:.04em;margin-top:4px}
+.dcard.orn{width:70%;margin-left:15%;aspect-ratio:1;display:grid;place-items:center}
+.dcard.orn i{width:64%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7 0 10%,transparent 26%),radial-gradient(circle at 50% 50%,#D4302A,#7E1512);box-shadow:0 12px 16px -6px rgba(40,10,0,.6);position:relative}
+.dcard.orn i::before{content:"";position:absolute;left:50%;top:-10%;width:22%;height:14%;margin-left:-11%;background:linear-gradient(90deg,#9c7a3c,#E7CB8E,#9c7a3c);border-radius:2px}
+.bdNote{margin:6px 0 0;text-align:center;color:#3B2414;font:600 13px var(--body);background:rgba(251,245,232,.8);padding:8px 14px;border-radius:20px;width:max-content;max-width:100%;margin-inline:auto}
+.bdMore{text-align:center}.bdMore .btn{background:rgba(251,245,232,.9);color:#3B2414;border-color:#3B2414}
+.modal .in.pinIn{display:block;max-width:520px;text-align:center;background:#F4ECDD;color:#1C2A20;padding:26px 22px 22px}
+.pinIn h3{font:700 26px/1.2 var(--serif);margin:4px 30px 8px}.pinIn .hint{font-size:13.5px;color:#5E5947;line-height:1.5;margin:0 auto 14px;max-width:42ch}
+.pinPh{display:grid;place-items:center;padding:14px;border-radius:10px;background:radial-gradient(130% 100% at 50% 30%,#CFA06A,#A8784A);margin:8px 0 12px}
+.pinPh img{max-width:100%;max-height:72vh;box-shadow:0 14px 24px -10px rgba(40,18,4,.7)}.pinPh.sm img{max-height:34vh}
+.pinCap{font:700 24px/1.2 "Dancing Script",cursive;color:#7E1F1B;margin:6px 0 10px;min-height:1em}
+.pinRow{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.lkB{border:1.5px solid #7E1F1B;background:#fff;color:#7E1F1B;border-radius:999px;padding:8px 16px;font:700 14px var(--body);cursor:pointer;display:inline-flex;gap:6px;align-items:center}.lkB.on{background:#7E1F1B;color:#fff}
+.pinF{display:block;text-align:left;font:600 13px var(--body);margin:4px 0 10px}.pinF input{display:block;width:100%;margin-top:6px;padding:11px 14px;border-radius:12px;border:1.5px solid #CDBD9C;background:#fff;font:500 15px var(--body);color:#141311}
+.pinC{display:flex;gap:10px;align-items:flex-start;text-align:left;font:500 13.5px/1.45 var(--body);margin:6px 0 10px;cursor:pointer}.pinC input{width:20px;height:20px;flex:0 0 auto;margin-top:1px;accent-color:#7E1F1B}
+.pinMsg{min-height:1.3em;font:600 13px var(--body);color:#8E2A24;margin:4px 0 10px}.pinMsg.ok{color:#2F5A2E}
+#admPinN{font-style:normal;background:#C4473C;color:#fff;border-radius:10px;padding:0 6px;margin-left:4px}#admPinN:empty{display:none}
+.admQ{display:grid;grid-template-columns:90px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #eee}.admQ img{width:90px;height:auto;border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,.2)}.admQ .b{display:flex;flex-direction:column;gap:6px}
+@media(max-width:700px){.bdGrid{columns:2 130px;column-gap:16px}.bdCork{padding-top:70px}.pin .cap{font-size:13px}.bdBow{width:76px;height:50px;top:-26px}.dcard.note{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.pin.drop{animation:none}}
 /* admin */
 body.adm [data-t]:not(.lang *),body.adm [data-th]{outline:1px dashed rgba(168,50,42,.55);outline-offset:2px;cursor:pointer}
 body.adm [data-t]:hover,body.adm [data-th]:hover{outline:2px solid #A8322A;background:rgba(201,162,91,.18)}
@@ -717,7 +772,7 @@ footer.pc .fwrap b{color:var(--gold3)}footer.pc .fine{border-color:var(--line);c
 <nav class="dk"><div class="wrap">
   <a class="logo" href="#booth" aria-label="TUNIA Film &amp; Frame"><span class="tlogo"></span></a>
   <a class="hhpill" href="#happy" id="hhPill"></a>
-  <div class="links"><a href="#booth" data-t="nBooth"></a><a href="#frames" data-t="nFrames"></a><a href="#samples" data-t="nSamples"></a><a href="#happy" data-t="nHappy"></a><a href="#book" data-t="nBook"></a></div>
+  <div class="links"><a href="#booth" data-t="nBooth"></a><a href="#frames" data-t="nFrames"></a><a href="#samples" data-t="nSamples"></a><a href="#board" data-t="nBoard"></a><a href="#happy" data-t="nHappy"></a><a href="#book" data-t="nBook"></a></div>
   <div class="lang" role="group" aria-label="Ngôn ngữ / Language"><button type="button" data-l="vi" aria-pressed="true">VI</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
 </div></nav>
 
@@ -811,7 +866,7 @@ footer.pc .fwrap b{color:var(--gold3)}footer.pc .fine{border-color:var(--line);c
         <div class="epan" id="p-lay" hidden>
           <div class="chp lays" id="lay"><button type="button" data-k="strip" aria-pressed="true"><b data-t="lStrip"></b><small data-t="lStripS"></small></button><button type="button" data-k="card" aria-pressed="false"><b data-t="lCard"></b><small data-t="lCardS"></small></button></div>
         </div>
-        <div class="row acts"><button class="btn ink" type="button" id="saveOne" data-t="saveOne"></button><button class="btn" type="button" id="save" data-t="save"></button><button class="btn" type="button" id="shareS" data-t="shareS"></button><button class="btn" type="button" id="vid" data-t="vid"></button></div>
+        <div class="row acts"><button class="btn ink" type="button" id="saveOne" data-t="saveOne"></button><button class="btn" type="button" id="save" data-t="save"></button><button class="btn" type="button" id="shareS" data-t="shareS"></button><button class="btn" type="button" id="vid" data-t="vid"></button><button class="btn red" type="button" id="pinB" data-t="pinB"></button></div>
         <p class="small" id="vMsg" role="status"></p>
         <div class="ups" id="ups">
           <div class="upsI" aria-hidden="true"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="12" y="6" width="24" height="12" rx="2"/><rect x="6" y="18" width="36" height="16" rx="4"/><rect x="13" y="28" width="22" height="16" rx="1.5" fill="#fff"/><path d="M17 34h14M17 39h9"/></svg></div>
@@ -875,6 +930,14 @@ footer.pc .fwrap b{color:var(--gold3)}footer.pc .fine{border-color:var(--line);c
   <p class="demo" data-t="demo"></p>
 </div></section>
 
+<section class="band dk board" id="board" aria-labelledby="bdT"><div class="wrap">
+  <div class="head"><div><div class="kick" data-t="bdKick"></div><h2 id="bdT" data-th="bdH"></h2></div><p class="lead" data-t="bdLead"></p></div>
+  <div class="bdBar"><div class="chips" id="bdSort" role="group"><button class="chip" type="button" data-k="new" aria-pressed="true" data-t="bdNew"></button><button class="chip" type="button" data-k="hot" aria-pressed="false" data-t="bdHot"></button></div><button class="btn ink" type="button" id="bdPinB" data-t="bdPinMine"></button></div>
+  <div class="bdFrame"><svg class="bdBow" aria-hidden="true"><use href="#i-bow"/></svg><svg class="bdPine l" aria-hidden="true"><use href="#i-pine"/></svg><svg class="bdPine r" aria-hidden="true"><use href="#i-pine"/></svg>
+    <div class="bdCork"><div class="garland" id="bdGarland" aria-hidden="true"></div><div class="bdGrid" id="bdGrid"></div><p class="bdNote" id="bdNote" hidden></p><div class="bdMore"><button class="btn" type="button" id="bdMore" data-t="bdMore" hidden></button></div></div>
+  </div>
+</div></section>
+
 <section class="band hh dk" id="happy" aria-labelledby="hhT"><div class="wrap">
   <div><div class="kick" data-t="hhKick"></div><h2 id="hhT" data-th="hhH"></h2></div>
   <div><p class="lead" data-t="hhLead"></p><div class="when"><div><span data-t="hhWhen"></span><b id="hhTime"></b></div><div><span data-t="hhDays"></span><b id="hhDay"></b></div><div><span data-t="hhFor"></span><b data-t="hhForV"></b></div></div></div>
@@ -922,7 +985,7 @@ footer.pc .fwrap b{color:var(--gold3)}footer.pc .fine{border-color:var(--line);c
     <div><b data-t="fOpen"></b><span id="vOpen"></span></div>
     <div><b data-t="fContact"></b><span id="vContact"></span><div class="fsoc" id="footSoc"></div></div>
   </div>
-  <div class="fine"><span>© 2026 TUNIA Film &amp; Frame · Sài Gòn · <i id="bld">v45</i></span><span data-t="fine"></span></div>
+  <div class="fine"><span>© 2026 TUNIA Film &amp; Frame · Sài Gòn · <i id="bld">v46</i></span><span data-t="fine"></span></div>
   <div class="fine prv"><span data-t="prvT"></span><button type="button" class="btn" id="wipeB" data-t="prvB"></button></div>
 </div></footer>
 
@@ -946,10 +1009,25 @@ footer.pc .fwrap b{color:var(--gold3)}footer.pc .fine{border-color:var(--line);c
   <h3 style="margin:8px 44px 10px" data-t="saveH"></h3><p class="hint" style="margin:0 auto 14px" id="saveP" data-t="saveP"></p>
   <img id="saveImg" class="saveImg" alt=""><video id="saveVid" class="saveVid" controls playsinline loop hidden></video>
 </div></div>
+<div class="modal" id="pinM" role="dialog" aria-modal="true"><div class="in pinIn">
+  <button class="x" type="button" id="pinMX" aria-label="Close">×</button>
+  <div class="pinPh"><img id="pinMI" alt=""></div>
+  <p class="pinCap" id="pinMC"></p>
+  <div class="pinRow"><button type="button" class="lkB" id="pinML"><b>♥</b><span></span></button><small id="pinMD"></small><button type="button" class="btn" id="pinMDel" hidden></button></div>
+</div></div>
+<div class="modal" id="pinAsk" role="dialog" aria-modal="true" aria-labelledby="pinAH"><div class="in pinIn">
+  <button class="x" type="button" id="pinAX" aria-label="Close">×</button>
+  <div class="kick" style="justify-content:center">📌 TUNIA</div><h3 id="pinAH" data-t="pinH"></h3><p class="hint" data-t="pinP"></p>
+  <div class="pinPh sm"><img id="pinAI" alt=""></div>
+  <label class="pinF"><span data-t="pinCapL"></span><input id="pinCap" maxlength="40" data-tp="pinCapP"></label>
+  <label class="pinC"><input type="checkbox" id="pinOk"><span data-t="pinOk"></span></label>
+  <p class="pinMsg" id="pinMsg" role="status"></p>
+  <div class="pinRow"><button type="button" class="btn red" id="pinGo" data-t="pinGo"></button></div>
+</div></div>
 <div class="flash" id="flash"></div>
 <div class="toast" id="toast" role="status"><span id="toastT"></span><button type="button" class="lnk" id="toastGo"></button><button type="button" class="tx" id="toastX" aria-label="Đóng / Close">×</button></div>
 
-<div id="adm" hidden><b>ADMIN</b><span id="admInfo"></span><button type="button" id="admShop">Sửa thông tin quán</button><button type="button" class="pri" id="admDl">Tải content.json</button><button type="button" id="admClr">Xoá bản nháp</button><button type="button" id="admOut">Thoát</button></div>
+<div id="adm" hidden><b>ADMIN</b><span id="admInfo"></span><button type="button" id="admShop">Sửa thông tin quán</button><button type="button" id="admPins">📌 Duyệt ảnh ghim <i id="admPinN"></i></button><button type="button" class="pri" id="admDl">Tải content.json</button><button type="button" id="admClr">Xoá bản nháp</button><button type="button" id="admOut">Thoát</button></div>
 <div id="admP" hidden></div>
 <script>
 /* QRCode for JavaScript (c) 2009 Kazuhiko Arase, MIT license; bundled from qrcode-terminal (Apache-2.0). QR Code is a registered trademark of DENSO WAVE. */
@@ -2228,7 +2306,7 @@ const I={vi:{
  upH:'Muốn cầm ảnh trên tay?',upP:'TUNIA có thể in ảnh này trên giấy ảnh thật, bạn ghé quán ở Sài Gòn lấy là xong.',upHHnow:h=>`Đang giờ happy hour: in 1 tặng 1 tới ${h} hôm nay.`,upHH:s=>`Happy hour in 1 tặng 1: ${s}.`,
  upLater:'Để sau nhé',upMini:'In ảnh này tại TUNIA →',nudge:'Đã lưu ảnh. Nếu muốn giữ bản giấy, TUNIA in giúp bạn nhé.',nudgeGo:'Xem cách in',
  mHint:'Mẹo: chạm vào ảnh để dán sticker',sndOn:'Bật âm thanh',sndOff:'Tắt âm thanh',
- hKick:'Christmas Booth · Noel 2026',hSr:'Photobooth Giáng Sinh online',mi1:'Chụp trước',mi2:'Ghép nửa',mi3:'Chụp chung',ownQ:'AI CHỤP TRƯỚC?',ownHint:'Chạm ô trống để đổi người chụp',turnOf:n=>'LƯỢT CỦA '+n.toUpperCase(),safeL:'VÙNG HIỆN TRONG FRAME',mi5:'Chụp solo',m5:'Chụp solo',mi4:'Từ xa',fanSeal:'in 1 tặng 1',hH:'<i>4 kiểu dáng.</i><i>1 dải ảnh.</i><i><em>0 khoảng cách.</em></i>',hLead:'Chụp Noel online cho hai người. In tại TUNIA.',swipe:'vuốt để xem thêm →',hhPill:'In 1 tặng 1',
+ hKick:'Christmas Booth · Noel 2026',hSr:'Photobooth Giáng Sinh online',mi1:'Chụp trước',mi2:'Ghép nửa',mi3:'Chụp chung',nBoard:'Bảng ghim',bdKick:'Bảng ghim · Noel 2026',bdH:'Góc kỷ niệm <em>của mọi người.</em>',bdLead:'Chụp xong thấy ưng? Ghim dải ảnh lên đây cho mọi người cùng ngắm. TUNIA duyệt từng tấm trước khi lên bảng.',bdNew:'Mới nhất',bdHot:'Nhiều tim nhất',bdPinMine:'📌 Ghim ảnh của bạn',bdMore:'Xem thêm',bdSample:'MẪU',bdPend:'Đang chờ TUNIA duyệt',bdOff:'Đang hiện ảnh mẫu, bảng ghim thật sẽ mở sớm thôi.',bdNote1:'Merry Christmas<br>from TUNIA ♥',bdNote2:'Ghim một tấm,<br>giữ một mùa Noel',bdTix:'ADMIT TWO',bdTixS:'TUNIA · Sài Gòn',pinB:'📌 Ghim lên bảng',pinH:'Ghim lên bảng Noel',pinP:'Ảnh được nén nhẹ trước khi gửi và chỉ hiện sau khi TUNIA duyệt. Bạn có thể tự gỡ bất cứ lúc nào trên máy này.',pinCapL:'Một dòng kỷ niệm (không bắt buộc)',pinCapP:'Noel đầu tiên của tụi mình',pinOk:'Mọi người trong ảnh đều đồng ý cho hiện công khai trên web TUNIA',pinGo:'Ghim lên bảng',pinSending:'Đang ghim…',pinNeedOk:'Tick ô đồng ý trước đã nhé.',pinDone:'Đã ghim! Ảnh sẽ hiện cho mọi người sau khi TUNIA duyệt.',pinErr:'Chưa ghim được, thử lại sau một chút nhé.',pinRate:'Bạn ghim hơi nhiều rồi, nghỉ một chút rồi ghim tiếp nhé.',pinFirst:'Chụp một dải ảnh trước, xong bấm “Ghim lên bảng” nhé.',pinDel:'Gỡ ảnh',pinDelQ:'Gỡ ảnh này khỏi bảng?',pinAdmDel:'Xoá khỏi bảng',smpCaps:['Noel đầu tiên của tụi mình','Hà Nội – Sài Gòn, chung một khung','Mùa đông năm ấy ♥','Ba đứa mình, một tấm','Đếm ngược tới Giáng Sinh','Cười lên nào!','Xa mặt không xa lòng','Tụi mình & cây thông','Hẹn năm sau chụp tiếp','Áo len đôi','Kỷ niệm 1 năm','Merry Christmas từ Đà Lạt'],ownQ:'AI CHỤP TRƯỚC?',ownHint:'Chạm ô trống để đổi người chụp',turnOf:n=>'LƯỢT CỦA '+n.toUpperCase(),safeL:'VÙNG HIỆN TRONG FRAME',mi5:'Chụp solo',m5:'Chụp solo',mi4:'Từ xa',fanSeal:'in 1 tặng 1',hH:'<i>4 kiểu dáng.</i><i>1 dải ảnh.</i><i><em>0 khoảng cách.</em></i>',hLead:'Chụp Noel online cho hai người. In tại TUNIA.',swipe:'vuốt để xem thêm →',hhPill:'In 1 tặng 1',
  oCap:'Lời nhắn trên ảnh',pCap:'Hoặc tự viết lời nhắn…',caps:['Merry Christmas','To you ♥','Miss you','Giáng Sinh an lành','Ho ho ho'],oColor:'Màu khung',oExtra:'Trang trí',xStk:'Sticker Noel',xDate:'Ngày tháng',
  shareS:'Chia sẻ',vid:'Video cho Reels',vMaking:'Đang làm video, chờ khoảng 5 giây…',vNo:'Trình duyệt này chưa tạo được video. Thử Chrome hoặc Safari bản mới nhé.',saveVH:'Lưu video',saveVP:'Nếu video chưa tự tải về: nhấn giữ video (hoặc bấm ⋮) để tải. Đăng Reels/TikTok nhớ gắn @tuniafilm_frame nhé.',
  nBooth:'Chụp Noel',nFrames:'Khung tại quán',nSamples:'Ảnh mẫu',nHappy:'Happy hour',nBook:'Hẹn lấy ảnh',navCta:'Chụp ngay',
@@ -2279,7 +2357,7 @@ const I={vi:{
  upH:'Want it in your hands?',upP:'TUNIA can print this on real photo paper for you to pick up in Saigon.',upHHnow:h=>`It is happy hour right now: print 1, get 1 until ${h} today.`,upHH:s=>`Happy hour, print 1 get 1: ${s}.`,
  upLater:'Maybe later',upMini:'Print this at TUNIA →',nudge:'Saved. If you would like a paper copy, TUNIA can print it for you.',nudgeGo:'See how',
  mHint:'Tip: tap the photo to add stickers',sndOn:'Sound on',sndOff:'Sound off',
- hKick:'Christmas Booth · 2026',hSr:'Online Christmas photobooth',mi1:'Go first',mi2:'Finish',mi3:'Together',ownQ:'WHO GOES FIRST?',ownHint:'Tap an empty slot to swap who shoots it',turnOf:n=>(n+'\'S TURN').toUpperCase(),safeL:'VISIBLE IN FRAME',mi5:'Solo',m5:'Solo',mi4:'Far apart',fanSeal:'print one, get one',hH:'<i>4 poses.</i><i>1 strip.</i><i><em>0 distance.</em></i>',hLead:'A Christmas photobooth for two. Shoot online, print at TUNIA.',swipe:'swipe for more →',hhPill:'Print 1 get 1',
+ hKick:'Christmas Booth · 2026',hSr:'Online Christmas photobooth',mi1:'Go first',mi2:'Finish',mi3:'Together',nBoard:'Pin board',bdKick:'Pin board · Christmas 2026',bdH:'Everyone\'s <em>little wall of joy.</em>',bdLead:'Love your strip? Pin it here for everyone to see. TUNIA checks every photo before it goes up.',bdNew:'Newest',bdHot:'Most loved',bdPinMine:'📌 Pin your strip',bdMore:'Load more',bdSample:'SAMPLE',bdPend:'Waiting for TUNIA to approve',bdOff:'Showing samples for now, the live board opens soon.',bdNote1:'Merry Christmas<br>from TUNIA ♥',bdNote2:'Pin a strip,<br>keep a Christmas',bdTix:'ADMIT TWO',bdTixS:'TUNIA · Saigon',pinB:'📌 Pin to the board',pinH:'Pin it to the Christmas board',pinP:'Your strip is lightly compressed before upload and only appears after TUNIA approves it. You can remove it anytime from this device.',pinCapL:'A little caption (optional)',pinCapP:'Our first Christmas',pinOk:'Everyone in the photo agrees to show it publicly on the TUNIA site',pinGo:'Pin it',pinSending:'Pinning…',pinNeedOk:'Please tick the consent box first.',pinDone:'Pinned! It will appear for everyone once TUNIA approves it.',pinErr:'Could not pin right now, please try again shortly.',pinRate:'That is a lot of pins! Take a short break and try again.',pinFirst:'Shoot a strip first, then tap “Pin to the board”.',pinDel:'Remove',pinDelQ:'Remove this photo from the board?',pinAdmDel:'Delete from board',smpCaps:['Our first Christmas','Hanoi – Saigon, one frame','That winter ♥','The three of us','Counting down to Christmas','Say cheese!','Far apart, close at heart','Us & the tree','Same time next year','Matching sweaters','One year together','Merry Christmas from Da Lat'],ownQ:'WHO GOES FIRST?',ownHint:'Tap an empty slot to swap who shoots it',turnOf:n=>(n+'\'S TURN').toUpperCase(),safeL:'VISIBLE IN FRAME',mi5:'Solo',m5:'Solo',mi4:'Far apart',fanSeal:'print one, get one',hH:'<i>4 poses.</i><i>1 strip.</i><i><em>0 distance.</em></i>',hLead:'A Christmas photobooth for two. Shoot online, print at TUNIA.',swipe:'swipe for more →',hhPill:'Print 1 get 1',
  oCap:'Caption',pCap:'Or write your own…',caps:['Merry Christmas','To you ♥','Miss you','Happy Holidays','Ho ho ho'],oColor:'Frame colour',oExtra:'Extras',xStk:'Holly stickers',xDate:'Date stamp',
  shareS:'Share',vid:'Video for Reels',vMaking:'Making your video, about 5 seconds…',vNo:'This browser cannot make the video. Try the latest Chrome or Safari.',saveVH:'Save video',saveVP:'If it did not download: press and hold the video (or tap ⋮) to save it. Posting on Reels or TikTok? Tag @tuniafilm_frame.',
  nBooth:'Christmas booth',nFrames:'In-store frames',nSamples:'Samples',nHappy:'Happy hour',nBook:'Book pickup',navCta:'Start shooting',
@@ -3258,6 +3336,100 @@ $('#admDl').onclick=()=>{const b=new Blob([JSON.stringify(OV,null,1)],{type:'app
 let fk=0;document.querySelector('footer .flogo').addEventListener('click',()=>{fk++;setTimeout(()=>fk=0,2500);if(fk>=5){fk=0;admOn()}});
 if(/[?&]admin\b/.test(location.search))admOn();
 
+/* ===== bảng ghim Giáng Sinh ===== */
+const BOARD_API='https://tunia-board.tuniafilmframe.workers.dev';
+const SAMP=['fr1','kem','fr4','fr2','caro','fr6','fr5','noir','fr8','beo','fr3','fr7'];
+let bdItems=[],bdNext=null,bdSort='new',bdBusy=false,bdLive=null,bdStarted=false;const smpImg={};
+const myPins=()=>store.get('tunia-mypins')||[],setMyPins=a=>store.set('tunia-mypins',a.slice(-12));
+const liked=()=>store.get('tunia-liked')||[];
+const hsh=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
+const pinK=id=>{const h=hsh(id);return{r:((h%11)-5)*.75,k:['k-pin','k-tape','k-clip','k-tape g'][h%4]}};
+const bdImg=(sz,id)=>BOARD_API+'/i/'+sz+'/'+id;
+async function bdFetch(path,o){const r=await fetch(BOARD_API+path,o);let j=null;try{j=await r.json()}catch(e){}return{ok:r.ok,st:r.status,j}}
+async function smpRender(k){if(smpImg[k])return smpImg[k];const c=document.createElement('canvas'),{W}=geo(k);await draw(c,Math.min(1,380/W),{th:k,demo:1});return smpImg[k]=c.toDataURL('image/webp',.8)}
+function pinEl(o){const{r,k}=pinK(o.id),lk=liked().includes(o.id),d=document.createElement('figure');d.className='pin '+k+(o.pend?' pend':'');d.style.setProperty('--r',r+'deg');d.dataset.id=o.id;
+  const asp=o.w&&o.h?`aspect-ratio:${o.w}/${o.h}`:'';
+  d.innerHTML=`<span class="ph" style="${asp}"${o.pend?` data-p="${esc(t('bdPend'))}"`:''}><img alt="${esc(o.cap||'TUNIA')}" loading="lazy" decoding="async" src="${o.src}"></span>${o.smp?`<i class="smp">${esc(t('bdSample'))}</i>`:''}${!o.smp&&!o.pend?`<i class="lk${lk?' on':''}"><b>♥</b> ${o.l||0}</i>`:''}${o.cap?`<figcaption class="cap">${esc(o.cap)}</figcaption>`:''}${o.mine?`<button type="button" class="rm" aria-label="${esc(t('pinDel'))}">×</button>`:''}`;
+  d._o=o;return d}
+function decoEl(i){const d=document.createElement('div'),r=((i*37)%9-4)*.8;d.style.setProperty('--r',r+'deg');
+  if(i%3===0){d.className='dcard note';d.innerHTML=t('bdNote1')}else if(i%3===1){d.className='dcard tix';d.innerHTML=`${esc(t('bdTix'))}<small>${esc(t('bdTixS'))}</small>`}else{d.className='dcard orn';d.innerHTML='<i></i>'}return d}
+async function renderBoard(){const g=$('#bdGrid');if(!g)return;const mp=myPins().filter(p=>p.st!=='a');
+  let real=bdItems.slice();if(bdSort==='hot')real.sort((a,b)=>(b.l||0)-(a.l||0)||b.t-a.t);
+  const list=[...mp.map(p=>({id:p.id,cap:p.cap,w:p.w,h:p.h,src:p.s,pend:1,mine:1})),...real.map(p=>({...p,src:bdImg('s',p.id),mine:myPins().some(m=>m.id===p.id)}))];
+  const caps=t('smpCaps');let ns=Math.max(0,12-real.length);
+  const smp=SAMP.slice(0,ns).map((k,i)=>({id:'smp'+k,cap:caps[i%caps.length],w:geo(k).W,h:geo(k).H,src:smpImg[k]||'',smp:1,th:k}));
+  const all=[...list,...smp];g.innerHTML='';
+  all.forEach((o,i)=>{g.appendChild(pinEl(o));if(i%5===2)g.appendChild(decoEl(i))});
+  if(!all.length)g.appendChild(decoEl(0));
+  $('#bdMore').hidden=!bdNext;const n=$('#bdNote');n.hidden=bdLive!==false;n.textContent=t('bdOff');
+  for(const o of smp){if(!smpImg[o.th]){const src=await smpRender(o.th);const im=g.querySelector(`.pin[data-id="smp${o.th}"] img`);if(im)im.src=src}}}
+async function bdLoad(more){if(bdBusy)return;bdBusy=true;
+  try{const r=await bdFetch('/list'+(more&&bdNext?'?c='+encodeURIComponent(bdNext):''));if(!r.ok||!r.j)throw 0;bdLive=true;
+    const it=(r.j.items||[]).filter(p=>p&&/^[0-9a-f]{16}$/.test(p.id));bdItems=more?bdItems.concat(it):it;bdNext=r.j.next||null}
+  catch(e){if(!more)bdLive=false}
+  bdBusy=false;await bdStatus();renderBoard()}
+async function bdStatus(){const mp=myPins();if(!mp.length||!bdLive)return;
+  try{const r=await bdFetch('/st?ids='+mp.map(p=>p.id).join(','));if(!r.ok||!r.j)return;setMyPins(mp.filter(p=>r.j[p.id]!=='x').map(p=>({...p,st:r.j[p.id]})))}catch(e){}}
+function bdStart(){if(bdStarted)return;bdStarted=true;bdLoad(false)}
+{const sec=$('#board');if(sec){if('IntersectionObserver' in window)new IntersectionObserver((es,ob)=>{if(es.some(e=>e.isIntersecting)){bdStart();ob.disconnect()}},{rootMargin:'600px'}).observe(sec);else bdStart()}}
+if(location.hash==='#board')bdStart();
+$('#bdSort').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;bdSort=b.dataset.k;$('#bdSort').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));renderBoard()});
+$('#bdMore').onclick=()=>bdLoad(true);
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{if(bdStarted)renderBoard()},0)));
+/* phóng to + thả tim */
+let pinCur=null;
+function openPin(o){pinCur=o;$('#pinMI').src=o.smp||o.pend?o.src:bdImg('b',o.id);$('#pinMC').textContent=o.cap||'';
+  const lb=$('#pinML');lb.hidden=!!(o.smp||o.pend);lb.classList.toggle('on',liked().includes(o.id));lb.querySelector('span').textContent=o.l||0;
+  $('#pinMD').textContent=o.t?new Date(o.t).toLocaleDateString(lang==='vi'?'vi-VN':'en-GB',{day:'numeric',month:'long',year:'numeric'}):(o.smp?t('bdSample'):'');
+  const del=$('#pinMDel'),canDel=!o.smp&&(o.mine||isAdm);del.hidden=!canDel;del.textContent=isAdm&&!o.mine?t('pinAdmDel'):t('pinDel');
+  $('#pinM').classList.add('show')}
+const closePin=()=>{$('#pinM').classList.remove('show');$('#pinMI').removeAttribute('src');pinCur=null};
+$('#pinMX').onclick=closePin;$('#pinM').addEventListener('click',e=>{if(e.target.id==='pinM')closePin()});
+$('#bdGrid').addEventListener('click',async e=>{const f=e.target.closest('.pin');if(!f||!f._o)return;
+  if(e.target.closest('.rm')){e.stopPropagation();await pinRemove(f._o);return}openPin(f._o)});
+$('#pinML').onclick=async()=>{const o=pinCur;if(!o||liked().includes(o.id))return;const L=liked();L.push(o.id);store.set('tunia-liked',L.slice(-300));o.l=(o.l||0)+1;$('#pinML').classList.add('on');$('#pinML').querySelector('span').textContent=o.l;
+  const it=bdItems.find(p=>p.id===o.id);if(it)it.l=o.l;renderBoard();try{const r=await bdFetch('/like',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:o.id})});if(r.ok&&r.j&&r.j.l!=null&&it){it.l=r.j.l;renderBoard()}}catch(e){}};
+async function pinRemove(o){if(!confirm(t('pinDelQ')))return;const m=myPins().find(p=>p.id===o.id);
+  try{if(m)await bdFetch('/del',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:m.id,k:m.k})});
+    else if(isAdm)await bdFetch('/adm/del',{method:'POST',headers:{'content-type':'application/json','x-key':store.get('tunia-bkey')||''},body:JSON.stringify({id:o.id})})}catch(e){}
+  setMyPins(myPins().filter(p=>p.id!==o.id));bdItems=bdItems.filter(p=>p.id!==o.id);closePin();renderBoard()}
+$('#pinMDel').onclick=()=>{if(pinCur)pinRemove(pinCur)};
+/* ghim ảnh */
+const WEBP=(()=>{try{const c=document.createElement('canvas');c.width=c.height=2;return c.toDataURL('image/webp').startsWith('data:image/webp')}catch(e){return false}})();
+function shrink(src,max,q){const k=Math.min(1,max/Math.max(src.width,src.height)),c=document.createElement('canvas');c.width=Math.round(src.width*k);c.height=Math.round(src.height*k);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(src,0,0,c.width,c.height);
+  return new Promise(r=>c.toBlob(b=>r(b),WEBP?'image/webp':'image/jpeg',q))}
+const b2u=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});
+let pinBlobs=null;
+async function openAsk(){if(!$('#result').classList.contains('show')){$('#booth').scrollIntoView({behavior:'smooth'});$('#toastT').textContent=t('pinFirst');$('#toastGo').textContent='';$('#toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('#toast').classList.remove('on'),4500);return}
+  sel=-1;try{updStkCtl()}catch(e){}await draw();const c=$('#out');
+  let b=await shrink(c,1000,.74);if(b&&b.size>420*1024)b=await shrink(c,900,.6);const s=await shrink(c,380,.72);
+  pinBlobs={b,s,w:c.width,h:c.height,su:await b2u(s)};$('#pinAI').src=pinBlobs.su;$('#pinMsg').textContent='';$('#pinMsg').className='pinMsg';$('#pinOk').checked=false;$('#pinGo').disabled=false;$('#pinGo').textContent=t('pinGo');
+  $('#pinAsk').classList.add('show')}
+const closeAsk=()=>$('#pinAsk').classList.remove('show');
+$('#pinAX').onclick=closeAsk;$('#pinAsk').addEventListener('click',e=>{if(e.target.id==='pinAsk')closeAsk()});
+$('#pinB').onclick=openAsk;$('#bdPinB').onclick=openAsk;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#pinM').classList.contains('show'))closePin();if($('#pinAsk').classList.contains('show'))closeAsk()}});
+$('#pinGo').onclick=async()=>{const m=$('#pinMsg');if(!$('#pinOk').checked){m.textContent=t('pinNeedOk');return}if(!pinBlobs||!pinBlobs.b||!pinBlobs.s){m.textContent=t('pinErr');return}
+  const go=$('#pinGo');go.disabled=true;go.textContent=t('pinSending');m.textContent='';
+  const cap=$('#pinCap').value.trim().slice(0,40),fd=new FormData();fd.append('s',pinBlobs.s,'s');fd.append('b',pinBlobs.b,'b');fd.append('cap',cap);fd.append('w',pinBlobs.w);fd.append('h',pinBlobs.h);fd.append('ok','1');
+  let r=null;try{r=await bdFetch('/pin',{method:'POST',body:fd})}catch(e){}
+  if(!r||!r.ok||!r.j||!r.j.id){go.disabled=false;go.textContent=t('pinGo');m.textContent=t(r&&r.st===429?'pinRate':'pinErr');return}
+  setMyPins([...myPins(),{id:r.j.id,k:r.j.k,cap,w:pinBlobs.w,h:pinBlobs.h,s:pinBlobs.su,st:'q',t:Date.now()}]);
+  m.className='pinMsg ok';m.textContent=t('pinDone');bdLive=true;bdStarted=true;
+  setTimeout(async()=>{closeAsk();$('#pinCap').value='';$('#board').scrollIntoView({behavior:'smooth',block:'start'});await renderBoard();const el=$('#bdGrid').querySelector(`.pin[data-id="${r.j.id}"]`);if(el)setTimeout(()=>el.classList.add('drop'),500)},900)};
+/* duyệt ảnh (admin) */
+async function admPins(){let key=store.get('tunia-bkey')||'';
+  if(!key){key=(prompt('Mã duyệt ảnh (ADMIN_KEY đã đặt trong Cloudflare):')||'').trim();if(!key)return;store.set('tunia-bkey',key)}
+  admP.hidden=false;admP.innerHTML='<h4>📌 Ảnh chờ duyệt</h4><small>Đang tải…</small>';
+  let r=null;try{r=await bdFetch('/adm/q',{headers:{'x-key':key}})}catch(e){}
+  if(!r||r.st===401){store.set('tunia-bkey','');admP.innerHTML='<h4>📌 Ảnh chờ duyệt</h4><small>'+(r?'Sai mã duyệt, bấm lại để nhập lại.':'Chưa kết nối được bảng ghim (Worker chưa chạy?).')+'</small><div class="r"><button type="button" id="aqX">Đóng</button></div>';$('#aqX').onclick=()=>admP.hidden=true;return}
+  const it=(r.j&&r.j.items)||[];$('#admPinN').textContent=it.length||'';
+  admP.innerHTML=`<h4>📌 Ảnh chờ duyệt (${it.length})</h4><small>Bấm ảnh để xem to. Duyệt xong ảnh hiện ngay trên bảng.</small>`+(it.length?it.map(p=>`<div class="admQ" data-id="${p.id}"><a href="${bdImg('b',p.id)}" target="_blank" rel="noopener"><img src="${bdImg('s',p.id)}" alt=""></a><div><b>${esc(p.cap||'(không có chú thích)')}</b><br><small>${new Date(p.t).toLocaleString('vi-VN')}</small></div><div class="b"><button type="button" class="pri" data-a="ok">Duyệt</button><button type="button" data-a="del">Xoá</button></div></div>`).join(''):'<p>Không có ảnh nào đang chờ. 🎄</p>')+'<div class="r"><button type="button" id="aqR">Tải lại</button><button type="button" id="aqK">Đổi mã duyệt</button><button type="button" id="aqX">Đóng</button></div>';
+  $('#aqX').onclick=()=>admP.hidden=true;$('#aqR').onclick=admPins;$('#aqK').onclick=()=>{store.set('tunia-bkey','');admPins()};
+  admP.querySelectorAll('.admQ button').forEach(b=>b.onclick=async()=>{const row=b.closest('.admQ'),id=row.dataset.id,a=b.dataset.a;if(a==='del'&&!confirm('Xoá ảnh này?'))return;b.disabled=true;
+    try{const q=await bdFetch('/adm/'+(a==='ok'?'ok':'del'),{method:'POST',headers:{'content-type':'application/json','x-key':key},body:JSON.stringify({id})});if(q.ok){row.remove();const n=admP.querySelectorAll('.admQ').length;$('#admPinN').textContent=n||'';bdStarted=true;bdLoad(false)}else b.disabled=false}catch(e){b.disabled=false}})}
+$('#admPins').onclick=admPins;
+
 setMode('first');setTimer(tsec);setFlip(flip);setFilter(curFilter,true);updShut();
 applyLang(store.get('tunia-lang')||((navigator.language||'vi').toLowerCase().startsWith('vi')?'vi':'en'));
 try{const rc=new URLSearchParams(location.search).get('room');if(rc){setMode('live');$('#lCode').value=rc.toUpperCase().slice(0,6);setLiveMsg('lJoinHint');setTimeout(()=>$('#booth').scrollIntoView(),300)}}catch(e){}
@@ -3270,14 +3442,14 @@ try{const rc=new URLSearchParams(location.search).get('room');if(rc){setMode('li
  let t=0,last=0;function loop(ts){requestAnimationFrame(loop);if(document.hidden||document.body.classList.contains('fs')||ts-last<33)return;last=ts;t+=.025;x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,W,H);
   for(const f of fl){f.y+=f.v*(1+f.r*.3);f.x+=Math.sin(t+f.p)*f.s;if(f.y>H+6)Object.assign(f,mk(0));x.globalAlpha=f.a;x.fillStyle='#FFF7E6';x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()}x.globalAlpha=1}
  addEventListener('resize',rs);rs();requestAnimationFrame(loop)})();
-(function(){const g=document.getElementById('garland');if(!g)return;let lw=0;
+['garland','bdGarland'].forEach(function(gid){const g=document.getElementById(gid);if(!g)return;let lw=0;
  function build(){const w=Math.round(g.clientWidth||innerWidth);if(w===lw)return;lw=w;const S=Math.max(2,Math.round(w/380)),seg=w/S,sag=30,C=['255,224,160','242,196,107','226,88,75','255,236,196','143,211,160','242,196,107'];
   let wire='',bl='',k=0;for(let j=0;j<S;j++){const x0=j*seg,x1=x0+seg,cx=x0+seg/2;wire+=`M${x0} 4Q${cx} ${4+sag*2} ${x1} 4`;const n=Math.max(4,Math.round(seg/62));
    for(let q=1;q<=n;q++){const t=q/(n+1),px=(1-t)*(1-t)*x0+2*(1-t)*t*cx+t*t*x1,py=(1-t)*(1-t)*4+2*(1-t)*t*(4+sag*2)+t*t*4,c=C[k%C.length];
     bl+=`<g class="bl" style="animation-delay:${(k*.37%2.6).toFixed(2)}s"><circle cx="${px.toFixed(1)}" cy="${(py+9).toFixed(1)}" r="13" fill="url(#gg${k%C.length})"/><rect x="${(px-2.5).toFixed(1)}" y="${(py-1).toFixed(1)}" width="5" height="5" rx="1" fill="#3A3123"/><ellipse cx="${px.toFixed(1)}" cy="${(py+9).toFixed(1)}" rx="3.8" ry="5.4" fill="rgb(${c})"/></g>`;k++}}
   const defs=C.map((c,i)=>`<radialGradient id="gg${i}"><stop offset="0" stop-color="rgba(${c},.75)"/><stop offset="1" stop-color="rgba(${c},0)"/></radialGradient>`).join('');
   g.innerHTML=`<svg viewBox="0 0 ${w} 58" preserveAspectRatio="none"><defs>${defs}</defs><path d="${wire}" fill="none" stroke="#2C261B" stroke-width="1.6"/>${bl}</svg>`}
- build();addEventListener('resize',()=>{clearTimeout(g._t);g._t=setTimeout(build,150)})})();
+ build();addEventListener('resize',()=>{clearTimeout(g._t);g._t=setTimeout(build,150)})});
 </script>
 </body>
 </html>
