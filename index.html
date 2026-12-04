@@ -120,6 +120,7 @@ html[lang=vi] .bTxt h1{line-height:1.04}
 .strip.solo .slot{grid-template-columns:1fr}.strip.solo .slot::after,.strip.solo .hr{display:none}
 .slot.first::before{content:"";position:absolute;left:50%;top:50%;width:34px;height:31px;transform:translate(-50%,-50%);z-index:4;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 20C4 14 2 9 2 6.5A4.5 4.5 0 0 1 12 5a4.5 4.5 0 0 1 10 1.5C22 9 20 14 12 20z' fill='none' stroke='white' stroke-width='1.6' stroke-dasharray='3 2.2'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
 .strip.solo .slot.first::before{display:none}
+.strip.one .slot{grid-template-columns:1fr}.strip.one .slot::after,.strip.one .hr,.strip.one .slot.first::before,.strip.one .ph{display:none!important}.slot[hidden]{display:none}
 .slot.live{box-shadow:inset 0 0 0 3px var(--red)}
 .h{position:relative;overflow:hidden}
 .h video,.h img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -461,6 +462,16 @@ body.fs{overflow:hidden}body.fs .shut{display:none}
 .fStrip.frm canvas.frc{display:block;width:150px;height:auto;border-radius:2px}
 .fStrip.frm button{position:absolute;background:transparent;color:rgba(245,241,234,.75);border-radius:0}
 .fStrip.frm button img{display:none!important}.fStrip.frm button.has b{display:none}.fStrip.frm button.cur{outline:3px solid #E3C47F;outline-offset:-2px}
+.fSide{display:flex;flex-direction:column;align-items:center;gap:14px;flex:0 0 auto}
+#fOwn{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:190px;text-align:center;font:700 11px/1.3 var(--body);letter-spacing:.06em;color:#E3C47F}#fOwn[hidden]{display:none}
+#fOwn .r{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+#fOwn button{border:1px solid rgba(201,162,91,.55);background:transparent;color:#F1ECE1;border-radius:20px;padding:6px 12px;font:600 12px var(--body);cursor:pointer;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#fOwn button[aria-pressed=true]{background:linear-gradient(180deg,#E3C47F,#A9803D);color:#18120A;border-color:#E7CB8E}
+#fOwn small{color:#A8A28E;font-weight:400;letter-spacing:0;font-size:11px}
+.fStrip.frm button b{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:3px}
+.fStrip.frm button b small{font:700 9px/1.1 var(--body);max-width:92%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 6px;border-radius:10px;background:rgba(0,0,0,.5);color:#F1ECE1}
+.fStrip.frm button.me b small{background:#C9A25B;color:#18120A}
+@media (max-width:860px),(orientation:portrait){.fSide{flex-direction:row;gap:10px}#fOwn{max-width:160px}}
 #fSafe{position:absolute;top:0;bottom:0;left:0;width:100%;z-index:3;pointer-events:none;overflow:hidden;display:grid;place-items:center}#fSafe[hidden]{display:none}
 #fSafe.duo{width:50%}#fSafe.duo.r{left:50%}
 #fSafe i{display:block;position:relative;border:2px dashed rgba(243,221,176,.95);border-radius:3px;box-shadow:0 0 0 100vmax rgba(0,0,0,.52);transition:width .3s,height .3s}
@@ -822,7 +833,7 @@ footer.pc .fwrap b{color:var(--gold3)}footer.pc .fine{border-color:var(--line);c
     <button class="fGo" type="button" id="fPick" data-t="fsPick"></button>
   </div>
   <div class="fStep" id="fS2" hidden>
-    <div class="fMain"><div class="fVW"><div class="fView" id="fView"><div class="fLbl" id="fLbl"></div><canvas class="vb" id="vBlur"></canvas><canvas class="fFxC" id="fFxC"></canvas><div id="fSafe" hidden><i></i></div><div class="fTh" id="fTh" hidden><img alt=""><span data-t="phOther"></span></div><div class="fDone" id="fDone" hidden><canvas id="fDoneC" width="10" height="10"></canvas></div><div class="fCd" id="fCd"></div><div class="fMsg" id="fMsg"></div><div class="fQ"><button type="button" id="fFlip" aria-pressed="false"><b>⇋</b><span data-t="fsFlip"></span></button><button type="button" id="fBl" aria-pressed="false"><b>◍</b><span data-t="fsBlur"></span></button></div></div></div><div class="fStrip" id="fStrip"></div></div>
+    <div class="fMain"><div class="fVW"><div class="fView" id="fView"><div class="fLbl" id="fLbl"></div><canvas class="vb" id="vBlur"></canvas><canvas class="fFxC" id="fFxC"></canvas><div id="fSafe" hidden><i></i></div><div class="fTh" id="fTh" hidden><img alt=""><span data-t="phOther"></span></div><div class="fDone" id="fDone" hidden><canvas id="fDoneC" width="10" height="10"></canvas></div><div class="fCd" id="fCd"></div><div class="fMsg" id="fMsg"></div><div class="fQ"><button type="button" id="fFlip" aria-pressed="false"><b>⇋</b><span data-t="fsFlip"></span></button><button type="button" id="fBl" aria-pressed="false"><b>◍</b><span data-t="fsBlur"></span></button></div></div></div><div class="fSide"><div class="fStrip" id="fStrip"></div><div id="fOwn" hidden><span data-t="ownQ"></span><div class="r"><button type="button" data-f="A"></button><button type="button" data-f="B"></button></div><small data-t="ownHint"></small></div></div></div>
     <p class="fPose" id="fPose"></p><p class="fStat" id="fStat" role="status"></p>
     <div class="fTray" id="fTray">
       <div class="fTabs" id="fTabs" role="tablist"><button type="button" role="tab" data-p="c" aria-selected="true" data-t="fsTabC"></button><button type="button" role="tab" data-p="e" aria-selected="false" data-t="fsTabE"></button><button type="button" role="tab" data-p="s" aria-selected="false" data-t="fsTabS"></button></div>
@@ -911,7 +922,7 @@ footer.pc .fwrap b{color:var(--gold3)}footer.pc .fine{border-color:var(--line);c
     <div><b data-t="fOpen"></b><span id="vOpen"></span></div>
     <div><b data-t="fContact"></b><span id="vContact"></span><div class="fsoc" id="footSoc"></div></div>
   </div>
-  <div class="fine"><span>© 2026 TUNIA Film &amp; Frame · Sài Gòn · <i id="bld">v43</i></span><span data-t="fine"></span></div>
+  <div class="fine"><span>© 2026 TUNIA Film &amp; Frame · Sài Gòn · <i id="bld">v44</i></span><span data-t="fine"></span></div>
   <div class="fine prv"><span data-t="prvT"></span><button type="button" class="btn" id="wipeB" data-t="prvB"></button></div>
 </div></footer>
 
@@ -2217,7 +2228,7 @@ const I={vi:{
  upH:'Muốn cầm ảnh trên tay?',upP:'TUNIA có thể in ảnh này trên giấy ảnh thật, bạn ghé quán ở Sài Gòn lấy là xong.',upHHnow:h=>`Đang giờ happy hour: in 1 tặng 1 tới ${h} hôm nay.`,upHH:s=>`Happy hour in 1 tặng 1: ${s}.`,
  upLater:'Để sau nhé',upMini:'In ảnh này tại TUNIA →',nudge:'Đã lưu ảnh. Nếu muốn giữ bản giấy, TUNIA in giúp bạn nhé.',nudgeGo:'Xem cách in',
  mHint:'Mẹo: chạm vào ảnh để dán sticker',sndOn:'Bật âm thanh',sndOff:'Tắt âm thanh',
- hKick:'Christmas Booth · Noel 2026',hSr:'Photobooth Giáng Sinh online',mi1:'Chụp trước',mi2:'Ghép nửa',mi3:'Chụp chung',safeL:'VÙNG HIỆN TRONG FRAME',mi5:'Chụp solo',m5:'Chụp solo',mi4:'Từ xa',fanSeal:'in 1 tặng 1',hH:'<i>4 kiểu dáng.</i><i>1 dải ảnh.</i><i><em>0 khoảng cách.</em></i>',hLead:'Chụp Noel online cho hai người. In tại TUNIA.',swipe:'vuốt để xem thêm →',hhPill:'In 1 tặng 1',
+ hKick:'Christmas Booth · Noel 2026',hSr:'Photobooth Giáng Sinh online',mi1:'Chụp trước',mi2:'Ghép nửa',mi3:'Chụp chung',ownQ:'AI CHỤP TRƯỚC?',ownHint:'Chạm ô trống để đổi người chụp',turnOf:n=>'LƯỢT CỦA '+n.toUpperCase(),safeL:'VÙNG HIỆN TRONG FRAME',mi5:'Chụp solo',m5:'Chụp solo',mi4:'Từ xa',fanSeal:'in 1 tặng 1',hH:'<i>4 kiểu dáng.</i><i>1 dải ảnh.</i><i><em>0 khoảng cách.</em></i>',hLead:'Chụp Noel online cho hai người. In tại TUNIA.',swipe:'vuốt để xem thêm →',hhPill:'In 1 tặng 1',
  oCap:'Lời nhắn trên ảnh',pCap:'Hoặc tự viết lời nhắn…',caps:['Merry Christmas','To you ♥','Miss you','Giáng Sinh an lành','Ho ho ho'],oColor:'Màu khung',oExtra:'Trang trí',xStk:'Sticker Noel',xDate:'Ngày tháng',
  shareS:'Chia sẻ',vid:'Video cho Reels',vMaking:'Đang làm video, chờ khoảng 5 giây…',vNo:'Trình duyệt này chưa tạo được video. Thử Chrome hoặc Safari bản mới nhé.',saveVH:'Lưu video',saveVP:'Nếu video chưa tự tải về: nhấn giữ video (hoặc bấm ⋮) để tải. Đăng Reels/TikTok nhớ gắn @tuniafilm_frame nhé.',
  nBooth:'Chụp Noel',nFrames:'Khung tại quán',nSamples:'Ảnh mẫu',nHappy:'Happy hour',nBook:'Hẹn lấy ảnh',navCta:'Chụp ngay',
@@ -2268,7 +2279,7 @@ const I={vi:{
  upH:'Want it in your hands?',upP:'TUNIA can print this on real photo paper for you to pick up in Saigon.',upHHnow:h=>`It is happy hour right now: print 1, get 1 until ${h} today.`,upHH:s=>`Happy hour, print 1 get 1: ${s}.`,
  upLater:'Maybe later',upMini:'Print this at TUNIA →',nudge:'Saved. If you would like a paper copy, TUNIA can print it for you.',nudgeGo:'See how',
  mHint:'Tip: tap the photo to add stickers',sndOn:'Sound on',sndOff:'Sound off',
- hKick:'Christmas Booth · 2026',hSr:'Online Christmas photobooth',mi1:'Go first',mi2:'Finish',mi3:'Together',safeL:'VISIBLE IN FRAME',mi5:'Solo',m5:'Solo',mi4:'Far apart',fanSeal:'print one, get one',hH:'<i>4 poses.</i><i>1 strip.</i><i><em>0 distance.</em></i>',hLead:'A Christmas photobooth for two. Shoot online, print at TUNIA.',swipe:'swipe for more →',hhPill:'Print 1 get 1',
+ hKick:'Christmas Booth · 2026',hSr:'Online Christmas photobooth',mi1:'Go first',mi2:'Finish',mi3:'Together',ownQ:'WHO GOES FIRST?',ownHint:'Tap an empty slot to swap who shoots it',turnOf:n=>(n+'\'S TURN').toUpperCase(),safeL:'VISIBLE IN FRAME',mi5:'Solo',m5:'Solo',mi4:'Far apart',fanSeal:'print one, get one',hH:'<i>4 poses.</i><i>1 strip.</i><i><em>0 distance.</em></i>',hLead:'A Christmas photobooth for two. Shoot online, print at TUNIA.',swipe:'swipe for more →',hhPill:'Print 1 get 1',
  oCap:'Caption',pCap:'Or write your own…',caps:['Merry Christmas','To you ♥','Miss you','Happy Holidays','Ho ho ho'],oColor:'Frame colour',oExtra:'Extras',xStk:'Holly stickers',xDate:'Date stamp',
  shareS:'Share',vid:'Video for Reels',vMaking:'Making your video, about 5 seconds…',vNo:'This browser cannot make the video. Try the latest Chrome or Safari.',saveVH:'Save video',saveVP:'If it did not download: press and hold the video (or tap ⋮) to save it. Posting on Reels or TikTok? Tag @tuniafilm_frame.',
  nBooth:'Christmas booth',nFrames:'In-store frames',nSamples:'Samples',nHappy:'Happy hour',nBook:'Book pickup',navCta:'Start shooting',
@@ -2398,7 +2409,8 @@ buildStrip();
 const slotEl=i=>strip.children[i];
 const still=(i,half,src)=>{const im=slotEl(i).querySelector('.'+half+' img');im.src=src;im.hidden=false};
 const clearStills=half=>strip.querySelectorAll(half?'.'+half+' img':'img').forEach(im=>{im.hidden=true;im.removeAttribute('src')});
-function refreshStills(){for(let j=0;j<N;j++){const sl=slotEl(j);
+function refreshStills(){const ag=asgOn();strip.classList.toggle('one',ag);for(let j=0;j<N;j++){const sl=slotEl(j);sl.hidden=j>=nS();
+  if(ag){const a=sl.querySelector('.hl img'),src=isMineS(j)?mine[j]:theirs[j];if(src&&j!==sc){if(a.getAttribute('src')!==src)a.src=src;a.hidden=false}else a.hidden=true;sl.querySelector('.hr img').hidden=true;sl.classList.toggle('got',!!src);continue}
   const a=sl.querySelector('.'+myHalf()+' img');if(mine[j]&&j!==sc){if(a.getAttribute('src')!==mine[j])a.src=mine[j];a.hidden=false}else{a.hidden=true}
   const b=sl.querySelector('.'+theirHalf()+' img');if((mode==='live'||mode==='second')&&theirs[j]){if(b.getAttribute('src')!==theirs[j])b.src=theirs[j];b.hidden=false}else if(mode==='live'||mode==='second'){b.hidden=true}
   sl.classList.toggle('got',!!mine[j])}}
@@ -2409,15 +2421,15 @@ function setMode(m){if(busy)return;mode=m;
   [['mFirst','first'],['mSecond','second'],['mBoth','both'],['mSolo','solo'],['mLive','live']].forEach(([id,k])=>$('#'+id).setAttribute('aria-pressed',k===m));
   strip.classList.toggle('solo',m==='both'||m==='solo');strip.dataset.my=m==='second'?'r':(m==='both'||m==='solo')?'s':'l';
   $('#impBox').hidden=m!=='second';$('#livePanel').hidden=m!=='live';if(m!=='live')closeLive();else updateLiveUi();document.querySelectorAll('.city').forEach(c=>c.hidden=m==='both'||m==='solo');$('#lN2').textContent=t(m==='both'?'lN2b':'lN2');{const l=$('#n2').closest('label');if(l)l.hidden=m==='solo'}
-  $('#result').classList.remove('show');mine=Array(N).fill(null);clipMe=Array(N).fill(null);clipOt=Array(N).fill(null);
+  $('#result').classList.remove('show');mine=Array(N).fill(null);pendOt=[];clipMe=Array(N).fill(null);clipOt=Array(N).fill(null);
   clearStills();sc=0;if(m!=='second')theirs=Array(N).fill(null);refreshStills();
-  place(0);setPose(m==='live'?'poseLive':m==='second'&&!theirs.every(Boolean)?'poseNeed':'poseIdle');setStatus('');updShut()}
+  ownReset();place(0);setPose(m==='live'?'poseLive':m==='second'&&!theirs.some(Boolean)?'poseNeed':'poseIdle');setStatus('');updShut()}
 $('#mFirst').onclick=()=>setMode('first');$('#mSecond').onclick=()=>setMode('second');$('#mBoth').onclick=()=>setMode('both');$('#mSolo').onclick=()=>setMode('solo');$('#mLive').onclick=()=>setMode('live');
 function place(i){sc=i;[...strip.children].forEach(x=>x.classList.remove('live'));
   if(!stream){refreshStills();return}
   if(i<0){$('#hold').appendChild(vMe);$('#hold').appendChild(vOther);refreshStills();return}
   if(fsOn){const fv=$('#fView');fv.prepend(vMe);vMe.play().catch(()=>{});if(mode==='live'&&rstream){fv.prepend(vOther);vOther.play().catch(()=>{})}else if(vOther.parentNode===fv)$('#hold').appendChild(vOther);refreshStills();return}
-  const sl=slotEl(i);sl.classList.add('live');sl.querySelector('.'+myHalf()).prepend(vMe);vMe.play().catch(()=>{});
+  const sl=slotEl(i);sl.classList.add('live');if(asgOn()){const v=isMineS(i)||!rstream?vMe:vOther;sl.querySelector('.hl').prepend(v);v.play().catch(()=>{});refreshStills();return}sl.querySelector('.'+myHalf()).prepend(vMe);vMe.play().catch(()=>{});
   if(mode==='live'&&rstream){sl.querySelector('.'+theirHalf()).prepend(vOther);vOther.play().catch(()=>{})}
   refreshStills()}
 async function camOn(){if(stream)return true;
@@ -2433,8 +2445,22 @@ function grab(aspect){const src=blurShown()?$('#vBlur'):vMe,vw=src===vMe?(vMe.vi
   if(fxActive())paintFx(x,ow,oh,{mir:false,t:performance.now()/1000});
   return c.toDataURL('image/jpeg',.88)}
 /* ===== chụp từng tấm: nút chụp, hẹn giờ, hủy, chụp lại ===== */
-const nextIdx=()=>mine.findIndex(x=>!x);
-const allDone=()=>mine.every(Boolean)&&(mode==='live'||mode==='second'?theirs.every(Boolean):true);
+var own=[],ownFirst='A',pendOt=[];
+const nS=()=>{const T=THEMES[theme];return T&&T.fr?Math.min(N,T.fr.slots.length):N};
+const asgOn=()=>(mode==='live'||mode==='first'||mode==='second')&&!!(THEMES[theme]&&THEMES[theme].fr);
+const myL=()=>(mode==='second'||isGuest())?'B':'A';
+function ownReset(f){if(f)ownFirst=f;const o=ownFirst==='A'?'B':'A';own=Array.from({length:N},(_,i)=>i%2?o:ownFirst)}
+ownReset('A');
+const isMineS=r=>!asgOn()||own[r]===myL();
+const ownName=r=>isMineS(r)?($('#n1').value.trim()||t('you')):($('#n2').value.trim()||t('them'));
+const need=r=>{if(r>=nS())return'none';if(!asgOn())return mode==='live'?'both':'me';return own[r]===myL()?'me':(mode==='first'?'none':'ot')};
+const filledS=r=>{const n=need(r);return n==='none'||(n==='ot'?(!!theirs[r]||!!pendOt[r]):!!mine[r])};
+const nextIdx=()=>{for(let r=0;r<N;r++)if(!filledS(r))return r;return -1};
+const otDone=()=>{for(let r=0;r<N;r++){const n=need(r);if(n==='ot'&&!theirs[r])return false;if(n==='both'&&mode==='live'&&!theirs[r])return false}return true};
+const allDone=()=>nextIdx()<0&&otDone();
+window.__a=()=>[own.join(''),myL(),mine.map(x=>x?1:0).join(''),theirs.map(x=>x?1:0).join(''),nextIdx(),sc,busy,$('#fOwn').hidden,$('#fLbl').textContent];window.__sh=()=>onShutter();
+function ownSend(){if(mode==='live')send({t:'own',v:own,f:ownFirst})}
+function ownTap(j){if(!asgOn()||mode==='second'||busy||mine[j]||theirs[j])return false;own[j]=own[j]==='A'?'B':'A';ownSend();const n=nextIdx();sc=n;if(stream)place(n);else refreshStills();updShut();try{syncFv()}catch(e){}return true}
 const sleepC=async(ms,tok)=>{for(let w=0;w<ms&&!tok.c;w+=100)await sleep(100)};
 function updStage(){const on=mode==='live'&&!!stream&&!!role,st=$('#stage');st.hidden=!on;if(!on)return;
   st.classList.toggle('g',role==='guest');if($('#sMe').srcObject!==stream)$('#sMe').srcObject=stream;
@@ -2445,49 +2471,51 @@ function updShut(){updStage();try{syncFv()}catch(e){}if(typeof shutVis!=='undefi
   if(!stream){st='off';info=t('start')+' ♥'}
   else if(mode==='live'&&!(conn&&conn.open&&rstream)){st='off';info=t('shNoRoom')}
   else if(busy){st='wait';info=t('shBusy')}
-  else if(mine.every(Boolean)&&sc<0){st='done';info=t('shView')}
-  else info=t('shNth')((sc<0?0:sc)+1,N);
+  else if(nextIdx()<0&&sc<0){st='done';info=t('shView')}
+  else info=t('shNth')((sc<0?0:sc)+1,nS());
   b.dataset.s=st;$('#shut').classList.toggle('idle',st==='off');$('#shInfo').textContent=info;$('#shCancel').hidden=!(busy&&abortTok);
   $('#shTmr').textContent='⏱ '+(tsec?tsec+'s':t('tOff'));$('#shTmr').disabled=busy;$('#shBtn').disabled=busy;
   $('#shHint').textContent=stream&&mine.some(Boolean)?t('shHint'):'';strip.classList.toggle('can',!!stream&&!busy);renderFs()}
 async function takeShot(i,sec){if(busy)return false;busy=true;const tok={c:false};abortTok=tok;sc=i;place(i);
-  $('#result').classList.remove('show');setStatus('');mine[i]=null;if(mode==='live')theirs[i]=null;refreshStills();
+  $('#result').classList.remove('show');setStatus('');const nd=need(i);if(nd!=='ot')mine[i]=null;if(mode==='live'&&nd!=='me'){theirs[i]=null;pendOt[i]=0}refreshStills();
   if(!fsOn)slotEl(i).scrollIntoView({block:'center',behavior:'smooth'});
-  const lastOne=mine.filter((m,j)=>m&&j!==i).length===N-1;fMsg(lastOne?t('fsLast'):'');
-  setPose(()=>t('poseN')(i+1,N,t('poses')[i]));updShut();
-  if(sec>0){const cd=document.createElement('div');cd.className='cd';slotEl(i).querySelector('.'+myHalf()).appendChild(cd);
+  const lastOne=[...Array(N).keys()].every(j=>j===i||filledS(j));fMsg(lastOne?t('fsLast'):'');
+  setPose(()=>t('poseN')(i+1,nS(),t('poses')[i]));updShut();
+  if(sec>0){const cd=document.createElement('div');cd.className='cd';slotEl(i).querySelector('.'+(asgOn()?'hl':myHalf())).appendChild(cd);
     for(let n=sec;n>0&&!tok.c;n--){cd.textContent=n;$('#scd').textContent=n;$('#fCd').innerHTML='<span>'+n+'</span>';await sleepC(1000,tok)}cd.remove();$('#scd').textContent='';$('#fCd').textContent=''}
   if(tok.c){busy=false;abortTok=null;fMsg('');updShut();return false}
-  sClick();$('#flash').style.opacity=.8;mine[i]=grab((mode==='both'?2.05:1));clipMe[i]=bufMe.slice();if(fsOn){fxBurst();fPopShot(i,mine[i])}if(mode==='live')send({t:'photo',i,d:mine[i]});
+  sClick();$('#flash').style.opacity=.8;if(nd==='ot'){pendOt[i]=1}else{mine[i]=grab((mode==='both'?2.05:1));clipMe[i]=bufMe.slice();if(fsOn){fxBurst();fPopShot(i,mine[i])}if(mode==='live')send({t:'photo',i,d:mine[i]})}
   await sleep(160);$('#flash').style.opacity=0;busy=false;abortTok=null;{const nc=t('fsNice');fMsg(lastOne||!fsOn?'':nc[i%nc.length]);if(fsOn&&!lastOne)setTimeout(()=>{if(!busy)fMsg('')},900);if(lastOne)fMsg('')}
   const n=nextIdx();place(n);
-  setPose(n>=0?()=>t('poseN')(n+1,N,t('poses')[n]):'poseDone');updShut();return true}
+  setPose(n>=0?()=>t('poseN')(n+1,nS(),t('poses')[n]):'poseDone');updShut();return true}
 function cancelShot(){if(abortTok){abortTok.c=true;if(mode==='live')send({t:'cancel'})}}
 async function onShutter(){if(busy)return;if(sndOn)ac();
-  if(!stream){if(await camOn()){place(sc<0?0:sc);setPose(()=>t('poseN')((sc<0?0:sc)+1,N,t('poses')[sc<0?0:sc]))}updShut();return}
-  if(mode==='second'&&!theirs.every(Boolean)){setStatus('needHalf');$('#impBox').scrollIntoView({block:'center',behavior:'smooth'});return}
+  if(!stream){if(await camOn()){place(sc<0?0:sc);setPose(()=>t('poseN')((sc<0?0:sc)+1,nS(),t('poses')[sc<0?0:sc]))}updShut();return}
+  if(mode==='second'&&!theirs.some(Boolean)){setStatus('needHalf');$('#impBox').scrollIntoView({block:'center',behavior:'smooth'});return}
   if(mode==='live'&&(!conn||!conn.open||!rstream)){setStatus('lNeed');return}
-  if(mine.every(Boolean)&&sc<0){if(mode==='live'&&!theirs.every(Boolean)){setStatus('lWaitPhoto');return}finish();return}
+  if(nextIdx()<0&&sc<0){if(mode==='live'&&!otDone()){setStatus('lWaitPhoto');return}finish();return}
   const i=sc<0?Math.max(0,nextIdx()):sc;
   if(mode==='live')send({t:'shot',i,timer:tsec});
   await takeShot(i,tsec)}
 window.__d=()=>[mine.filter(Boolean).length,theirs.filter(Boolean).length,sc,busy,flip];$('#shoot').onclick=()=>openFs((mine.some(Boolean)&&stream)||!$('#fv').hidden?2:1);$('#shBtn').onclick=()=>{if(fsOn||stream&&!MOB.matches)onShutter();else openFs(stream?2:1)};$('#shCancel').onclick=cancelShot;
 $('#shTmr').onclick=()=>{if(busy)return;const L=[0,3,5,10];setTimer(L[(L.indexOf(tsec)+1)%L.length])};
 strip.addEventListener('click',e=>{if(busy||!stream)return;const sl=e.target.closest('.slot');if(!sl)return;const j=[...strip.children].indexOf(sl);if(j<0)return;
-  $('#result').classList.remove('show');place(j);setPose(()=>t('poseN')(j+1,N,t('poses')[j]));updShut();openFs(2)});
+  $('#result').classList.remove('show');place(j);setPose(()=>t('poseN')(j+1,nS(),t('poses')[j]));updShut();openFs(2)});
 document.addEventListener('keydown',e=>{if(fsOn){if(e.key==='Escape'){e.preventDefault();cancelShot();closeFs();return}if(fsStep===1){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();stepCar(e.key==='ArrowRight'?1:-1)}else if(e.key==='Enter'&&document.activeElement===document.body){pickFrame()}return}if(e.code==='Space'&&(document.activeElement===document.body||document.activeElement.closest('#fsb'))){e.preventDefault();$('#fShot').click()}return}if(e.code==='Space'&&document.activeElement===document.body&&$('#shut').classList.contains('on')){e.preventDefault();onShutter()}});
 let shutVis=false;const MOB=matchMedia('(max-width:860px)');
 new IntersectionObserver(es=>es.forEach(en=>{shutVis=en.isIntersecting;updShut()}),{threshold:.12}).observe($('#booth'));MOB.addEventListener&&MOB.addEventListener('change',()=>updShut());
 const imgCache={};
 const loadImg=src=>src?(imgCache[src]||(imgCache[src]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src}))):Promise.resolve(null);
 const readFile=f=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.onerror=()=>r(null);fr.readAsDataURL(f)});
+function blankC(c){try{const t2=document.createElement('canvas');t2.width=t2.height=16;const g=t2.getContext('2d');g.drawImage(c,0,0,16,16);const d=g.getImageData(0,0,16,16).data;let s1=0,s2=0;for(let i=0;i<d.length;i+=4){const l=(d[i]+d[i+1]+d[i+2])/3;s1+=l;s2+=l*l}const n=d.length/4,mu=s1/n;return mu<14&&s2/n-mu*mu<20}catch(e){return false}}
 let impKey='impNote';const setImp=k=>{impKey=k;$('#impMsg').textContent=t(k)};
 $('#fHalf').onchange=async e=>{const f=e.target.files[0];if(!f)return;const im=await loadImg(await readFile(f));
   if(!im||Math.abs(im.height/im.width-4)>.25){setImp('impBad');theirs=Array(N).fill(null);return}
-  const h=im.height/N;theirs=Array.from({length:N},(_,i)=>{const c=document.createElement('canvas');c.width=c.height=700;c.getContext('2d').drawImage(im,0,i*h,im.width,h,0,0,700,700);return c.toDataURL('image/jpeg',.88)});
+  const h=im.height/N;const emp=[];theirs=Array.from({length:N},(_,i)=>{const c=document.createElement('canvas');c.width=c.height=700;c.getContext('2d').drawImage(im,0,i*h,im.width,h,0,0,700,700);emp[i]=blankC(c);return c.toDataURL('image/jpeg',.88)});
+  if(emp.some(Boolean)&&emp.some(v=>!v)){own=emp.map(e=>e?'B':'A');theirs=theirs.map((v,i)=>emp[i]?null:v)}else ownReset();mine=Array(N).fill(null);pendOt=[];sc=nextIdx();
   refreshStills();setImp('impOk');setPose('poseLast');setStatus('');updShut()};
 $('#fMe').onchange=async e=>{const a=padImgs(await Promise.all([...e.target.files].slice(0,N).map(readFile)));if(!a.some(Boolean))return;
-  if(mode==='second'&&!theirs.every(Boolean)){setStatus('needHalf');return}
+  if(mode==='second'&&!theirs.some(Boolean)){setStatus('needHalf');return}
   mine=a;sc=-1;refreshStills();updShut();finish()};
 /* ===== filters & timer ===== */
 const FILTERS=[
@@ -2546,7 +2574,7 @@ async function netTick(){const call=netCall;if(!call||!call.peerConnection)retur
   if(lvl!==netLvl){netLvl=lvl;try{call.peerConnection.getSenders().forEach(sn=>{if(!sn.track||sn.track.kind!=='video')return;const pr=sn.getParameters();if(!pr.encodings||!pr.encodings.length)pr.encodings=[{}];pr.encodings[0].maxBitrate=lvl===2?200000:lvl===1?600000:2500000;pr.encodings[0].scaleResolutionDownBy=lvl===2?2:lvl===1?1.4:1;sn.setParameters(pr).catch(()=>{})})}catch(e){}}}
 function closeLive(){frameAgreed=myRdy=thRdy=false;rItems=[];outMode='cam';netStop();clearTimeout(window.__rtT);apPend=null;liveOk=false;clearTimeout(window.__slow);try{$('#apM').classList.remove('show');$('#lReq').hidden=true}catch(e){}try{if(conn){conn.__bye=1;conn.close()}}catch(e){}try{peer&&peer.destroy()}catch(e){}conn=peer=null;rstream=null;role=null;vOther.srcObject=null;$('#lBox').hidden=true;setLiveMsg('');strip.dataset.my=mode==='second'?'r':wideM()?'s':'l'}
 function gotRemote(s,call){window.__rt=0;showFb(false);netStart(call);outMode='cam';setTimeout(outSync,300);rstream=s;vOther.srcObject=s;place(sc<0?0:sc);setLiveMsg('lOn',true);updateLiveUi()}
-function bindConn(c,noData){conn=c;const opened=()=>{itSig='';send({t:'hello',n:$('#n1').value.trim(),c:$('#c1').value.trim()});send({t:'filter',k:curFilter});if(role==='host'){send({t:'flip',v:flip});send({t:'th',k:theme})}send({t:'fx',v:fx});setLiveMsg(rstream?'lOn':role==='guest'&&!liveOk?'lAsk':'lConn',!!rstream)};
+function bindConn(c,noData){conn=c;const opened=()=>{itSig='';send({t:'hello',n:$('#n1').value.trim(),c:$('#c1').value.trim()});send({t:'filter',k:curFilter});if(role==='host'){send({t:'flip',v:flip});send({t:'th',k:theme});send({t:'own',v:own,f:ownFirst})}send({t:'fx',v:fx});setLiveMsg(rstream?'lOn':role==='guest'&&!liveOk?'lAsk':'lConn',!!rstream)};
   if(c.open)opened();else c.on('open',opened);
   if(!noData)c.on('data',onMsg);c.on('close',()=>{if(c.__bye)return;const wasOk=liveOk,code=liveCode;conn=null;rstream=null;netStop();if(role==='guest'){closeLive();if(wasOk&&code&&(window.__rt|0)<3){window.__rt=(window.__rt|0)+1;setLiveMsg('lRetry');updateLiveUi();updShut();clearTimeout(window.__rtT);window.__rtT=setTimeout(()=>{if(!role)liveStart('guest',code)},2500+1500*window.__rt);return}setLiveMsg('lLost',false,true);showFb(true)}else setLiveMsg('lLost');updateLiveUi();updShut()});c.on('error',()=>setLiveMsg('lErr'))}
 function onMsg(m){if(!m||typeof m!=='object')return;
@@ -2560,6 +2588,7 @@ function onMsg(m){if(!m||typeof m!=='object')return;
   else if(m.t==='rdy'&&THEMES[m.k]){thRdy=!!m.v;thK=m.k;
     const chk=()=>{if(fCur!==m.k)fFollow(m.k);updPick();if(thRdy&&myRdy&&fCur===m.k)agreeGo()};
     if(!thRdy)updPick();else if(fsOn&&fsStep===1)chk();else if(mode==='live'&&stream&&!fsOn&&!busy){openFs(1);setTimeout(chk,700)}}
+  else if(m.t==='own'&&Array.isArray(m.v)){own=m.v.slice(0,N).map(v=>v==='B'?'B':'A');while(own.length<N)own.push('A');if(m.f)ownFirst=m.f==='B'?'B':'A';if(!busy){const n=nextIdx();if(sc<0||!mine[sc]&&!theirs[sc])sc=n}refreshStills();updShut();try{syncFv()}catch(e){}}
   else if(m.t==='back'){if(fsOn&&fsStep===2&&!busy)fBack(true)}
   else if(m.t==='it'){rItems=Array.isArray(m.v)?m.v.slice(0,24).filter(a=>Array.isArray(a)&&typeof a[0]==='string'&&itemDraw(a[0])).map(a=>({k:a[0],x:+a[1]||0,y:+a[2]||0,r:+a[3]||0,s:Math.max(.3,Math.min(3,+a[4]||1))})):[]}
   else if(m.t==='flip'){if(!busy)setFlip(m.v,true);else setTimeout(()=>setFlip(m.v,true),1500)}
@@ -2567,7 +2596,7 @@ function onMsg(m){if(!m||typeof m!=='object')return;
   else if(m.t==='shot'&&m.i>=0&&m.i<N){(async()=>{if(busy){if(role==='host')return;abortTok&&(abortTok.c=true);for(let w=0;w<30&&busy;w++)await sleep(100)}
       if(busy)return;const sec=[0,3,5,10].includes(m.timer)?m.timer:3;if(!fsOn&&stream)openFs(2);await takeShot(m.i,sec)})()}
   else if(m.t==='cancel'){if(abortTok)abortTok.c=true}
-  else if(m.t==='photo'&&typeof m.d==='string'&&m.i>=0&&m.i<N){theirs[m.i]=m.d;clipOt[m.i]=mode==='live'?bufOt.slice():null;refreshStills();updShut();if(mine.every(Boolean)&&theirs.every(Boolean))setStatus('doneOk',true)}}
+  else if(m.t==='photo'&&typeof m.d==='string'&&m.i>=0&&m.i<N){theirs[m.i]=m.d;pendOt[m.i]=0;clipOt[m.i]=mode==='live'?bufOt.slice():null;refreshStills();updShut();if(allDone())setStatus('doneOk',true)}}
 let apPend=null,liveOk=false,liveCode='';
 function drawQr(txt){const cv=$('#lQr');if(!cv)return;try{const q=new QRLIB.QRCode(-1,QRLIB.L.M);q.addData(txt);q.make();const n=q.getModuleCount(),m=2,sz=cv.width,k=sz/(n+m*2),x=cv.getContext('2d');
   x.fillStyle='#fff';x.fillRect(0,0,sz,sz);x.fillStyle='#181714';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))x.fillRect(Math.floor((c+m)*k),Math.floor((r+m)*k),Math.ceil(k),Math.ceil(k))}catch(e){cv.parentNode.hidden=true}}
@@ -2668,7 +2697,8 @@ async function draw(cv,S,O){S=S||1;O=O||{};
 
   if(T.fr){const F=T.fr,FI=await frImg(F),gr=adj.g?noise():null,gp=0;x.setTransform(S,0,0,S,0,0);x.clearRect(0,0,W,H);if(!O.empty){x.fillStyle=T.bg;x.fillRect(0,0,W,H)}
     const ord=F.slots.map((_,i)=>i).sort((a,b)=>(F.slots[a][4]||0)-(F.slots[b][4]||0));
-    for(const r of ord){const[X,Y,Wd,Hh]=F.slots[r],half=(Wd-gp)/2,slots=(wideM()||O.empty||!B[r])?[[X,Wd,A[r],As[r]]]:[[X,half,A[r],As[r]],[X+half+gp,half,B[r],Bs[r]]];
+    const ag=asgOn()&&!O.demo&&!O.empty&&!O.th,AP=myL()==='A'?mine:theirs,BP=myL()==='A'?theirs:mine,SS=ag?own.map((o,r)=>o==='A'?AP[r]:BP[r]):[],SI=ag?await Promise.all(SS.map(loadImg)):[];
+    for(const r of ord){const[X,Y,Wd,Hh]=F.slots[r],half=(Wd-gp)/2,slots=ag?[[X,Wd,SI[r],SS[r]]]:(wideM()||O.empty||!B[r])?[[X,Wd,A[r],As[r]]]:[[X,half,A[r],As[r]],[X+half+gp,half,B[r],Bs[r]]];
       for(const[sx,w,img,src]of slots){x.save();x.beginPath();x.rect(sx,Y,w,Hh);if(!O.empty){x.fillStyle=T.slot;x.fill()}else{x.fillStyle=chk(x);x.fill()}x.clip();if(img){cover(x,proc(img,src),sx,Y,w,Hh);if(gr){x.globalAlpha=adj.g/100*.32;x.globalCompositeOperation='overlay';x.fillStyle=x.createPattern(gr,'repeat');x.fillRect(sx,Y,w,Hh);x.globalCompositeOperation='source-over';x.globalAlpha=1}}x.restore()}}
     if(FI)x.drawImage(FI,0,0,W,H);
     if(false)F.slots.forEach(([X,Y,Wd,Hh])=>{const hx=X+Wd/2,hy=Y+Hh/2;x.fillStyle='#FBF6EC';x.beginPath();x.arc(hx,hy,20,0,Math.PI*2);x.fill();x.fillStyle='#D2564C';x.beginPath();x.moveTo(hx,hy+9);x.bezierCurveTo(hx-20,hy-5,hx-9,hy-18,hx,hy-7);x.bezierCurveTo(hx+9,hy-18,hx+20,hy-5,hx,hy+9);x.fill()});
@@ -2806,13 +2836,14 @@ function fvLive(ts){requestAnimationFrame(fvLive);if(ts-fvLt<60)return;fvLt=ts;
     const fm=cssOf(FILTERS.find(f=>f.k===curFilter)||FILTERS[0]),fo=rFilterCss||'none';
     const ord=F.slots.map((_,i)=>i).sort((a,b)=>(F.slots[a][4]||0)-(F.slots[b][4]||0));
     for(const r of ord){const[X,Y,Wd,Hh]=F.slots[r],sx=X*k,sy=Y*k,sw=Wd*k,sh=Hh*k;
-      if(okOt){const h=sw/2,lm=myHalf()==='hl';covV(x,vMe,lm?sx:sx+h,sy,h,sh,m,fm);covV(x,vOther,lm?sx+h:sx,sy,h,sh,m,fo)}
+      if(okOt&&asgOn()){const me=isMineS(r);covV(x,me?vMe:vOther,sx,sy,sw,sh,m,me?fm:fo)}
+      else if(okOt){const h=sw/2,lm=myHalf()==='hl';covV(x,vMe,lm?sx:sx+h,sy,h,sh,m,fm);covV(x,vOther,lm?sx+h:sx,sy,h,sh,m,fo)}
       else if(okMe)covV(x,vMe,sx,sy,sw,sh,m,fm)}
     try{x.filter='none'}catch(e){}if(F._im)x.drawImage(F._im,0,0,W,H)}catch(e){}}
 requestAnimationFrame(fvLive);
 
 function openFs(step){if(busy&&!fsOn)return;if(mode==='live'&&!frameAgreed&&step===2&&!mine.some(Boolean))step=1;if(step===1){myRdy=false;thRdy=false}
-  if(mode==='second'&&!theirs.every(Boolean)){setStatus('needHalf');$('#impBox').scrollIntoView({block:'center',behavior:'smooth'});return}
+  if(mode==='second'&&!theirs.some(Boolean)){setStatus('needHalf');$('#impBox').scrollIntoView({block:'center',behavior:'smooth'});return}
   if(mode==='live'&&!(conn&&conn.open&&rstream)){setStatus('lNeed');$('#livePanel').scrollIntoView({block:'center',behavior:'smooth'});return}
   if(sndOn)ac();
   if(!fsOn){fsOn=true;document.body.classList.add('fs');$('#fsb').classList.add('on');$('#result').classList.remove('show');
@@ -2824,7 +2855,7 @@ function openFs(step){if(busy&&!fsOn)return;if(mode==='live'&&!frameAgreed&&step
 async function goCam(){fsStep=2;$('#fS1').hidden=true;$('#fS2').hidden=false;renderFFlt();fMsg('');
   if(!stream){$('#fLbl').textContent='…';if(!await camOn()){closeFs();$('#booth').scrollIntoView({behavior:'smooth'});return}}
   if(!fsOn)return;
-  if(mine.every(Boolean)&&sc<0)place(-1);else{const i=sc<0?Math.max(0,nextIdx()):sc;place(i);setPose(()=>t('poseN')(i+1,N,t('poses')[i]))}
+  if(nextIdx()<0&&sc<0)place(-1);else{const i=sc<0?Math.max(0,nextIdx()):sc;place(i);setPose(()=>t('poseN')(i+1,nS(),t('poses')[i]))}
   startFx();startBlur();buildPal();updShut();setTimeout(()=>{try{$('#fShot').focus({preventScroll:true})}catch(e){}},60)}
 function fPopShot(i,src){try{const v=$('#fView').getBoundingClientRect();if(!v.width)return;const asp=(mode==='both'?2.05:1),w=Math.min(v.width*.6,320),h=w/asp+20+34,el=document.createElement('div');el.className='fPop';el.innerHTML=`<img src="${src}" alt=""><i>TUNIA · ${i+1}/${N}</i>`;
   el.style.width=w+'px';const L=v.left+v.width/2-w/2,T=v.top+v.height/2-h/2;el.style.left=L+'px';el.style.top=T+'px';$('#fsb').appendChild(el);
@@ -2841,7 +2872,7 @@ $('#fFr').onclick=()=>{if(busy)return;fBack()};
 $('#fShot').onclick=()=>{if(busy){cancelShot();return}onShutter()};
 $('#fTm').onclick=()=>{if(busy)return;const L=[0,3,5,10];setTimer(L[(L.indexOf(tsec)+1)%L.length])};
 $('#fSnd').onclick=()=>{sndOn=!sndOn;store.set('tunia-snd',sndOn?1:0);renderSnd()};
-$('#fStrip').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy||!stream)return;const j=+b.dataset.i;place(j);setPose(()=>t('poseN')(j+1,N,t('poses')[j]));fMsg('');updShut()});
+$('#fStrip').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy||!stream)return;const j=+b.dataset.i;if(ownTap(j))return;place(j);setPose(()=>t('poseN')(j+1,nS(),t('poses')[j]));fMsg('');updShut()});
 function renderFFlt(){const f=$('#fFlt');if(!f)return;f.innerHTML=FILTERS.map(x=>`<button type="button" data-k="${x.k}" aria-pressed="${x.k===curFilter}">${esc(t('fl_'+x.k))}</button>`).join('');renderFxUi();renderBlB()}
 /* ---------- hiệu ứng + nhãn dán trên camera ---------- */
 var rfx={};
@@ -2972,9 +3003,10 @@ $('#fBlB').addEventListener('click',e=>{const b=e.target.closest('button');if(b&
 $('#fBl').onclick=()=>{if(!busy)setBlur(blurLvl?0:blurLast)};
 $('#fFlip').onclick=()=>{setFlip(!flip)};$('#sFlip').onclick=()=>{if(!busy)setFlip(!flip)};
 
+$('#fOwn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy)return;ownReset(b.dataset.f);ownSend();const n=nextIdx();sc=n;if(stream)place(n);updShut();try{syncFv()}catch(e){}});
 let fsSig='',fsBusy=false,fsAgain=false;
 async function fsDraw(){if(fsBusy){fsAgain=true;return}fsBusy=true;try{const cv=$('#fStrip canvas.frc');if(cv){const{W}=geo(),tmp=document.createElement('canvas');await draw(tmp,Math.min(1,340/W));if(cv.isConnected){cv.width=tmp.width;cv.height=tmp.height;cv.getContext('2d').drawImage(tmp,0,0)}}}catch(e){}fsBusy=false;if(fsAgain){fsAgain=false;fsDraw()}}
-function renderFs(){if(!fsOn||fsStep!==2)return;const wide=mode==='both',full=wideM(),duo=mode==='live'&&!!rstream,fv=$('#fView'),done=sc<0&&mine.every(Boolean);
+function renderFs(){if(!fsOn||fsStep!==2)return;const wide=mode==='both',full=wideM(),duo=mode==='live'&&!!rstream,fv=$('#fView'),done=sc<0&&nextIdx()<0;
   fv.classList.toggle('wide',wide);fv.classList.toggle('duo',duo);fv.classList.toggle('r',myHalf()==='hr');
   const fs=$('#fStrip');fs.classList.toggle('wide',wide);if(fs.children.length!==N)fs.innerHTML=Array.from({length:N},(_,j)=>`<button type="button" data-i="${j}" aria-label="${j+1}"><b>${j+1}</b><img alt="" hidden></button>`).join('');
   const dp=(mode==='live'||mode==='second')&&theirs.some(Boolean),rr=myHalf()==='hr';fs.classList.toggle('duo',dp);
@@ -2982,13 +3014,14 @@ function renderFs(){if(!fsOn||fsStep!==2)return;const wide=mode==='both',full=wi
     const two=dp&&!!theirs[j]&&!!mine[j];if(two){if(o.getAttribute('src')!==theirs[j])o.src=theirs[j];o.hidden=false}else{o.hidden=true;o.removeAttribute('src')}b.classList.toggle('two',two);b.classList.toggle('r',rr);
     if(mine[j]){if(im.getAttribute('src')!==mine[j]){im.src=mine[j];b.classList.remove('pp');void b.offsetWidth;b.classList.add('pp')}im.hidden=false}else{im.hidden=true;im.removeAttribute('src');b.classList.remove('pp')}b.classList.toggle('cur',j===sc)});
   {const T=THEMES[theme],frm=!!(T&&T.fr);fs.classList.toggle('frm',frm);const bs=[...fs.querySelectorAll('button')];let cv=fs.querySelector('canvas.frc');
-   if(frm){const F=T.fr,{W,H}=geo();bs.forEach((b,j)=>{const q=F.slots[j];if(!q){b.hidden=true;return}b.hidden=false;b.style.left=q[0]/W*100+'%';b.style.top=q[1]/H*100+'%';b.style.width=q[2]/W*100+'%';b.style.height=q[3]/H*100+'%';b.classList.toggle('has',!!mine[j])});
+   if(frm){const F=T.fr,{W,H}=geo();bs.forEach((b,j)=>{const q=F.slots[j];if(!q){b.hidden=true;return}b.hidden=false;b.style.left=q[0]/W*100+'%';b.style.top=q[1]/H*100+'%';b.style.width=q[2]/W*100+'%';b.style.height=q[3]/H*100+'%';const hv=asgOn()?!!(isMineS(j)?mine[j]:theirs[j]):!!mine[j];b.classList.toggle('has',hv);b.classList.toggle('me',asgOn()&&isMineS(j));b.hidden=j>=nS();const bb=b.querySelector('b'),lab=(j+1)+(asgOn()?'<small>'+esc(ownName(j))+'</small>':'');if(bb.innerHTML!==lab)bb.innerHTML=lab});
      if(!cv){cv=document.createElement('canvas');cv.className='frc';fs.appendChild(cv)}cv.style.aspectRatio=W+'/'+H;
-     const k=v=>v?v.length+v.slice(-10):0,sig=[theme,mode,isGuest(),curFilter,stks.map(z=>z.k+z.x.toFixed(2)+z.y.toFixed(2)+z.s.toFixed(2)).join(),...mine.map(k),...theirs.map(k)].join('|');if(sig!==fsSig){fsSig=sig;fsDraw()}}
+     const k=v=>v?v.length+v.slice(-10):0,sig=[theme,mode,isGuest(),own.join(''),curFilter,stks.map(z=>z.k+z.x.toFixed(2)+z.y.toFixed(2)+z.s.toFixed(2)).join(),...mine.map(k),...theirs.map(k)].join('|');if(sig!==fsSig){fsSig=sig;fsDraw()}}
    else{bs.forEach(b=>{b.hidden=false;b.style.cssText='';b.classList.remove('has')});if(cv){cv.remove();fsSig=''}}
-   const sf=$('#fSafe');let sv=false;if(sf){if(frm&&sc>=0&&!done){const q=T.fr.slots[sc];if(q){const cw=full?q[2]:q[2]/2,ac=cw/q[3],ap=wide?2.05:1;let fw=1,fh=1;if(ac<ap)fw=ac/ap;else fh=ap/ac;fw*=.94;fh*=.94;sv=true;const i=sf.firstChild;i.style.width=(fw*100).toFixed(1)+'%';i.style.height=(fh*100).toFixed(1)+'%';i.dataset.l=t('safeL')}}
-     sf.hidden=!sv;sf.classList.toggle('duo',duo);sf.classList.toggle('r',myHalf()==='hr')}}
-  $('#fLbl').textContent=done?t('fsDone'):t('fsPhoto')((sc<0?0:sc)+1,N);
+   const sf=$('#fSafe');let sv=false;if(sf){if(frm&&sc>=0&&!done){const q=T.fr.slots[sc];if(q){const cw=(full||asgOn())?q[2]:q[2]/2,ac=cw/q[3],ap=wide?2.05:1;let fw=1,fh=1;if(ac<ap)fw=ac/ap;else fh=ap/ac;fw*=.94;fh*=.94;sv=true;const i=sf.firstChild;i.style.width=(fw*100).toFixed(1)+'%';i.style.height=(fh*100).toFixed(1)+'%';i.dataset.l=need(sc)==='ot'?t('turnOf')(ownName(sc)):t('safeL')}}
+     const oh=need(sc)==='ot'?(myHalf()==='hr'?'hl':'hr'):myHalf();sf.hidden=!sv;sf.classList.toggle('duo',duo);sf.classList.toggle('r',oh==='hr')}}
+  {const fo=$('#fOwn'),sh=asgOn()&&mode!=='second'&&!mine.some(Boolean)&&!theirs.some(Boolean)&&!busy;fo.hidden=!sh;if(sh){const me=$('#n1').value.trim()||t('you'),ot=$('#n2').value.trim()||t('them');fo.querySelectorAll('button').forEach(b=>{b.textContent=b.dataset.f===myL()?me:ot;b.setAttribute('aria-pressed',b.dataset.f===ownFirst)})}}
+  $('#fLbl').textContent=done?t('fsDone'):t('fsPhoto')((sc<0?0:sc)+1,nS())+(asgOn()&&sc>=0?' · '+ownName(sc):'');
   const th=$('#fTh'),showTh=mode==='second'&&!done&&sc>=0&&!!theirs[sc];th.hidden=!showTh;if(showTh&&th.querySelector('img').getAttribute('src')!==theirs[sc])th.querySelector('img').src=theirs[sc];
   $('#fDone').hidden=!done;if(done){const key=mine.join('').length+'|'+theirs.filter(Boolean).length+'|'+theme+'|'+layout;if(key!==fDoneKey){fDoneKey=key;draw($('#fDoneC'),.5)}}else fDoneKey='';
   const b=$('#fShot');b.classList.toggle('print',done&&!busy);b.classList.toggle('bx',busy&&!!abortTok);b.textContent=busy&&abortTok?'✕':done?t('fsPrint'):'';b.disabled=busy&&!abortTok;
@@ -3044,12 +3077,12 @@ async function makeVideo(){const b=$('#vid'),msg=$('#vMsg');if(!VMIME){msg.textC
     const k=Math.min(900/W,1440/H),SW=Math.round(W*k),SH=Math.round(H*k),SX=(1080-SW)/2,MT=Math.round(Math.max(150,(1920-180-SH-120)/2)),SY=MT+180,ease=p=>1-Math.pow(1-p,2.4);
     const sec=mode==='second'||isGuest(),Lc=sec?(mode==='live'?clipOt:[]):clipMe,Rc=mode==='live'?(sec?clipMe:clipOt):[];
     const dec=async a=>Promise.all((a||[]).map(async cl=>cl&&cl.length?Promise.all(cl.map(b=>createImageBitmap(b).catch(()=>null))).then(f=>f.filter(Boolean)):null));
-    const LF=await dec(Lc),RF=await dec(Rc),hasClip=[...LF,...RF].some(f=>f&&f.length>2),CL0=1900,CLD=Math.round(CLIP_N*1000/CLIP_FPS),D=hasClip?CL0+CLD+1700:5600,GG=geo(),rects=GG.rects,gp=GG.fr?8:16,rad=GG.fr?GG.fr.r:8;
+    const LF=await dec(Lc),RF=await dec(Rc),MF=await dec(clipMe),OF=await dec(mode==='live'?clipOt:[]),hasClip=[...LF,...RF,...MF,...OF].some(f=>f&&f.length>2),CL0=1900,CLD=Math.round(CLIP_N*1000/CLIP_FPS),D=hasClip?CL0+CLD+1700:5600,GG=geo(),rects=GG.rects,gp=GG.fr?8:16,rad=GG.fr?GG.fr.r:8;
     const clipAt=(fr,ms)=>{if(!fr||!fr.length)return null;const q=Math.max(0,ms-CL0),i=Math.min(fr.length-1,Math.floor(q*CLIP_FPS/1000)-(CLIP_N-fr.length));return fr[Math.max(0,i)]};
     const drawClips=ms=>{if(!hasClip)return;const fade=Math.max(0,Math.min(1,(ms-(CL0+CLD+300))/700));if(fade>=1)return;x.save();x.translate(-SW/2,-SH/2);x.scale(SW/W,SH/H);x.globalAlpha=1-fade;
-      for(let r=0;r<rects.length;r++){const[X,Y,Wd,Hh]=rects[r],half=(Wd-gp)/2,cells=wideM()?[[X,Wd,LF[r]]]:[[X,half,LF[r]],[X+half+gp,half,RF[r]]];
+      for(let r=0;r<rects.length;r++){const[X,Y,Wd,Hh]=rects[r],half=(Wd-gp)/2,cells=asgOn()?[[X,Wd,isMineS(r)?MF[r]:OF[r]]]:wideM()?[[X,Wd,LF[r]]]:[[X,half,LF[r]],[X+half+gp,half,RF[r]]];
         for(const[sx,w,fr]of cells){const f=clipAt(fr,ms);if(!f)continue;x.save();rr(x,sx,Y,w,Hh,rad);x.clip();cover(x,f,sx,Y,w,Hh);x.restore()}
-        if(!wideM()){const hx=X+Wd/2,hy=Y+Hh/2,T=THEMES[theme];x.fillStyle=(T.pat||GG.fr)?'#FBF6EC':T.bg;x.beginPath();x.arc(hx,hy,20,0,7);x.fill();x.fillStyle='#D2564C';x.beginPath();x.moveTo(hx,hy+9);x.bezierCurveTo(hx-20,hy-5,hx-9,hy-18,hx,hy-7);x.bezierCurveTo(hx+9,hy-18,hx+20,hy-5,hx,hy+9);x.fill()}}
+        if(!wideM()&&!asgOn()){const hx=X+Wd/2,hy=Y+Hh/2,T=THEMES[theme];x.fillStyle=(T.pat||GG.fr)?'#FBF6EC':T.bg;x.beginPath();x.arc(hx,hy,20,0,7);x.fill();x.fillStyle='#D2564C';x.beginPath();x.moveTo(hx,hy+9);x.bezierCurveTo(hx-20,hy-5,hx-9,hy-18,hx,hy-7);x.bezierCurveTo(hx+9,hy-18,hx+20,hy-5,hx,hy+9);x.fill()}}
       x.globalAlpha=1;stks.forEach(st=>{x.save();x.translate(st.x*W,st.y*H);x.rotate(st.r);x.scale(st.s,st.s);STK[st.k](x);x.restore()});
       x.restore()}
     const frame=ms=>{x.fillStyle='#EFEBE4';x.fillRect(0,0,1080,1920);
@@ -3097,12 +3130,12 @@ let toastT=0;function nudge(){let seen=false;try{seen=sessionStorage.getItem('tu
   setTimeout(()=>{$('#toastT').textContent=t('nudge');$('#toastGo').textContent=t('nudgeGo');$('#toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('#toast').classList.remove('on'),9000)},1200)}
 $('#toastX').onclick=()=>$('#toast').classList.remove('on');
 $('#toastGo').onclick=()=>{$('#toast').classList.remove('on');closeM();$('#toPrint').click()};
-$('#sendHalf').onclick=async()=>{const c=document.createElement('canvas');c.width=700;c.height=700*N;const x=c.getContext('2d');
+$('#sendHalf').onclick=async()=>{const c=document.createElement('canvas');c.width=700;c.height=700*N;const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,700,700*N);
   (await Promise.all(mine.map(loadImg))).forEach((im,i)=>im&&cover(x,im,0,i*700,700,700));
   const url=c.toDataURL('image/jpeg',.9),blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.9)),f=new File([blob],'TUNIA-nua-cua-ban.jpg',{type:'image/jpeg'});
   try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'TUNIA Christmas',text:t('shareText')+location.href.split('#')[0]});return}}catch(e){if(e&&e.name==='AbortError')return}
   dl(url,'TUNIA-nua-cua-ban.jpg');showSave(url);setStatus('halfMade',true)};
-const again=()=>{if(busy)return;fDoneKey='';$('#result').classList.remove('show');mine=Array(N).fill(null);clipMe=Array(N).fill(null);clipOt=Array(N).fill(null);if(mode!=='second')theirs=Array(N).fill(null);clearStills();sc=0;if(stream)place(0);else refreshStills();setPose('poseAgain');updShut();if(stream)openFs(2);else $('#booth').scrollIntoView({behavior:'smooth'})};
+const again=()=>{if(busy)return;fDoneKey='';$('#result').classList.remove('show');mine=Array(N).fill(null);pendOt=[];clipMe=Array(N).fill(null);clipOt=Array(N).fill(null);if(mode!=='second')theirs=Array(N).fill(null);clearStills();sc=0;if(stream)place(0);else refreshStills();setPose('poseAgain');updShut();if(stream)openFs(2);else $('#booth').scrollIntoView({behavior:'smooth'})};
 $('#again').onclick=again;$('#again2').onclick=again;
 let attached=null;
 function renderAttach(){const a=$('#attach');if(!attached){a.textContent=t('noAttach');return}a.innerHTML='';const im=new Image();im.src=attached;im.alt='';const sp=document.createElement('span');sp.textContent=t('attached');a.append(im,sp)}
