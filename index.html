@@ -78,7 +78,7 @@ html[lang=vi] .bTxt h1{line-height:1.04}
 .lrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .lor{font-size:13px;color:var(--mute)}
 .panel input#lCode{width:118px;text-transform:uppercase;letter-spacing:.18em;text-align:center;font:600 16px var(--body);border:1.5px solid var(--ink);border-radius:999px;padding:9px 12px;background:#fff;min-height:46px}
-.lfb{margin-top:8px;font-size:13px;color:var(--mute)}.lfb .btn{margin-top:6px}#lNet{font-size:12px}#lNet.good{color:#2F6B2A}#lNet.mid{color:#B7791F}#lNet.bad{color:#C8312A}#livePanel #lNet.good{color:#9BE39A}#livePanel #lNet.mid{color:#F3C969}#livePanel #lNet.bad{color:#FF9C8C}.lpv{display:flex;gap:6px;align-items:center;margin:10px 0 2px;font-size:13px;color:var(--mute);flex-wrap:wrap}.lpv .seg{border:1px solid var(--line,#d8c9a8);background:transparent;color:inherit;border-radius:999px;padding:7px 14px;font:inherit;font-weight:600;cursor:pointer;min-height:36px}.lpv .seg.on{background:var(--gold,#C9A24B);color:#1d1408;border-color:transparent}#livePanel .lpv .seg{border-color:rgba(255,255,255,.3)}#lPvH{margin:2px 0 8px}.lbox{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px;color:var(--mute)}
+.prv{margin-top:8px;gap:10px;flex-wrap:wrap;align-items:center}.prv .btn{padding:6px 12px;font-size:12px;min-height:32px}.lfb{margin-top:8px;font-size:13px;color:var(--mute)}.lfb .btn{margin-top:6px}#lNet{font-size:12px}#lNet.good{color:#2F6B2A}#lNet.mid{color:#B7791F}#lNet.bad{color:#C8312A}#livePanel #lNet.good{color:#9BE39A}#livePanel #lNet.mid{color:#F3C969}#livePanel #lNet.bad{color:#FF9C8C}.lpv{display:flex;gap:6px;align-items:center;margin:10px 0 2px;font-size:13px;color:var(--mute);flex-wrap:wrap}.lpv .seg{border:1px solid var(--line,#d8c9a8);background:transparent;color:inherit;border-radius:999px;padding:7px 14px;font:inherit;font-weight:600;cursor:pointer;min-height:36px}.lpv .seg.on{background:var(--gold,#C9A24B);color:#1d1408;border-color:transparent}#livePanel .lpv .seg{border-color:rgba(255,255,255,.3)}#lPvH{margin:2px 0 8px}.lbox{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px;color:var(--mute)}
 .lqr{flex:1 1 100%;display:flex;align-items:center;gap:14px}.lqr canvas{width:116px;height:116px;background:#fff;border-radius:10px;padding:6px;box-sizing:content-box;image-rendering:pixelated}.lqr small{font-size:13px;max-width:180px}
 .lReq{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:10px 0;padding:12px 14px;border-radius:14px;background:#FFF3D6;color:#3A1D16;border:2px solid #C9A25B;animation:lrp 1.2s ease-in-out infinite}.lReq b{font:700 15px var(--body)}.lReq .btn{padding:9px 16px}
 @keyframes lrp{50%{box-shadow:0 0 0 6px rgba(201,162,91,.35)}}
@@ -878,7 +878,8 @@ footer.pc .fwrap b{color:var(--gold3)}footer.pc .fine{border-color:var(--line);c
     <div><b data-t="fOpen"></b><span id="vOpen"></span></div>
     <div><b data-t="fContact"></b><span id="vContact"></span><div class="fsoc" id="footSoc"></div></div>
   </div>
-  <div class="fine"><span>© 2026 TUNIA Film &amp; Frame · Sài Gòn · <i id="bld">v28</i></span><span data-t="fine"></span></div>
+  <div class="fine"><span>© 2026 TUNIA Film &amp; Frame · Sài Gòn · <i id="bld">v29</i></span><span data-t="fine"></span></div>
+  <div class="fine prv"><span data-t="prvT"></span><button type="button" class="btn" id="wipeB" data-t="prvB"></button></div>
 </div></footer>
 
 <div id="apM" role="alertdialog" aria-modal="true" aria-labelledby="apH"><div class="bx"><div class="apI">🔔</div><h3 id="apH"></h3><p data-t="apP"></p><div class="apB"><button type="button" class="sec" id="apNo" data-t="apNo"></button><button type="button" id="apYes" data-t="apYes"></button></div></div></div>
@@ -2195,7 +2196,7 @@ const I={vi:{
  bKick:'Phòng chụp Giáng Sinh',bH:'4 kiểu dáng. 1 dải ảnh. <em>0 khoảng cách.</em>',bLead:'Chọn cách chụp, mở camera rồi bấm nút chụp tròn cho từng tấm. Chưa ưng thì chạm vào ảnh để chụp lại.',
  m1:'Mình chụp trước',m1s:'Chụp nửa trái, gửi đi',m2:'Ghép với ảnh nhận được',m2s:'Tải ảnh lên, chụp nửa phải',m3:'Chụp chung',m3s:'Hai người, một điện thoại',m4:'Chụp từ xa, cùng lúc',m4s:'Hai máy, cùng thấy nhau',
  lMake:'Tạo phòng',lOr:'hoặc vào phòng',pCode:'MÃ PHÒNG',lJoin:'Vào phòng',lShare:'Mã phòng',lCopy:'Gửi link cho người ấy',lCopied:'Đã sao chép link. Dán gửi cho người ấy nhé.',
- lConn:'Đang kết nối…',lAsk:'Đã gửi yêu cầu. Đang chờ chủ phòng cho phép vào…',lSlow:'Chủ phòng chưa phản hồi. Nhờ họ mở lại tab web để thấy nút Cho vào, hoặc bấm Vào phòng lần nữa.',lStale:'Yêu cầu đó đã mất kết nối. Nhờ người ấy bấm Vào phòng lại.',lAsking:'Có người xin vào phòng, bấm Cho vào để bắt đầu.',lDenied:'Chủ phòng đã từ chối. Kiểm tra lại mã hoặc nhắn người ấy nhé.',lFull:'Phòng này đã đủ 2 người hoặc chủ phòng đang duyệt người khác.',apH:n=>`${n} muốn vào phòng của bạn`,apSome:'Một người',apP:'Chỉ cho vào nếu bạn biết người này. Sau khi cho vào, hai bạn sẽ thấy nhau qua camera.',apYes:'Cho vào',apNo:'Từ chối',lQr:'Quét mã QR để vào phòng',lFbT:'Vẫn chưa nối được? Mỗi người chụp riêng, rồi ghép hai nửa vào một khung.',lFbB:'Chuyển sang Ghép nửa',lRetry:'Mạng chập chờn, đang tự nối lại…',nGood:'Đường truyền tốt',nMid:'Đường truyền trung bình, hình có thể hơi mờ',nBad:'Mạng yếu, đã tự giảm chất lượng hình',nDirect:'trực tiếp',nRelay:'qua máy chủ trung gian',lPvL:'Kiểu phòng:',lPub:'Công khai',lPri:'Riêng tư',lPubH:'Công khai: ai có mã hoặc link bấm là vào luôn. Phòng chỉ chứa 2 người nên người thứ ba sẽ bị báo phòng đã đủ.',lPriH:'Riêng tư: mỗi người xin vào đều phải được bạn bấm Cho vào.',lWait:'Phòng đã mở. Gửi mã hoặc link cho người ấy, chờ họ vào nhé.',lOn:'Đã kết nối. Hai bạn đang thấy nhau. Ai cũng bấm được nút chụp, cả hai máy cùng đếm ngược.',lLost:'Mất kết nối với người ấy. Tạo hoặc vào lại phòng nhé.',
+ lConn:'Đang kết nối…',lAsk:'Đã gửi yêu cầu. Đang chờ chủ phòng cho phép vào…',lSlow:'Chủ phòng chưa phản hồi. Nhờ họ mở lại tab web để thấy nút Cho vào, hoặc bấm Vào phòng lần nữa.',lStale:'Yêu cầu đó đã mất kết nối. Nhờ người ấy bấm Vào phòng lại.',lAsking:'Có người xin vào phòng, bấm Cho vào để bắt đầu.',lDenied:'Chủ phòng đã từ chối. Kiểm tra lại mã hoặc nhắn người ấy nhé.',lFull:'Phòng này đã đủ 2 người hoặc chủ phòng đang duyệt người khác.',apH:n=>`${n} muốn vào phòng của bạn`,apSome:'Một người',apP:'Chỉ cho vào nếu bạn biết người này. Sau khi cho vào, hai bạn sẽ thấy nhau qua camera.',apYes:'Cho vào',apNo:'Từ chối',lQr:'Quét mã QR để vào phòng',prvT:'TUNIA không lưu ảnh, video hay tên của bạn. Mọi thứ chỉ nằm trên máy bạn và mất khi bạn tải lại hoặc tắt trang. Chụp từ xa đi thẳng giữa hai máy, không qua kho lưu trữ nào.',prvB:'Xoá sạch dữ liệu của tôi',lFbT:'Vẫn chưa nối được? Mỗi người chụp riêng, rồi ghép hai nửa vào một khung.',lFbB:'Chuyển sang Ghép nửa',lRetry:'Mạng chập chờn, đang tự nối lại…',nGood:'Đường truyền tốt',nMid:'Đường truyền trung bình, hình có thể hơi mờ',nBad:'Mạng yếu, đã tự giảm chất lượng hình',nDirect:'trực tiếp',nRelay:'qua máy chủ trung gian',lPvL:'Kiểu phòng:',lPub:'Công khai',lPri:'Riêng tư',lPubH:'Công khai: ai có mã hoặc link bấm là vào luôn. Phòng chỉ chứa 2 người nên người thứ ba sẽ bị báo phòng đã đủ.',lPriH:'Riêng tư: mỗi người xin vào đều phải được bạn bấm Cho vào.',lWait:'Phòng đã mở. Gửi mã hoặc link cho người ấy, chờ họ vào nhé.',lOn:'Đã kết nối. Hai bạn đang thấy nhau. Ai cũng bấm được nút chụp, cả hai máy cùng đếm ngược.',lLost:'Mất kết nối với người ấy. Tạo hoặc vào lại phòng nhé.',
  lNoRoom:'Không có phòng nào với mã này. Nhờ người ấy bấm Tạo phòng trước, rồi nhập đúng mã nhé.',shNoRoom:'Chưa vào phòng',lErr:'Chưa kết nối được. Thử đổi mạng (Wi-Fi hoặc 4G) rồi tạo phòng mới.',lNoLib:'Không tải được phần kết nối. Kiểm tra mạng rồi thử lại.',
  lNeed:'Tạo phòng hoặc vào phòng, chờ người ấy kết nối rồi bấm nút chụp.',lHostOnly:'Người tạo phòng sẽ bấm Bắt đầu. Bạn chỉ cần chuẩn bị tạo dáng.',lJoinHint:'Bạn được mời vào phòng chụp. Bấm Vào phòng để bắt đầu.',
  poseLive:'Tạo phòng hoặc nhập mã để chụp cùng lúc.',oTimer:'Hẹn giờ',oFilter:'Chọn style',
@@ -2246,7 +2247,7 @@ const I={vi:{
  bKick:'The Christmas booth',bH:'4 poses. 1 strip. <em>0 distance.</em>',bLead:'Pick a mode, open the camera, then press the round shutter for each shot. Not happy? Tap a photo to retake it.',
  m1:'I go first',m1s:'Shoot the left half, send it',m2:'Finish a strip',m2s:'Upload theirs, shoot the right',m3:'Together',m3s:'Two people, one phone',m4:'Far apart, live',m4s:'Two phones, see each other',
  lMake:'Create a room',lOr:'or join a room',pCode:'ROOM CODE',lJoin:'Join',lShare:'Room code',lCopy:'Send them the link',lCopied:'Link copied. Paste it to them.',
- lConn:'Connecting…',lAsk:'Request sent. Waiting for the host to let you in…',lSlow:'The host has not replied yet. Ask them to open the web tab to see the Let in button, or tap Join again.',lStale:'That request lost its connection. Ask them to tap Join again.',lAsking:'Someone wants to join. Tap Let in to start.',lDenied:'The host declined. Check the code or message them.',lFull:'This room already has two people, or the host is reviewing someone else.',apH:n=>`${n} wants to join your room`,apSome:'Someone',apP:'Only let them in if you know them. Once in, you will see each other on camera.',apYes:'Let in',apNo:'Decline',lQr:'Scan to join this room',lFbT:'Still cannot connect? Each take your own photo, then merge the two halves in one frame.',lFbB:'Switch to Merge halves',lRetry:'Connection is shaky, reconnecting…',nGood:'Good connection',nMid:'Average connection, video may look softer',nBad:'Weak network, video quality lowered automatically',nDirect:'direct',nRelay:'via relay server',lPvL:'Room type:',lPub:'Public',lPri:'Private',lPubH:'Public: anyone with the code or link joins instantly. The room holds 2 people, so a third person is told it is full.',lPriH:'Private: you must tap Let in for every join request.',lWait:'Room is open. Send the code or link and wait for them to join.',lOn:'Connected. You can see each other. Either of you can press the shutter and both phones count down together.',lLost:'Lost the connection. Create or join a room again.',
+ lConn:'Connecting…',lAsk:'Request sent. Waiting for the host to let you in…',lSlow:'The host has not replied yet. Ask them to open the web tab to see the Let in button, or tap Join again.',lStale:'That request lost its connection. Ask them to tap Join again.',lAsking:'Someone wants to join. Tap Let in to start.',lDenied:'The host declined. Check the code or message them.',lFull:'This room already has two people, or the host is reviewing someone else.',apH:n=>`${n} wants to join your room`,apSome:'Someone',apP:'Only let them in if you know them. Once in, you will see each other on camera.',apYes:'Let in',apNo:'Decline',lQr:'Scan to join this room',prvT:'TUNIA does not store your photos, videos or names. Everything stays on your device and disappears when you reload or close the page. Remote shots go straight between the two phones, with no storage in between.',prvB:'Erase my data now',lFbT:'Still cannot connect? Each take your own photo, then merge the two halves in one frame.',lFbB:'Switch to Merge halves',lRetry:'Connection is shaky, reconnecting…',nGood:'Good connection',nMid:'Average connection, video may look softer',nBad:'Weak network, video quality lowered automatically',nDirect:'direct',nRelay:'via relay server',lPvL:'Room type:',lPub:'Public',lPri:'Private',lPubH:'Public: anyone with the code or link joins instantly. The room holds 2 people, so a third person is told it is full.',lPriH:'Private: you must tap Let in for every join request.',lWait:'Room is open. Send the code or link and wait for them to join.',lOn:'Connected. You can see each other. Either of you can press the shutter and both phones count down together.',lLost:'Lost the connection. Create or join a room again.',
  lNoRoom:'No room exists with this code. Ask them to tap Create a room first, then enter the exact code.',shNoRoom:'Not in a room',lErr:'Could not connect. Try another network (Wi-Fi or mobile data) and create a new room.',lNoLib:'Could not load the connection module. Check your network and retry.',
  lNeed:'Create or join a room, wait until they connect, then press the shutter.',lHostOnly:'The room creator presses Start. You just get ready to pose.',lJoinHint:'You are invited to a booth room. Tap Join to begin.',
  poseLive:'Create a room or enter a code to shoot together.',oTimer:'Timer',oFilter:'Pick a style',
@@ -2283,6 +2284,7 @@ const $=s=>document.querySelector(s);
 const t=k=>I[lang][k]??I.vi[k];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+try{['tunia-names','tunia-book','tunia-capt'].forEach(k=>localStorage.removeItem(k))}catch(e){}
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 /* ===== frames data ===== */
@@ -2366,7 +2368,7 @@ function refreshStills(){for(let j=0;j<N;j++){const sl=slotEl(j);
   sl.classList.toggle('got',!!mine[j])}}
 const padImgs=a=>{const o=a.filter(Boolean);while(o.length&&o.length<N)o.push(o[o.length-1]);return o.length?o:Array(N).fill(null)};
 ['n1','n2'].forEach(k=>$('#'+k).addEventListener('input',()=>{if(typeof updStage==='function')updStage()}));
-['n1','n2','c1','c2'].forEach(k=>{const sv=store.get('tunia-names')||{};if(sv[k])$('#'+k).value=sv[k];$('#'+k).addEventListener('input',()=>{const o={};['n1','n2','c1','c2'].forEach(j=>o[j]=$('#'+j).value);store.set('tunia-names',o);if($('#result').classList.contains('show')&&!busy)draw()})});
+['n1','n2','c1','c2'].forEach(k=>{$('#'+k).addEventListener('input',()=>{if($('#result').classList.contains('show')&&!busy)draw()})});
 function setMode(m){if(busy)return;mode=m;
   [['mFirst','first'],['mSecond','second'],['mBoth','both'],['mLive','live']].forEach(([id,k])=>$('#'+id).setAttribute('aria-pressed',k===m));
   strip.classList.toggle('solo',m==='both');strip.dataset.my=m==='second'?'r':m==='both'?'s':'l';
@@ -2568,7 +2570,7 @@ const THEMES={tuyet:{bg:'#7E1F1B',ink:'#F3DDB0',sub:'#F1D9C9',line:'#C9A25B',slo
  caro:{bg:'#F6EEE6',ink:'#8E1F1A',sub:'#3D4530',line:'#8E1F1A',slot:'#E8D9CC',lt:1,pat:'caro'},beo:{bg:'#D4A56A',ink:'#2A1A10',sub:'#3A2416',line:'#2A1A10',slot:'#3A2416',lt:1,pat:'beo'}};
 if(!THEMES[theme])theme='tuyet';
 const LAY={strip:{W:900,H:2040},card:{W:1500,H:1100}};
-let capIdx=store.get('tunia-cap')??0,capOwn=store.get('tunia-capt')||'',capFont=store.get('tunia-capf')||'tay',layout=store.get('tunia-lay')==='card'?'card':'strip',
+let capIdx=store.get('tunia-cap')??0,capOwn='',capFont=store.get('tunia-capf')||'tay',layout=store.get('tunia-lay')==='card'?'card':'strip',
  xtra=Object.assign({stk:true,date:true},store.get('tunia-xtra')||{}),adj={b:0,w:0,g:0},stks=[],sel=-1;
 const capText=()=>capOwn.trim()||t('caps')[capIdx]||'Merry Christmas';
 function cover(x,img,X,Y,W,H){const s=Math.max(W/img.width,H/img.height),w=img.width*s,h=img.height*s;x.drawImage(img,X+(W-w)/2,Y+(H-h)/2,w,h)}
@@ -2852,8 +2854,8 @@ function renderCap(){$('#cap').innerHTML=t('caps').map((c,i)=>`<button type="but
   document.querySelectorAll('#lay button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===layout));
   document.querySelectorAll('#sw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===theme));
   $('#saveOne').textContent=t(layout==='card'?'saveCard':'saveOne');renderSnd()}
-$('#cap').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;capIdx=+b.dataset.k;capOwn='';store.set('tunia-cap',capIdx);store.set('tunia-capt','');renderCap();redraw()});
-$('#capTxt').addEventListener('input',e=>{capOwn=e.target.value;store.set('tunia-capt',capOwn);document.querySelectorAll('#cap button').forEach(b=>b.setAttribute('aria-pressed',!capOwn.trim()&&+b.dataset.k===capIdx));const pt=document.querySelector('.ptag i');if(pt)pt.textContent=capText();redraw()});
+$('#cap').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;capIdx=+b.dataset.k;capOwn='';store.set('tunia-cap',capIdx);renderCap();redraw()});
+$('#capTxt').addEventListener('input',e=>{capOwn=e.target.value;document.querySelectorAll('#cap button').forEach(b=>b.setAttribute('aria-pressed',!capOwn.trim()&&+b.dataset.k===capIdx));const pt=document.querySelector('.ptag i');if(pt)pt.textContent=capText();redraw()});
 $('#capF').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;capFont=b.dataset.k;store.set('tunia-capf',capFont);renderCap();redraw()});
 $('#xtra').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;xtra[b.dataset.k]=!xtra[b.dataset.k];store.set('tunia-xtra',xtra);renderCap();redraw()});
 $('#lay').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;layout=b.dataset.k;store.set('tunia-lay',layout);renderCap();redraw()});
@@ -2938,6 +2940,13 @@ function renderUps(){$('#upP').textContent=t('upP')+' '+(hhNow()?t('upHHnow')(SH
   const later=(()=>{try{return sessionStorage.getItem('tunia-uplater')==='1'}catch(e){return false}})();$('#ups').hidden=later;$('#upMini').hidden=!later}
 $('#upLater').onclick=()=>{try{sessionStorage.setItem('tunia-uplater','1')}catch(e){}renderUps()};
 $('#upMini').onclick=()=>$('#toPrint').click();
+
+function wipeAll(){try{closeLive()}catch(e){}try{stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}
+  try{['tunia-names','tunia-book','tunia-capt'].forEach(k=>localStorage.removeItem(k))}catch(e){}
+  try{sessionStorage.removeItem('tunia-uplater');sessionStorage.removeItem('tunia-nudge')}catch(e){}
+  location.replace(location.pathname+(location.hash||''))}
+$('#wipeB').onclick=wipeAll;
+addEventListener('pagehide',()=>{try{['tunia-names','tunia-book','tunia-capt'].forEach(k=>localStorage.removeItem(k))}catch(e){}});
 let toastT=0;function nudge(){let seen=false;try{seen=sessionStorage.getItem('tunia-nudge')==='1';sessionStorage.setItem('tunia-nudge','1')}catch(e){}if(seen)return;
   setTimeout(()=>{$('#toastT').textContent=t('nudge');$('#toastGo').textContent=t('nudgeGo');$('#toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('#toast').classList.remove('on'),9000)},1200)}
 $('#toastX').onclick=()=>$('#toast').classList.remove('on');
@@ -2989,7 +2998,6 @@ $('#bDate').min=`${tmr.getFullYear()}-${p2(tmr.getMonth()+1)}-${p2(tmr.getDate()
 function slots(){const d=$('#bDate').value,v=$('#bSlot').value;$('#bSlot').innerHTML=SHOP.slots.map(s=>`<option value="${s}">${s}${isHH(d,s)?esc(t('hhSlot')):''}</option>`).join('');if(v)$('#bSlot').value=v;
   const hh=isHH(d,$('#bSlot').value),el=$('#hhCheck');el.textContent=hh?t('hhYes'):t('hhNo')(`${SHOP.hhFrom} – ${SHOP.hhTo}, ${dayTxt()}`);el.classList.toggle('hot',hh)}
 $('#bDate').onchange=slots;$('#bSlot').onchange=slots;
-const bs=store.get('tunia-book');if(bs){$('#bName').value=bs.name||'';$('#bPhone').value=bs.phone||''}
 let booking=null,msg='';
 function renderTicket(){if(!booking)return;const b=booking,[y,mo,da]=b.date.split('-');
   const rows=[[t('rName'),b.name],[t('rPhone'),b.phone],[t('rDate'),`${t('days')[new Date(+y,mo-1,+da).getDay()]}, ${da}/${mo}/${y}`],[t('rSlot'),b.slot],[t('rQty'),b.qty+(b.hh?t('gift')(b.qty):'')],[t('rNote'),b.note||t('none')]];if(b.drive)rows.push([t('rDrive'),b.drive]);
@@ -2998,7 +3006,7 @@ function renderTicket(){if(!booking)return;const b=booking,[y,mo,da]=b.date.spli
 $('#bookForm').onsubmit=e=>{e.preventDefault();const name=$('#bName').value.trim(),phone=$('#bPhone').value.replace(/[\s.-]/g,'');
   if(!name||!/^\+?\d{9,15}$/.test(phone)||!$('#bDate').value){$('#formErr').textContent=t('formErr');return}
   const drive=$('#bDrive').value.trim();if(drive&&!/^https?:\/\/\S+$/i.test(drive)){$('#formErr').textContent=t('driveBad');return}
-  $('#formErr').textContent='';store.set('tunia-book',{name,phone});
+  $('#formErr').textContent='';
   const code='NOEL-'+Array.from({length:4},()=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*31)]).join('');
   booking={code,name,phone,date:$('#bDate').value,slot:$('#bSlot').value,qty:$('#bQty').value,note:$('#bNote').value.trim(),drive,hh:isHH($('#bDate').value,$('#bSlot').value)};
   renderTicket();setZalo();
