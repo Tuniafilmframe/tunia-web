@@ -584,21 +584,22 @@ body.fs #snowFx{display:none}
  background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 78%,rgba(0,0,0,.5)),repeating-linear-gradient(90deg,#11241A 0 7px,#1C3626 12px,#10211A 19px);
  box-shadow:0 0 0 7px #0D1711,0 0 0 8px rgba(201,162,91,.45),0 40px 70px -24px rgba(0,0,0,.85),inset 0 30px 60px -20px rgba(0,0,0,.6)}
 
-.fv{position:relative;width:calc(var(--sw) + 28px);max-width:100%;height:calc(var(--sw)*2.12 + 20px);margin:0 auto}
+.fv{--iw:calc(var(--sw) + 28px);--pk:clamp(20px,3vw,40px);--iiw:calc(var(--iw)*1.22);position:relative;width:var(--iw);max-width:100%;height:calc(var(--iw)*1.72);margin:0 auto;z-index:3}
 .fv[hidden]{display:none}
-.fvT{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y;outline:0;cursor:grab;border-radius:4px}
+.fvT{position:absolute;top:-10px;bottom:-10px;left:50%;width:min(calc(var(--iw) + 2*var(--pk)),calc(100vw - 8px));transform:translateX(-50%);display:flex;overflow-x:auto;overflow-y:visible;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y;outline:0;cursor:grab;perspective:900px}
+.fvT::before{content:"";flex:0 0 calc((100% - var(--iiw,var(--iw)))/2)}.fvT::after{content:"";flex:0 0 calc((100% - var(--iiw,var(--iw)))/2 + var(--iiw,var(--iw))*.2)}
 .fvT::-webkit-scrollbar{display:none}.fvT.drag{scroll-snap-type:none;cursor:grabbing;scroll-behavior:auto}
-.fvI{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center}
-.fvI canvas{display:block;max-width:100%;max-height:100%;width:auto;height:auto;border-radius:3px;box-shadow:0 24px 50px -18px rgba(0,0,0,.85);pointer-events:none;-webkit-user-drag:none}
+.fvI{flex:0 0 var(--iiw,var(--iw));width:var(--iiw,var(--iw));margin-right:calc(var(--iiw,var(--iw))*-.2);scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;padding:10px 14px;box-sizing:border-box;transform-origin:50% 100%;will-change:transform,opacity;cursor:pointer}
+.fvI canvas{display:block;max-width:100%;max-height:calc(100% + 26px);width:auto;height:auto;border-radius:3px;box-shadow:0 24px 50px -18px rgba(0,0,0,.85);pointer-events:none;-webkit-user-drag:none}
 .fvA{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid rgba(221,187,117,.55);background:rgba(13,23,17,.78);color:#F5F1EA;font:400 24px/1 sans-serif;cursor:pointer;z-index:3;display:grid;place-items:center;padding:0 0 3px;backdrop-filter:blur(4px)}
 .fvA:hover{background:rgba(13,23,17,.95);border-color:#DDBB75}.fvA:disabled{opacity:.25;cursor:default}
 .fvP{left:-14px}.fvN{right:-14px}
-.fvB{text-align:center;margin:14px auto 0;display:grid;gap:8px;justify-items:center}
+.fvB{text-align:center;margin:26px auto 0;display:grid;gap:8px;justify-items:center}
 .fvB[hidden]{display:none}
 .fvB b{font:800 12px var(--disp);font-stretch:90%;letter-spacing:.2em;text-transform:uppercase;color:#DDBB75}
 .fvB small{font:italic 500 13px "Playfair Display",serif;color:rgba(245,241,234,.62)}
 .fvB .fDots{padding:0;max-width:240px;flex-wrap:wrap}
-@media(max-width:600px){.fvP{left:-6px}.fvN{right:-6px}.fvA{width:34px;height:34px}}
+@media(max-width:600px){.fv{--iiw:calc(var(--iw)*1.06);--pk:20px}.fvP{left:-6px}.fvN{right:-6px}.fvA{width:34px;height:34px}}
 .arch .bow{position:absolute;left:50%;top:-34px;width:104px;height:84px;transform:translateX(-50%);filter:drop-shadow(0 6px 8px rgba(0,0,0,.5));z-index:2}
 .arch .pine{position:absolute;top:-6px;width:150px;height:60px;z-index:1;filter:drop-shadow(0 6px 6px rgba(0,0,0,.45))}
 .arch .pl{left:-18px;transform:rotate(-22deg) scaleX(-1)}.arch .pr{right:-18px;transform:rotate(22deg)}
@@ -896,7 +897,7 @@ footer.pc .fwrap b{color:var(--gold3)}footer.pc .fine{border-color:var(--line);c
     <div><b data-t="fOpen"></b><span id="vOpen"></span></div>
     <div><b data-t="fContact"></b><span id="vContact"></span><div class="fsoc" id="footSoc"></div></div>
   </div>
-  <div class="fine"><span>© 2026 TUNIA Film &amp; Frame · Sài Gòn · <i id="bld">v34</i></span><span data-t="fine"></span></div>
+  <div class="fine"><span>© 2026 TUNIA Film &amp; Frame · Sài Gòn · <i id="bld">v36</i></span><span data-t="fine"></span></div>
   <div class="fine prv"><span data-t="prvT"></span><button type="button" class="btn" id="wipeB" data-t="prvB"></button></div>
 </div></footer>
 
@@ -2714,15 +2715,17 @@ function pickFrame(){setTheme(fCur);goCam()}
 $('#fPick').onclick=pickFrame;
 /* ===== chọn frame ngay trên khung booth (v31) ===== */
 var fvI=-1,fvLock=0,fvBuilt=0;
-function fvIdx(){const T=$('#fvT');return Math.max(0,Math.min(TK.length-1,Math.round(T.scrollLeft/Math.max(1,T.clientWidth))))}
+function fvW(){const e=$('#fvT').querySelector('.fvI');return e?e.offsetWidth+(parseFloat(getComputedStyle(e).marginRight)||0):Math.max(1,$('#fv').clientWidth)}
+function fvIdx(){const T=$('#fvT');return Math.max(0,Math.min(TK.length-1,Math.round(T.scrollLeft/fvW())))}
+function fvFx(){const T=$('#fvT'),w=fvW(),c=T.scrollLeft/w;T.querySelectorAll('.fvI').forEach((e,i)=>{const d=i-c,a=Math.min(Math.abs(d),1.6),sg=d<0?-1:1;e.style.transform=`translateY(${(a*26).toFixed(1)}px) rotate(${(sg*a*5).toFixed(2)}deg) scale(${(1-.13*Math.min(a,1)).toFixed(3)})`;e.style.opacity=(Math.max(.18,1-.62*a)).toFixed(2);e.style.zIndex=String(20-Math.round(a*5))})}
 function fvName(){const k=TK[fvI<0?TK.indexOf(theme):fvI];$('#fvName').textContent=t('th_'+k);$('#fvP').disabled=fvI<=0;$('#fvN').disabled=fvI>=TK.length-1}
-function fvGo(i,smooth){const T=$('#fvT');i=Math.max(0,Math.min(TK.length-1,i));fvLock=Date.now()+(smooth?600:80);T.scrollTo({left:i*T.clientWidth,behavior:smooth?'smooth':'auto'});fvMark(i)}
+function fvGo(i,smooth){const T=$('#fvT');i=Math.max(0,Math.min(TK.length-1,i));fvLock=Date.now()+(smooth?600:80);T.scrollTo({left:i*fvW(),behavior:smooth?'smooth':'auto'});fvMark(i);if(!smooth)fvFx()}
 function fvMark(i){fvI=i;[...$('#fvDots').children].forEach((d,j)=>d.classList.toggle('on',j===i));fvName()}
 async function fvBuild(){if(fvBuilt===mode||!TK.length)return;fvBuilt=mode;const T=$('#fvT');
   T.innerHTML=TK.map(k=>`<div class="fvI" data-k="${k}" role="option"><canvas width="10" height="10"></canvas></div>`).join('');
   $('#fvDots').innerHTML=TK.map(()=>'<i></i>').join('');
   const cs=[...T.querySelectorAll('canvas')],c0=TK.indexOf(theme),order=[c0,...TK.map((_,i)=>i).filter(i=>i!==c0).sort((a,b)=>Math.abs(a-c0)-Math.abs(b-c0))];
-  fvGo(c0<0?0:c0,0);
+  fvGo(c0<0?0:c0,0);setTimeout(fvFx,50);
   for(const i of order){try{await draw(cs[i],.4,THEMES[TK[i]].fr?{th:TK[i],empty:1}:{th:TK[i],demo:1})}catch(e){}}}
 function syncFv(){const fv=$('#fv');if(!fv)return;
   const on=!fsOn&&!mine.some(Boolean)&&!theirs.some(Boolean)&&mode!=='live'&&!$('#result').classList.contains('show');
@@ -2730,11 +2733,12 @@ function syncFv(){const fv=$('#fv');if(!fv)return;
   if(on&&fvBuilt!==mode)fvBuild();else if(on&&!was)fvGo(Math.max(0,TK.indexOf(theme)),0);
   if(on)fvName()}
 (function(){const T=$('#fvT');let raf=0;
-  T.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const i=fvIdx();if(i!==fvI)fvMark(i);if(Date.now()<fvLock)return;if(TK[i]!==theme)setTheme(TK[i])})},{passive:true});
+  T.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{fvFx();const i=fvIdx();if(i!==fvI)fvMark(i);if(Date.now()<fvLock)return;if(TK[i]!==theme)setTheme(TK[i])})},{passive:true});
   let dx=0,sl=0,dn=0,mv=0;
   T.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button)return;dn=1;mv=0;dx=e.clientX;sl=T.scrollLeft;T.classList.add('drag')});
   window.addEventListener('pointermove',e=>{if(!dn)return;const d=e.clientX-dx;if(Math.abs(d)>4)mv=1;T.scrollLeft=sl-d});
-  window.addEventListener('pointerup',()=>{if(!dn)return;dn=0;T.classList.remove('drag');const w=T.clientWidth,d=T.scrollLeft-sl;let i=Math.round(sl/w);if(d>w*.18)i++;else if(d<-w*.18)i--;fvGo(i,1);if(mv){fvLock=Date.now()+600;setTimeout(()=>{if(TK[fvI]!==theme)setTheme(TK[fvI])},320)}});
+  window.addEventListener('pointerup',()=>{if(!dn)return;dn=0;T.classList.remove('drag');const w=fvW(),d=T.scrollLeft-sl;let i=Math.round(sl/w);if(d>w*.18)i++;else if(d<-w*.18)i--;fvGo(i,1);if(mv){fvLock=Date.now()+600;setTimeout(()=>{if(TK[fvI]!==theme)setTheme(TK[fvI])},320)}});
+  T.addEventListener('click',e=>{if(mv)return;const it=e.target.closest('.fvI');if(!it)return;const i=TK.indexOf(it.dataset.k);if(i>=0&&i!==fvI){fvGo(i,1);setTimeout(()=>{if(TK[fvI]!==theme)setTheme(TK[fvI])},320)}});
   T.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();fvGo(fvI-1,1)}else if(e.key==='ArrowRight'){e.preventDefault();fvGo(fvI+1,1)}});
   $('#fvP').onclick=()=>{fvGo(fvI-1,1);setTimeout(()=>{if(TK[fvI]!==theme)setTheme(TK[fvI])},320)};
   $('#fvN').onclick=()=>{fvGo(fvI+1,1);setTimeout(()=>{if(TK[fvI]!==theme)setTheme(TK[fvI])},320)};
