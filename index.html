@@ -900,7 +900,7 @@ footer.pc .fwrap b{color:var(--gold3)}footer.pc .fine{border-color:var(--line);c
     <div><b data-t="fOpen"></b><span id="vOpen"></span></div>
     <div><b data-t="fContact"></b><span id="vContact"></span><div class="fsoc" id="footSoc"></div></div>
   </div>
-  <div class="fine"><span>© 2026 TUNIA Film &amp; Frame · Sài Gòn · <i id="bld">v40</i></span><span data-t="fine"></span></div>
+  <div class="fine"><span>© 2026 TUNIA Film &amp; Frame · Sài Gòn · <i id="bld">v41</i></span><span data-t="fine"></span></div>
   <div class="fine prv"><span data-t="prvT"></span><button type="button" class="btn" id="wipeB" data-t="prvB"></button></div>
 </div></footer>
 
@@ -2744,10 +2744,12 @@ $('#fPick').onclick=pickFrame;
 /* ===== chọn frame ngay trên khung booth (v31) ===== */
 var fvI=-1,fvLock=0,fvBuilt=0;
 function fvW(){const e=$('#fvT').querySelector('.fvI');return e?e.offsetWidth+(parseFloat(getComputedStyle(e).marginRight)||0):Math.max(1,$('#fv').clientWidth)}
-function fvIdx(){const T=$('#fvT');return Math.max(0,Math.min(TK.length-1,Math.round(T.scrollLeft/fvW())))}
-function fvFx(){const T=$('#fvT'),w=fvW(),c=T.scrollLeft/w;T.querySelectorAll('.fvI').forEach((e,i)=>{const d=i-c,a=Math.min(Math.abs(d),1.6),sg=d<0?-1:1;e.style.transform=`translateY(${(a*26).toFixed(1)}px) rotate(${(sg*a*5).toFixed(2)}deg) scale(${(1-.13*Math.min(a,1)).toFixed(3)})`;e.style.opacity=(Math.max(.18,1-.62*a)).toFixed(2);e.style.zIndex=String(20-Math.round(a*5))})}
+function fvIts(){return[...$('#fvT').querySelectorAll('.fvI')]}
+function fvTgt(i){const it=fvIts()[i];return it?it.offsetLeft+it.offsetWidth/2-$('#fvT').clientWidth/2:0}
+function fvIdx(){const T=$('#fvT'),mid=T.scrollLeft+T.clientWidth/2;let b=0,bd=1e9;fvIts().forEach((it,i)=>{const d=Math.abs(it.offsetLeft+it.offsetWidth/2-mid);if(d<bd){bd=d;b=i}});return b}
+function fvFx(){const T=$('#fvT'),w=fvW(),mid=T.scrollLeft+T.clientWidth/2;T.querySelectorAll('.fvI').forEach(e=>{let d=(e.offsetLeft+e.offsetWidth/2-mid)/w;if(Math.abs(d)<.03)d=0;const a=Math.min(Math.abs(d),1.6),sg=d<0?-1:1;e.style.transform=d?`translateY(${(a*26).toFixed(1)}px) rotate(${(sg*a*5).toFixed(2)}deg) scale(${(1-.13*Math.min(a,1)).toFixed(3)})`:'none';e.style.opacity=(Math.max(.18,1-.62*a)).toFixed(2);e.style.zIndex=String(20-Math.round(a*5))})}
 function fvName(){const k=TK[fvI<0?TK.indexOf(theme):fvI];$('#fvName').textContent=t('th_'+k);$('#fvP').disabled=fvI<=0;$('#fvN').disabled=fvI>=TK.length-1}
-function fvGo(i,smooth){const T=$('#fvT');i=Math.max(0,Math.min(TK.length-1,i));fvLock=Date.now()+(smooth?600:80);T.scrollTo({left:i*fvW(),behavior:smooth?'smooth':'auto'});fvMark(i);if(!smooth)fvFx()}
+function fvGo(i,smooth){const T=$('#fvT');i=Math.max(0,Math.min(TK.length-1,i));fvLock=Date.now()+(smooth?600:80);T.scrollTo({left:fvTgt(i),behavior:smooth?'smooth':'auto'});fvMark(i);if(!smooth)fvFx()}
 function fvMark(i){fvI=i;[...$('#fvDots').children].forEach((d,j)=>d.classList.toggle('on',j===i));fvName()}
 async function fvBuild(){if(fvBuilt===mode||!TK.length)return;fvBuilt=mode;const T=$('#fvT');
   T.innerHTML=TK.map(k=>`<div class="fvI" data-k="${k}" role="option"><canvas width="10" height="10"></canvas></div>`).join('');
@@ -2761,16 +2763,17 @@ function syncFv(){const fv=$('#fv');if(!fv)return;
   if(on&&fvBuilt!==mode)fvBuild();else if(on&&!was)fvGo(Math.max(0,TK.indexOf(theme)),0);
   if(on)fvName()}
 (function(){const T=$('#fvT');let raf=0;
-  T.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{fvFx();const i=fvIdx();if(i!==fvI)fvMark(i);if(Date.now()<fvLock)return;if(TK[i]!==theme)setTheme(TK[i])})},{passive:true});
-  let dx=0,sl=0,dn=0,mv=0;
-  T.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button)return;dn=1;mv=0;dx=e.clientX;sl=T.scrollLeft;T.classList.add('drag')});
+  T.addEventListener('scroll',()=>{clearTimeout(endT);endT=setTimeout(()=>{if(dn||Date.now()<fvLock||$('#fv').hidden)return;const i=fvIdx(),g=fvTgt(i);if(Math.abs(T.scrollLeft-g)>1.5)T.scrollTo({left:g,behavior:'smooth'})},170);cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{fvFx();const i=fvIdx();if(i!==fvI)fvMark(i);if(Date.now()<fvLock)return;if(TK[i]!==theme)setTheme(TK[i])})},{passive:true});
+  let dx=0,sl=0,dn=0,mv=0,i0=0,endT=0;
+  T.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button)return;i0=fvIdx();dn=1;mv=0;dx=e.clientX;sl=T.scrollLeft;T.classList.add('drag')});
   window.addEventListener('pointermove',e=>{if(!dn)return;const d=e.clientX-dx;if(Math.abs(d)>4)mv=1;T.scrollLeft=sl-d});
-  window.addEventListener('pointerup',()=>{if(!dn)return;dn=0;T.classList.remove('drag');const w=fvW(),d=T.scrollLeft-sl;let i=Math.round(sl/w);if(d>w*.18)i++;else if(d<-w*.18)i--;fvGo(i,1);if(mv){fvLock=Date.now()+600;setTimeout(()=>{if(TK[fvI]!==theme)setTheme(TK[fvI])},320)}});
+  window.addEventListener('pointerup',()=>{if(!dn)return;dn=0;T.classList.remove('drag');const w=fvW(),d=T.scrollLeft-sl;let i=i0;if(d>w*.18)i++;else if(d<-w*.18)i--;fvGo(i,1);if(mv){fvLock=Date.now()+600;setTimeout(()=>{if(TK[fvI]!==theme)setTheme(TK[fvI])},320)}});
   T.addEventListener('click',e=>{if(mv)return;const it=e.target.closest('.fvI');if(!it)return;const i=TK.indexOf(it.dataset.k);if(i>=0&&i!==fvI){fvGo(i,1);setTimeout(()=>{if(TK[fvI]!==theme)setTheme(TK[fvI])},320)}});
   T.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();fvGo(fvI-1,1)}else if(e.key==='ArrowRight'){e.preventDefault();fvGo(fvI+1,1)}});
   $('#fvP').onclick=()=>{fvGo(fvI-1,1);setTimeout(()=>{if(TK[fvI]!==theme)setTheme(TK[fvI])},320)};
   $('#fvN').onclick=()=>{fvGo(fvI+1,1);setTimeout(()=>{if(TK[fvI]!==theme)setTheme(TK[fvI])},320)};
   window.addEventListener('resize',()=>{if(!$('#fv').hidden)fvGo(Math.max(0,fvI),0)});
+  try{new ResizeObserver(()=>{if(!$('#fv').hidden&&fvI>=0)fvGo(fvI,0)}).observe(T)}catch(e){}
 })();
 try{syncFv()}catch(e){}
 /* live view trong frame (v39): ảnh camera của mình / người ấy hiện thẳng vào các ô */
