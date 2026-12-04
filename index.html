@@ -878,7 +878,7 @@ footer.pc .fwrap b{color:var(--gold3)}footer.pc .fine{border-color:var(--line);c
     <div><b data-t="fOpen"></b><span id="vOpen"></span></div>
     <div><b data-t="fContact"></b><span id="vContact"></span><div class="fsoc" id="footSoc"></div></div>
   </div>
-  <div class="fine"><span>© 2026 TUNIA Film &amp; Frame · Sài Gòn · <i id="bld">v27</i></span><span data-t="fine"></span></div>
+  <div class="fine"><span>© 2026 TUNIA Film &amp; Frame · Sài Gòn · <i id="bld">v28</i></span><span data-t="fine"></span></div>
 </div></footer>
 
 <div id="apM" role="alertdialog" aria-modal="true" aria-labelledby="apH"><div class="bx"><div class="apI">🔔</div><h3 id="apH"></h3><p data-t="apP"></p><div class="apB"><button type="button" class="sec" id="apNo" data-t="apNo"></button><button type="button" id="apYes" data-t="apYes"></button></div></div></div>
@@ -2482,6 +2482,11 @@ function setFlip(v,quiet){flip=!!v;if(!quiet){try{send({t:'flip',v:flip})}catch(
 $('#mir').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!busy)setFlip(b.dataset.k==='1')});
 $('#tmr').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!busy)setTimer(Number(b.dataset.k))});
 /* ===== live (peer to peer) ===== */
+const TURN_API='https://tunia-turn.tuniafilmframe.workers.dev/';let iceCache=null,iceAt=0;
+async function getIce(){if(iceCache&&Date.now()-iceAt<3*3600*1000)return iceCache;
+  try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),2500);const r=await fetch(TURN_API,{signal:ac.signal,cache:'no-store'});clearTimeout(tm);if(!r.ok)throw 0;const j=await r.json();
+    if(j&&j.iceServers&&j.iceServers.length){iceCache={iceServers:j.iceServers.concat(ICE.iceServers)};iceAt=Date.now();return iceCache}}catch(e){}
+  return ICE}
 const PFX='tunia-noel-',ICE={iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:global.stun.twilio.com:3478'},{urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'}]};
 const send=m=>{try{if(conn&&conn.open)conn.send(m)}catch(e){}};
 const setLiveMsg=(k,ok,bad)=>{liveKey=k||'';const n=$('#lMsg');n.textContent=k?t(k):'';n.classList.toggle('ok',!!ok);n.classList.toggle('bad',!!bad)};
@@ -2540,7 +2545,7 @@ async function liveStart(kind,code){
   const onErr=e=>{const ty=e&&e.type;if(ty==='unavailable-id'&&kind==='host'){liveStart('host');return}const k=ty==='peer-unavailable'?'lNoRoom':'lErr';if(k==='lErr')setTimeout(()=>showFb(true),60);if(kind==='guest'||ty==='peer-unavailable'){closeLive();setLiveMsg(k,false,true);updateLiveUi();updShut()}else setLiveMsg(k,false,true)};
   if(kind==='host'){
     const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';code='';for(let i=0;i<5;i++)code+=A[Math.floor(Math.random()*A.length)];
-    peer=new Peer(PFX+code,{config:ICE});
+    peer=new Peer(PFX+code,{config:await getIce()});
     peer.on('open',()=>{$('#lRoom').textContent=code;$('#lBox').hidden=false;setLiveMsg('lWait');drawQr(location.origin+location.pathname+'?room='+code+'#booth')});
     peer.on('connection',c=>{if(apPend&&!apPend._ok){const old=apPend;apPend=null;try{old.close()}catch(e){}$('#apM').classList.remove('show');$('#lReq').hidden=true}
       if(conn&&conn._ok&&conn.open){const bye=()=>{try{c.send({t:'full'})}catch(e){}setTimeout(()=>{try{c.close()}catch(e){}},300)};if(c.open)bye();else c.on('open',bye);return}
@@ -2549,11 +2554,11 @@ async function liveStart(kind,code){
       c.on('close',()=>{if(apPend===c){apPend=null;$('#apM').classList.remove('show');$('#lReq').hidden=true;setLiveMsg('lWait')}})});
     peer.on('call',call=>{if(conn&&conn._ok&&(!call.peer||call.peer===conn.peer)){call.answer(stream);call.on('stream',s=>gotRemote(s,call))}else{try{call.close()}catch(e){}}});
   }else{
-    peer=new Peer(undefined,{config:ICE});
+    peer=new Peer(undefined,{config:await getIce()});
     liveCode=code;liveOk=false;peer.on('open',()=>{bindConn(peer.connect(PFX+code,{reliable:true}));setLiveMsg('lAsk');clearTimeout(window.__slow);window.__slow=setTimeout(()=>{if(!liveOk&&role==='guest'){setLiveMsg('lSlow');showFb(true)}},30000)});
   }
   peer.on('error',onErr);peer.on('disconnected',()=>{try{peer.reconnect()}catch(e){}})}
-$('#lMake').onclick=()=>{if(!busy)liveStart('host')};
+$('#mLive').addEventListener('click',()=>{try{getIce()}catch(e){}});$('#lMake').onclick=()=>{if(!busy)liveStart('host')};
 $('#lJoin').onclick=()=>{const c=$('#lCode').value.trim().toUpperCase();if(!c||busy)return;liveStart('guest',c)};
 $('#lCopy').onclick=async()=>{const code=$('#lRoom').textContent,url=location.origin+location.pathname+'?room='+code+'#booth';
   try{if(navigator.share){await navigator.share({title:'TUNIA Christmas booth',text:t('lShare')+' '+code,url});return}}catch(e){if(e&&e.name==='AbortError')return}
