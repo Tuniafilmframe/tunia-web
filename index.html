@@ -74,11 +74,11 @@ html[lang=vi] .bTxt h1{line-height:1.04}
 .imp{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .imp .btn{position:relative;overflow:hidden}
 .imp input{position:absolute;inset:0;opacity:0;cursor:pointer}
-.note{font-size:13px;color:var(--mute);margin:0}.note.ok{color:#2F6B2A;font-weight:600}
+.note{font-size:13px;color:var(--mute);margin:0}.note.ok{color:#2F6B2A;font-weight:600}.note.bad{color:#C8312A;font-weight:700}#livePanel .note.bad{color:#FF9C8C}
 .lrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .lor{font-size:13px;color:var(--mute)}
 .panel input#lCode{width:118px;text-transform:uppercase;letter-spacing:.18em;text-align:center;font:600 16px var(--body);border:1.5px solid var(--ink);border-radius:999px;padding:9px 12px;background:#fff;min-height:46px}
-.lbox{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px;color:var(--mute)}
+.lpv{display:flex;gap:6px;align-items:center;margin:10px 0 2px;font-size:13px;color:var(--mute);flex-wrap:wrap}.lpv .seg{border:1px solid var(--line,#d8c9a8);background:transparent;color:inherit;border-radius:999px;padding:7px 14px;font:inherit;font-weight:600;cursor:pointer;min-height:36px}.lpv .seg.on{background:var(--gold,#C9A24B);color:#1d1408;border-color:transparent}#livePanel .lpv .seg{border-color:rgba(255,255,255,.3)}#lPvH{margin:2px 0 8px}.lbox{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px;color:var(--mute)}
 .lqr{flex:1 1 100%;display:flex;align-items:center;gap:14px}.lqr canvas{width:116px;height:116px;background:#fff;border-radius:10px;padding:6px;box-sizing:content-box;image-rendering:pixelated}.lqr small{font-size:13px;max-width:180px}
 .lReq{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:10px 0;padding:12px 14px;border-radius:14px;background:#FFF3D6;color:#3A1D16;border:2px solid #C9A25B;animation:lrp 1.2s ease-in-out infinite}.lReq b{font:700 15px var(--body)}.lReq .btn{padding:9px 16px}
 @keyframes lrp{50%{box-shadow:0 0 0 6px rgba(201,162,91,.35)}}
@@ -702,6 +702,8 @@ footer.pc .fwrap b{color:var(--gold3)}footer.pc .fine{border-color:var(--line);c
       <div class="panel imp" id="impBox" hidden><span class="btn ink"><span data-t="impBtn"></span><input type="file" id="fHalf" accept="image/*"></span><span class="note" id="impMsg"></span></div>
       <div class="panel" id="livePanel" hidden>
         <div class="lrow"><button class="btn ink" type="button" id="lMake" data-t="lMake"></button><span class="lor" data-t="lOr"></span><input id="lCode" maxlength="6" autocomplete="off" autocapitalize="characters" data-tp="pCode"><button class="btn" type="button" id="lJoin" data-t="lJoin"></button></div>
+        <div class="lpv" id="lPv" role="group"><span data-t="lPvL"></span><button type="button" class="seg on" id="lPub" data-t="lPub"></button><button type="button" class="seg" id="lPri" data-t="lPri"></button></div>
+        <p class="note" id="lPvH"></p>
         <div class="lbox" id="lBox" hidden><span data-t="lShare"></span><b id="lRoom"></b><button class="btn red" type="button" id="lCopy" data-t="lCopy"></button><div class="lqr"><canvas id="lQr" width="232" height="232" aria-label="QR"></canvas><small data-t="lQr"></small></div></div>
         <div class="lReq" id="lReq" hidden role="alert"><b id="lReqT"></b><div><button type="button" class="btn red" id="lReqY"></button><button type="button" class="btn" id="lReqN"></button></div></div>
         <p class="note" id="lMsg" role="status"></p>
@@ -874,7 +876,7 @@ footer.pc .fwrap b{color:var(--gold3)}footer.pc .fine{border-color:var(--line);c
     <div><b data-t="fOpen"></b><span id="vOpen"></span></div>
     <div><b data-t="fContact"></b><span id="vContact"></span><div class="fsoc" id="footSoc"></div></div>
   </div>
-  <div class="fine"><span>© 2026 TUNIA Film &amp; Frame · Sài Gòn · <i id="bld">v24</i></span><span data-t="fine"></span></div>
+  <div class="fine"><span>© 2026 TUNIA Film &amp; Frame · Sài Gòn · <i id="bld">v26</i></span><span data-t="fine"></span></div>
 </div></footer>
 
 <div id="apM" role="alertdialog" aria-modal="true" aria-labelledby="apH"><div class="bx"><div class="apI">🔔</div><h3 id="apH"></h3><p data-t="apP"></p><div class="apB"><button type="button" class="sec" id="apNo" data-t="apNo"></button><button type="button" id="apYes" data-t="apYes"></button></div></div></div>
@@ -2191,8 +2193,8 @@ const I={vi:{
  bKick:'Phòng chụp Giáng Sinh',bH:'4 kiểu dáng. 1 dải ảnh. <em>0 khoảng cách.</em>',bLead:'Chọn cách chụp, mở camera rồi bấm nút chụp tròn cho từng tấm. Chưa ưng thì chạm vào ảnh để chụp lại.',
  m1:'Mình chụp trước',m1s:'Chụp nửa trái, gửi đi',m2:'Ghép với ảnh nhận được',m2s:'Tải ảnh lên, chụp nửa phải',m3:'Chụp chung',m3s:'Hai người, một điện thoại',m4:'Chụp từ xa, cùng lúc',m4s:'Hai máy, cùng thấy nhau',
  lMake:'Tạo phòng',lOr:'hoặc vào phòng',pCode:'MÃ PHÒNG',lJoin:'Vào phòng',lShare:'Mã phòng',lCopy:'Gửi link cho người ấy',lCopied:'Đã sao chép link. Dán gửi cho người ấy nhé.',
- lConn:'Đang kết nối…',lAsk:'Đã gửi yêu cầu. Đang chờ chủ phòng cho phép vào…',lSlow:'Chủ phòng chưa phản hồi. Nhờ họ mở lại tab web để thấy nút Cho vào, hoặc bấm Vào phòng lần nữa.',lStale:'Yêu cầu đó đã mất kết nối. Nhờ người ấy bấm Vào phòng lại.',lAsking:'Có người xin vào phòng, bấm Cho vào để bắt đầu.',lDenied:'Chủ phòng đã từ chối. Kiểm tra lại mã hoặc nhắn người ấy nhé.',lFull:'Phòng này đã đủ 2 người hoặc chủ phòng đang duyệt người khác.',apH:n=>`${n} muốn vào phòng của bạn`,apSome:'Một người',apP:'Chỉ cho vào nếu bạn biết người này. Sau khi cho vào, hai bạn sẽ thấy nhau qua camera.',apYes:'Cho vào',apNo:'Từ chối',lQr:'Quét mã QR để vào phòng',lWait:'Phòng đã mở. Gửi mã hoặc link cho người ấy, chờ họ vào nhé.',lOn:'Đã kết nối. Hai bạn đang thấy nhau. Ai cũng bấm được nút chụp, cả hai máy cùng đếm ngược.',lLost:'Mất kết nối với người ấy. Tạo hoặc vào lại phòng nhé.',
- lNoRoom:'Không tìm thấy phòng này. Kiểm tra lại mã nhé.',lErr:'Chưa kết nối được. Thử đổi mạng (Wi-Fi hoặc 4G) rồi tạo phòng mới.',lNoLib:'Không tải được phần kết nối. Kiểm tra mạng rồi thử lại.',
+ lConn:'Đang kết nối…',lAsk:'Đã gửi yêu cầu. Đang chờ chủ phòng cho phép vào…',lSlow:'Chủ phòng chưa phản hồi. Nhờ họ mở lại tab web để thấy nút Cho vào, hoặc bấm Vào phòng lần nữa.',lStale:'Yêu cầu đó đã mất kết nối. Nhờ người ấy bấm Vào phòng lại.',lAsking:'Có người xin vào phòng, bấm Cho vào để bắt đầu.',lDenied:'Chủ phòng đã từ chối. Kiểm tra lại mã hoặc nhắn người ấy nhé.',lFull:'Phòng này đã đủ 2 người hoặc chủ phòng đang duyệt người khác.',apH:n=>`${n} muốn vào phòng của bạn`,apSome:'Một người',apP:'Chỉ cho vào nếu bạn biết người này. Sau khi cho vào, hai bạn sẽ thấy nhau qua camera.',apYes:'Cho vào',apNo:'Từ chối',lQr:'Quét mã QR để vào phòng',lPvL:'Kiểu phòng:',lPub:'Công khai',lPri:'Riêng tư',lPubH:'Công khai: ai có mã hoặc link bấm là vào luôn. Phòng chỉ chứa 2 người nên người thứ ba sẽ bị báo phòng đã đủ.',lPriH:'Riêng tư: mỗi người xin vào đều phải được bạn bấm Cho vào.',lWait:'Phòng đã mở. Gửi mã hoặc link cho người ấy, chờ họ vào nhé.',lOn:'Đã kết nối. Hai bạn đang thấy nhau. Ai cũng bấm được nút chụp, cả hai máy cùng đếm ngược.',lLost:'Mất kết nối với người ấy. Tạo hoặc vào lại phòng nhé.',
+ lNoRoom:'Không có phòng nào với mã này. Nhờ người ấy bấm Tạo phòng trước, rồi nhập đúng mã nhé.',shNoRoom:'Chưa vào phòng',lErr:'Chưa kết nối được. Thử đổi mạng (Wi-Fi hoặc 4G) rồi tạo phòng mới.',lNoLib:'Không tải được phần kết nối. Kiểm tra mạng rồi thử lại.',
  lNeed:'Tạo phòng hoặc vào phòng, chờ người ấy kết nối rồi bấm nút chụp.',lHostOnly:'Người tạo phòng sẽ bấm Bắt đầu. Bạn chỉ cần chuẩn bị tạo dáng.',lJoinHint:'Bạn được mời vào phòng chụp. Bấm Vào phòng để bắt đầu.',
  poseLive:'Tạo phòng hoặc nhập mã để chụp cùng lúc.',oTimer:'Hẹn giờ',oFilter:'Chọn style',
  fl_goc:'Gốc',fl_film:'Film ấm',fl_bw:'Đen trắng',fl_hk:'HK xưa',fl_noel:'Noel đỏ',fl_mo:'Mờ mộng',fsTabC:'Màu',fsTabE:'Hiệu ứng',fsTabS:'Nhãn dán',fxSnow:'Tuyết rơi',fxLights:'Đèn dây',fxBokeh:'Bokeh',fxSpark:'Lấp lánh',fxFilm:'Phim cũ',onT:'Khi chụp',onFlash:'Chớp sáng',onSnow:'Tuyết bay',onHeart:'Tim bay',onStar:'Sao lấp lánh',lblHint:'Chạm để thêm · kéo để đặt chỗ · nhãn sẽ in vào ảnh',lblClr:'Xoá hết',fsFrameH:'Chọn frame',fsFrameP:'Vuốt để xem · chạm để chọn',fsPick:'Chọn frame này',fsFrame:'Frame',fsPhoto:(a,b)=>`ẢNH ${a}/${b}`,fsLast:'Tấm cuối!',fsDone:'XONG ♥',fsPrint:'In ảnh ♥',fsNice:['Đẹp quá!','Xinh ghê!','Tuyệt!'],th_tuyet:'Đỏ Noel',th_thong:'Xanh thông',th_noir:'Đen',th_kem:'Kem',th_giay:'Trắng',th_caro:'Caro',th_beo:'Da báo',
@@ -2242,8 +2244,8 @@ const I={vi:{
  bKick:'The Christmas booth',bH:'4 poses. 1 strip. <em>0 distance.</em>',bLead:'Pick a mode, open the camera, then press the round shutter for each shot. Not happy? Tap a photo to retake it.',
  m1:'I go first',m1s:'Shoot the left half, send it',m2:'Finish a strip',m2s:'Upload theirs, shoot the right',m3:'Together',m3s:'Two people, one phone',m4:'Far apart, live',m4s:'Two phones, see each other',
  lMake:'Create a room',lOr:'or join a room',pCode:'ROOM CODE',lJoin:'Join',lShare:'Room code',lCopy:'Send them the link',lCopied:'Link copied. Paste it to them.',
- lConn:'Connecting…',lAsk:'Request sent. Waiting for the host to let you in…',lSlow:'The host has not replied yet. Ask them to open the web tab to see the Let in button, or tap Join again.',lStale:'That request lost its connection. Ask them to tap Join again.',lAsking:'Someone wants to join. Tap Let in to start.',lDenied:'The host declined. Check the code or message them.',lFull:'This room already has two people, or the host is reviewing someone else.',apH:n=>`${n} wants to join your room`,apSome:'Someone',apP:'Only let them in if you know them. Once in, you will see each other on camera.',apYes:'Let in',apNo:'Decline',lQr:'Scan to join this room',lWait:'Room is open. Send the code or link and wait for them to join.',lOn:'Connected. You can see each other. Either of you can press the shutter and both phones count down together.',lLost:'Lost the connection. Create or join a room again.',
- lNoRoom:'We could not find that room. Check the code.',lErr:'Could not connect. Try another network (Wi-Fi or mobile data) and create a new room.',lNoLib:'Could not load the connection module. Check your network and retry.',
+ lConn:'Connecting…',lAsk:'Request sent. Waiting for the host to let you in…',lSlow:'The host has not replied yet. Ask them to open the web tab to see the Let in button, or tap Join again.',lStale:'That request lost its connection. Ask them to tap Join again.',lAsking:'Someone wants to join. Tap Let in to start.',lDenied:'The host declined. Check the code or message them.',lFull:'This room already has two people, or the host is reviewing someone else.',apH:n=>`${n} wants to join your room`,apSome:'Someone',apP:'Only let them in if you know them. Once in, you will see each other on camera.',apYes:'Let in',apNo:'Decline',lQr:'Scan to join this room',lPvL:'Room type:',lPub:'Public',lPri:'Private',lPubH:'Public: anyone with the code or link joins instantly. The room holds 2 people, so a third person is told it is full.',lPriH:'Private: you must tap Let in for every join request.',lWait:'Room is open. Send the code or link and wait for them to join.',lOn:'Connected. You can see each other. Either of you can press the shutter and both phones count down together.',lLost:'Lost the connection. Create or join a room again.',
+ lNoRoom:'No room exists with this code. Ask them to tap Create a room first, then enter the exact code.',shNoRoom:'Not in a room',lErr:'Could not connect. Try another network (Wi-Fi or mobile data) and create a new room.',lNoLib:'Could not load the connection module. Check your network and retry.',
  lNeed:'Create or join a room, wait until they connect, then press the shutter.',lHostOnly:'The room creator presses Start. You just get ready to pose.',lJoinHint:'You are invited to a booth room. Tap Join to begin.',
  poseLive:'Create a room or enter a code to shoot together.',oTimer:'Timer',oFilter:'Pick a style',
  fl_goc:'Natural',fl_film:'Warm film',fl_bw:'B&W',fl_hk:'Old HK',fl_noel:'Noel red',fl_mo:'Dreamy',fsTabC:'Color',fsTabE:'Effects',fsTabS:'Stickers',fxSnow:'Snowfall',fxLights:'Fairy lights',fxBokeh:'Bokeh',fxSpark:'Sparkle',fxFilm:'Old film',onT:'On shot',onFlash:'Flash',onSnow:'Snow burst',onHeart:'Hearts',onStar:'Sparkles',lblHint:'Tap to add · drag to place · stickers print onto your photo',lblClr:'Clear all',fsFrameH:'Choose your frame',fsFrameP:'Swipe to browse · tap to pick',fsPick:'Use this frame',fsFrame:'Frame',fsPhoto:(a,b)=>`PHOTO ${a} OF ${b}`,fsLast:'Last one!',fsDone:'DONE ♥',fsPrint:'Print ♥',fsNice:['Gorgeous!','So cute!','Love it!'],th_tuyet:'Noel red',th_thong:'Pine',th_noir:'Noir',th_kem:'Cream',th_giay:'White',th_caro:'Gingham',th_beo:'Leopard',
@@ -2394,13 +2396,14 @@ function grab(aspect){const src=blurShown()?$('#vBlur'):vMe,vw=src===vMe?(vMe.vi
 const nextIdx=()=>mine.findIndex(x=>!x);
 const allDone=()=>mine.every(Boolean)&&(mode==='live'||mode==='second'?theirs.every(Boolean):true);
 const sleepC=async(ms,tok)=>{for(let w=0;w<ms&&!tok.c;w+=100)await sleep(100)};
-function updStage(){const on=mode==='live'&&!!stream,st=$('#stage');st.hidden=!on;if(!on)return;
+function updStage(){const on=mode==='live'&&!!stream&&!!role,st=$('#stage');st.hidden=!on;if(!on)return;
   st.classList.toggle('g',role==='guest');if($('#sMe').srcObject!==stream)$('#sMe').srcObject=stream;
   if(rstream&&$('#sOt').srcObject!==rstream)$('#sOt').srcObject=rstream;
   $('#sWt').textContent=rstream?'':t('stWait');$('#sWt').hidden=!!rstream;
   $('#sMeN').textContent=$('#n1').value.trim()||t('you');$('#sOtN').textContent=$('#n2').value.trim()||t('them')}
 function updShut(){updStage();if(typeof shutVis!=='undefined')$('#shut').classList.toggle('on',shutVis&&!fsOn&&(!!stream||MOB.matches)&&!$('#result').classList.contains('show'));const b=$('#shBtn');let st='on',info;
   if(!stream){st='off';info=t('start')+' ♥'}
+  else if(mode==='live'&&!(conn&&conn.open&&rstream)){st='off';info=t('shNoRoom')}
   else if(busy){st='wait';info=t('shBusy')}
   else if(mine.every(Boolean)&&sc<0){st='done';info=t('shView')}
   else info=t('shNth')((sc<0?0:sc)+1,N);
@@ -2479,17 +2482,17 @@ $('#tmr').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&
 /* ===== live (peer to peer) ===== */
 const PFX='tunia-noel-',ICE={iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:global.stun.twilio.com:3478'},{urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'}]};
 const send=m=>{try{if(conn&&conn.open)conn.send(m)}catch(e){}};
-const setLiveMsg=(k,ok)=>{liveKey=k||'';const n=$('#lMsg');n.textContent=k?t(k):'';n.classList.toggle('ok',!!ok)};
+const setLiveMsg=(k,ok,bad)=>{liveKey=k||'';const n=$('#lMsg');n.textContent=k?t(k):'';n.classList.toggle('ok',!!ok);n.classList.toggle('bad',!!bad)};
 function updateLiveUi(){strip.dataset.my=role==='guest'?'r':'l';if(!liveKey)setLiveMsg('lNeed');updShut()}
 function loadPeerJS(){return new Promise((res,rej)=>{if(window.Peer)return res();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
 function closeLive(){apPend=null;liveOk=false;clearTimeout(window.__slow);try{$('#apM').classList.remove('show');$('#lReq').hidden=true}catch(e){}try{conn&&conn.close()}catch(e){}try{peer&&peer.destroy()}catch(e){}conn=peer=null;rstream=null;role=null;vOther.srcObject=null;$('#lBox').hidden=true;setLiveMsg('');strip.dataset.my=mode==='second'?'r':mode==='both'?'s':'l'}
 function gotRemote(s){rstream=s;vOther.srcObject=s;place(sc<0?0:sc);setLiveMsg('lOn',true);updateLiveUi()}
 function bindConn(c,noData){conn=c;const opened=()=>{send({t:'hello',n:$('#n1').value.trim(),c:$('#c1').value.trim()});send({t:'filter',k:curFilter});if(role==='host')send({t:'flip',v:flip});send({t:'fx',v:fx});setLiveMsg(rstream?'lOn':role==='guest'&&!liveOk?'lAsk':'lConn',!!rstream)};
   if(c.open)opened();else c.on('open',opened);
-  if(!noData)c.on('data',onMsg);c.on('close',()=>{conn=null;rstream=null;setLiveMsg('lLost');updateLiveUi()});c.on('error',()=>setLiveMsg('lErr'))}
+  if(!noData)c.on('data',onMsg);c.on('close',()=>{conn=null;rstream=null;if(role==='guest'){closeLive();setLiveMsg('lLost',false,true)}else setLiveMsg('lLost');updateLiveUi();updShut()});c.on('error',()=>setLiveMsg('lErr'))}
 function onMsg(m){if(!m||typeof m!=='object')return;
   if(m.t==='ok'){if(role==='guest'&&!liveOk){liveOk=true;clearTimeout(window.__slow);setLiveMsg('lConn');try{const call=peer.call(PFX+liveCode,stream);call.on('stream',gotRemote)}catch(e){setLiveMsg('lErr')}send({t:'filter',k:curFilter});send({t:'fx',v:fx})}return}
-  if(m.t==='no'||m.t==='full'){if(role==='guest'){const k=m.t==='no'?'lDenied':'lFull';setTimeout(()=>{closeLive();setLiveMsg(k);updateLiveUi()},50)}return}
+  if(m.t==='no'||m.t==='full'){if(role==='guest'){const k=m.t==='no'?'lDenied':'lFull';setTimeout(()=>{closeLive();setLiveMsg(k,false,true);updateLiveUi();updShut()},50)}return}
   if(m.t==='hello'){if(m.n&&!$('#n2').value)$('#n2').value=m.n;if(m.c&&!$('#c2').value)$('#c2').value=m.c}
   else if(m.t==='fx'&&m.v&&typeof m.v==='object'){rfx={snow:!!m.v.snow,lights:!!m.v.lights,bokeh:!!m.v.bokeh,spark:!!m.v.spark,vint:!!m.v.vint}}
   else if(m.t==='flip'){if(!busy)setFlip(m.v,true);else setTimeout(()=>setFlip(m.v,true),1500)}
@@ -2501,6 +2504,10 @@ function onMsg(m){if(!m||typeof m!=='object')return;
 let apPend=null,liveOk=false,liveCode='';
 function drawQr(txt){const cv=$('#lQr');if(!cv)return;try{const q=new QRLIB.QRCode(-1,QRLIB.L.M);q.addData(txt);q.make();const n=q.getModuleCount(),m=2,sz=cv.width,k=sz/(n+m*2),x=cv.getContext('2d');
   x.fillStyle='#fff';x.fillRect(0,0,sz,sz);x.fillStyle='#181714';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))x.fillRect(Math.floor((c+m)*k),Math.floor((r+m)*k),Math.ceil(k),Math.ceil(k))}catch(e){cv.parentNode.hidden=true}}
+let roomPriv=false;
+function setPriv(v){roomPriv=!!v;$('#lPub').classList.toggle('on',!roomPriv);$('#lPri').classList.toggle('on',roomPriv);$('#lPub').setAttribute('aria-pressed',!roomPriv);$('#lPri').setAttribute('aria-pressed',roomPriv);$('#lPvH').textContent=t(roomPriv?'lPriH':'lPubH')}
+$('#lPub').onclick=()=>setPriv(false);$('#lPri').onclick=()=>setPriv(true);
+function admit(c,m){const nm=(m.n||'').toString().slice(0,30).trim();if(m.n&&!$('#n2').value)$('#n2').value=m.n;if(m.c&&!$('#c2').value)$('#c2').value=m.c;apPend=null;c._ok=true;bindConn(c,true);try{c.send({t:'ok'})}catch(e){}}
 function askJoin(c,m){const nm=(m.n||'').toString().slice(0,30).trim();if(m.n&&!$('#n2').value)$('#n2').value=m.n;if(m.c&&!$('#c2').value)$('#c2').value=m.c;
   $('#apH').textContent=t('apH')(nm||t('apSome'));$('#apM').classList.add('show');setLiveMsg('lAsking');
   $('#lReqT').textContent='🔔 '+t('apH')(nm||t('apSome'));$('#lReqY').textContent=t('apYes');$('#lReqN').textContent=t('apNo');$('#lReq').hidden=false;$('#lReqY').onclick=()=>$('#apYes').click();$('#lReqN').onclick=()=>$('#apNo').click();
@@ -2514,7 +2521,7 @@ async function liveStart(kind,code){
   if(!await camOn())return;setLiveMsg('lConn');
   try{await loadPeerJS()}catch(e){setLiveMsg('lNoLib');return}
   closeLive();role=kind;updateLiveUi();place(0);
-  const onErr=e=>{const ty=e&&e.type;if(ty==='unavailable-id'&&kind==='host'){liveStart('host');return}setLiveMsg(ty==='peer-unavailable'?'lNoRoom':'lErr')};
+  const onErr=e=>{const ty=e&&e.type;if(ty==='unavailable-id'&&kind==='host'){liveStart('host');return}const k=ty==='peer-unavailable'?'lNoRoom':'lErr';if(kind==='guest'||ty==='peer-unavailable'){closeLive();setLiveMsg(k,false,true);updateLiveUi();updShut()}else setLiveMsg(k,false,true)};
   if(kind==='host'){
     const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';code='';for(let i=0;i<5;i++)code+=A[Math.floor(Math.random()*A.length)];
     peer=new Peer(PFX+code,{config:ICE});
@@ -2522,7 +2529,7 @@ async function liveStart(kind,code){
     peer.on('connection',c=>{if(apPend&&!apPend._ok){const old=apPend;apPend=null;try{old.close()}catch(e){}$('#apM').classList.remove('show');$('#lReq').hidden=true}
       if(conn&&conn._ok&&conn.open){const bye=()=>{try{c.send({t:'full'})}catch(e){}setTimeout(()=>{try{c.close()}catch(e){}},300)};if(c.open)bye();else c.on('open',bye);return}
       apPend=c;let asked=false;
-      c.on('data',m=>{if(c._ok){onMsg(m);return}if(!asked&&m&&m.t==='hello'){asked=true;askJoin(c,m)}});
+      c.on('data',m=>{if(c._ok){onMsg(m);return}if(!asked&&m&&m.t==='hello'){asked=true;if(roomPriv)askJoin(c,m);else admit(c,m)}});
       c.on('close',()=>{if(apPend===c){apPend=null;$('#apM').classList.remove('show');$('#lReq').hidden=true;setLiveMsg('lWait')}})});
     peer.on('call',call=>{if(conn&&conn._ok&&(!call.peer||call.peer===conn.peer)){call.answer(stream);call.on('stream',gotRemote)}else{try{call.close()}catch(e){}}});
   }else{
@@ -2983,6 +2990,7 @@ function applyLang(l){lang=l;document.documentElement.lang=l;store.set('tunia-la
   document.querySelectorAll('[data-t]').forEach(el=>{const v=t(el.dataset.t);if(typeof v==='string')el.textContent=v});
   document.querySelectorAll('[data-th]').forEach(el=>el.innerHTML=t(el.dataset.th));
   document.querySelectorAll('[data-tp]').forEach(el=>el.placeholder=t(el.dataset.tp));
+  try{setPriv(roomPriv)}catch(e){}
   const mq=t('mq').concat(t('mq')).map(s=>`<span>${esc(s)}</span>`).join('');$('#mq1').innerHTML=mq;$('#mq2').innerHTML=mq;
   $('#lN2').textContent=t(mode==='both'?'lN2b':'lN2');
   strip.querySelectorAll('.slot.first .ph').forEach(p=>p.textContent=t('phOther'));
