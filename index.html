@@ -265,6 +265,7 @@ body.adm .shut{bottom:70px}
 .card{border:0;padding:0;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit;display:block;width:100%}
 .card .pic{background:var(--paper);border:1px solid var(--line);aspect-ratio:3/4;display:grid;place-items:center;padding:14px;overflow:hidden;border-radius:4px;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
 .card:hover .pic{transform:translateY(-4px);box-shadow:0 20px 34px -24px rgba(20,19,17,.5)}
+.card .pic img.frI,#mBig img.frI{background:repeating-conic-gradient(#e9e4da 0 25%,#fff 0 50%) 0 0/16px 16px;border-radius:3px}
 .card .pic img,.card .pic svg{max-width:100%;max-height:100%;width:auto;height:auto;display:block}
 .card b{display:block;margin-top:12px;font-size:14px;font-weight:600}
 .card span{display:block;font-size:13px;color:var(--mute)}
@@ -899,7 +900,7 @@ footer.pc .fwrap b{color:var(--gold3)}footer.pc .fine{border-color:var(--line);c
     <div><b data-t="fOpen"></b><span id="vOpen"></span></div>
     <div><b data-t="fContact"></b><span id="vContact"></span><div class="fsoc" id="footSoc"></div></div>
   </div>
-  <div class="fine"><span>© 2026 TUNIA Film &amp; Frame · Sài Gòn · <i id="bld">v39</i></span><span data-t="fine"></span></div>
+  <div class="fine"><span>© 2026 TUNIA Film &amp; Frame · Sài Gòn · <i id="bld">v40</i></span><span data-t="fine"></span></div>
   <div class="fine prv"><span data-t="prvT"></span><button type="button" class="btn" id="wipeB" data-t="prvB"></button></div>
 </div></footer>
 
@@ -2236,7 +2237,7 @@ const I={vi:{
  cvSub:'Giáng Sinh 2026',cvFoot:'Film & Frame · Sài Gòn',
  frKick:'Bộ sưu tập',frH:'Ngắm thôi, <em>ghép thì ghé.</em>',frLead:'Các bộ khung TUNIA đang có ở quán. Trên web chỉ để xem, muốn ghép ảnh và in thì ghé quán chụp nhé.',sheetCap:'Tấm A4 mẫu khi in. Bộ Hong Kong 1 và 2 dùng ảnh thật, các bộ khác là hình minh hoạ.',
  saKick:'Ảnh mẫu',saH:'Trông thế này <em>khi lên khung.</em>',saLead:'Chạm vào từng tấm để xem lớn, bật qua lại giữa khung trống và khung có ảnh.',demo:'Bộ Hong Kong 1 và 2 là ảnh thật chụp tại TUNIA. Các bộ còn lại là hình minh hoạ để thấy vị trí ô ảnh, ảnh thật sẽ sớm cập nhật.',
- all:'Tất cả',lock:'Chỉ ghép và in tại quán',prev:'← Trước',next:'Sau →',showFilled:'Xem khi có ảnh',showEmpty:'Xem khung trống',a4:'tấm A4 mẫu',
+ all:'Tất cả',lock:'Chỉ ghép và in tại quán',freeOn:'Miễn phí · chụp online',useFr:'Dùng frame này để chụp',prev:'← Trước',next:'Sau →',showFilled:'Xem khi có ảnh',showEmpty:'Xem khung trống',a4:'tấm A4 mẫu',
  hhKick:'Happy hour',hhH:'In 1, <em>tặng 1.</em>',hhLead:'Đến đúng giờ, ảnh nhân đôi. Mang dải ảnh chụp online tới TUNIA trong khung giờ happy hour, in một tấm được tặng thêm một tấm. Chỉ áp dụng cho ảnh chụp online và lấy tại quán; ảnh chụp trực tiếp tại quán không áp dụng happy hour.',
  hhWhen:'Khung giờ',hhDays:'Ngày áp dụng',hhFor:'Áp dụng cho',hhForV:'Chụp online, lấy tại quán',
  bkKick:'Hẹn lấy ảnh',bkH:'Chọn ngày, <em>quán in sẵn.</em>',bkLead:'Đặt lịch ghé quán, nhận mã hẹn, rồi gửi ảnh kèm mã cho TUNIA qua Zalo hoặc Instagram.',
@@ -2287,7 +2288,7 @@ const I={vi:{
  cvSub:'Christmas 2026',cvFoot:'Film & Frame · Saigon',
  frKick:'The collection',frH:'Browse here, <em>frame in-store.</em>',frLead:'The frame sets waiting at TUNIA. They are view-only online; to put your photos in them, come shoot with us.',sheetCap:'A sample A4 print sheet. Hong Kong I and II use real shots; other sets are illustrations.',
  saKick:'Samples',saH:'How it looks <em>once framed.</em>',saLead:'Tap any print to see it large, and flip between the empty frame and a filled one.',demo:'Hong Kong I and II are real TUNIA shots. Other sets are illustrations showing where photos go; real photos are coming soon.',
- all:'All',lock:'Framed and printed in-store only',prev:'← Prev',next:'Next →',showFilled:'Show with photos',showEmpty:'Show empty frame',a4:'sample A4 sheet',
+ all:'All',lock:'Framed and printed in-store only',freeOn:'Free · online booth',useFr:'Use this frame to shoot',prev:'← Prev',next:'Next →',showFilled:'Show with photos',showEmpty:'Show empty frame',a4:'sample A4 sheet',
  hhKick:'Happy hour',hhH:'Print one, <em>get one.</em>',hhLead:'Right on time, twice the prints. Bring a strip shot online to TUNIA during happy hour: print one and the second is on us. Only for photos shot online and picked up in-store; photos taken in the studio are not part of happy hour.',
  hhWhen:'Hours',hhDays:'Days',hhFor:'Valid for',hhForV:'Shot online, picked up in-store',
  bkKick:'Book pickup',bkH:'Pick a day, <em>we print it.</em>',bkLead:'Book a visit, get a pickup code, then send your photo and code to TUNIA on Zalo or Instagram.',
@@ -2311,8 +2312,8 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){retu
 
 /* ===== frames data ===== */
 const SETS=[
- {id:'noel',name:{vi:'Giáng Sinh 2026',en:'Christmas 2026'},nen:{vi:'Chụp online',en:'Shot online'},info:{vi:'Dải 4 ô dùng miễn phí trên web này. Ở quán có thêm bản in giấy nhũ.',en:'The free 4-photo strip on this site. In-store we also print it on shimmer paper.'},sheet:null,
-  frames:[['noel',{vi:'Dải Giáng Sinh 4 ô',en:'Christmas 4-photo strip'}]]},
+ {id:'noel',name:{vi:'Giáng Sinh 2026',en:'Christmas 2026'},nen:{vi:'Chụp online',en:'Shot online'},info:{vi:'8 frame Giáng Sinh dùng miễn phí ở phần chụp online trên web này. Ở quán có thêm bản in giấy nhũ.',en:'8 Christmas frames, free to use in the online booth on this site. In-store we also print them on shimmer paper.'},sheet:null,
+  frames:[['fr1',{vi:'Hàn Quốc · You are pretty',en:'Korean · You are pretty'}],['fr2',{vi:'How Lucky · dải dọc',en:'How Lucky · strip'}],['fr3',{vi:'Merry Lace · ghép ảnh',en:'Merry Lace · collage'}],['fr4',{vi:'Tuyết đỏ · 4 ô',en:'Red snow · 4 shots'}],['fr5',{vi:'Sọc kẹo · 4 ô',en:'Candy stripe · 4 shots'}],['fr6',{vi:'How Lucky · ngang 4 ô',en:'How Lucky · wide 4'}],['fr7',{vi:'How Lucky · bậc thang',en:'How Lucky · stairs'}],['fr8',{vi:'Merry Christmas · 3 ô',en:'Merry Christmas · 3 shots'}],['noel',{vi:'Dải Giáng Sinh 4 ô',en:'Christmas 4-photo strip'}]]},
  {id:'leopard',name:{vi:'Bộ Leopard',en:'Leopard set'},nen:{vi:'Nền Da Beo',en:'Leopard backdrop'},info:{vi:'5 khung, 14 ô ảnh. Hoạ tiết da beo, hợp ảnh thời trang và hội bạn thân.',en:'5 frames, 14 photos. Leopard print for fashion shots and best-friend squads.'},sheet:'frames/sheet-leopard.webp',
   frames:[['leopard-1',{vi:'Khung 1 · Collage',en:'Frame 1 · Collage'}],['leopard-3',{vi:'Khung 2 · Dải 3 ô',en:'Frame 2 · 3-photo strip'}],['leopard-2',{vi:'Khung 3 · 3 ô ngang',en:'Frame 3 · 3 landscape'}],['leopard-4',{vi:'Khung 4 · 2 ô dọc',en:'Frame 4 · 2 portrait'}],['leopard-5',{vi:'Khung 5 · Polaroid',en:'Frame 5 · Polaroid'}]]},
  {id:'hongkong',name:{vi:'Bộ Hong Kong 1',en:'Hong Kong set I'},nen:{vi:'Nền Việt Xưa',en:'Vintage Vietnam backdrop'},info:{vi:'5 khung, 12 ô ảnh. Bưu thiếp Hong Kong xưa, có tem và dấu bưu điện. Ảnh thật chụp tại TUNIA.',en:'5 frames, 12 photos. Old Hong Kong postcards with stamps and postmarks. Real TUNIA shots.'},sheet:'frames/sheet-hongkong.webp',
@@ -2328,7 +2329,8 @@ const ALL=SETS.flatMap(s=>[...s.frames,...(s.photos||[])].map(f=>({...f,set:s}))
 const L=o=>o[lang]||o.vi;
 function noelArt(){const slot=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#E9D9BC"/><svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="-50 -50 100 ${100*h/w}" preserveAspectRatio="xMidYMid slice"><g transform="translate(0 10) scale(1.3)"><circle cy="-14" r="16" fill="#E2B992"/><path d="M-18-12a18 19 0 0 1 36 0q-18-11-36 0z" fill="#2B2118"/><path d="M-30 34q0-30 30-30t30 30z" fill="${c}"/></g></svg>`;
   return `<svg viewBox="0 0 300 400" width="300" height="400"><rect width="300" height="400" fill="#7E1F1B"/><rect x="8" y="8" width="284" height="384" fill="none" stroke="#C9A25B"/><text x="150" y="44" text-anchor="middle" font-family="Playfair Display" font-style="italic" font-size="25" fill="#F3DDB0">Merry Christmas</text>${[0,1,2,3].map(r=>slot(24,56+r*80,122,72,'#3D4530')+slot(154,56+r*80,122,72,'#9E2B25')).join('')}<text x="150" y="390" text-anchor="middle" font-family="Playfair Display" font-weight="800" font-size="13" letter-spacing="3" fill="#F3DDB0">TUNIA</text></svg>`}
-const pic=(f,filled)=>f.id==='noel'?noelArt():`<img src="frames/${esc(f.id)}${filled?'':'-trong'}.webp" alt="${esc(L(f.name))}" loading="lazy">`;
+const isFr=id=>!!(window.FRDATA&&window.FRDATA[id]);
+const pic=(f,filled)=>f.id==='noel'?noelArt():isFr(f.id)?`<img class="frI" src="${window.FRDATA[f.id].img}" alt="${esc(L(f.name))}">`:`<img src="frames/${esc(f.id)}${filled?'':'-trong'}.webp" alt="${esc(L(f.name))}" loading="lazy">`;
 
 let setI=0,sampI=-1,items=[],cur=0,showFilled=false,modalKind='';
 function renderChips(){
@@ -2336,14 +2338,14 @@ function renderChips(){
   $('#chips2').innerHTML=`<button class="chip" type="button" data-k="-1" aria-pressed="${sampI<0}">${esc(t('all'))}</button>`+SETS.map((s,i)=>`<button class="chip" type="button" data-k="${i}" aria-pressed="${i===sampI}">${esc(L(s.name))}</button>`).join('')}
 function renderSet(){const s=SETS[setI];$('#setName').textContent=L(s.name);$('#setNen').textContent=L(s.nen);$('#setInfo').textContent=L(s.info);
   $('#sheetBox').hidden=!s.sheet;if(s.sheet){$('#sheetImg').src=s.sheet;$('#sheetImg').alt=L(s.name)}
-  $('#frameGrid').innerHTML=s.frames.map((f,i)=>`<button class="card" type="button" data-kind="f" data-i="${i}"><div class="pic">${pic(f,false)}</div><b>${esc(L(f.name))}</b><span class="lock">${esc(t('lock'))}</span></button>`).join('')}
+  $('#frameGrid').innerHTML=s.frames.map((f,i)=>`<button class="card" type="button" data-kind="f" data-i="${i}"><div class="pic">${pic(f,false)}</div><b>${esc(L(f.name))}</b><span class="lock">${esc(isFr(f.id)?t('freeOn'):t('lock'))}</span></button>`).join('')}
 const sampList=()=>sampI<0?ALL:ALL.filter(f=>f.set===SETS[sampI]);
 function renderSamples(){$('#sampleGrid').innerHTML=sampList().map(f=>`<button class="card" type="button" data-kind="s" data-id="${esc(f.id)}"><div class="pic">${pic(f,true)}</div><b>${esc(L(f.name))}</b><span>${esc(L(f.set.name))}</span></button>`).join('')}
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;setI=+b.dataset.k;renderChips();renderSet()});
 $('#chips2').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;sampI=+b.dataset.k;renderChips();renderSamples()});
 function openItem(i,keep){if(!items.length)return;cur=(i+items.length)%items.length;const f=items[cur];if(!keep)showFilled=modalKind==='s';
   $('#mBig').innerHTML=pic(f,showFilled);$('#mT').textContent=L(f.name);$('#mD').textContent=L(f.set.name)+' · '+L(f.set.nen)+'. '+L(f.set.info);
-  $('#mTog').hidden=f.id==='noel';$('#mTog').textContent=showFilled?t('showEmpty'):t('showFilled');$('#mPrev').hidden=$('#mNext').hidden=items.length<2;
+  $('#mTog').hidden=f.id==='noel';$('#mTog').textContent=isFr(f.id)?t('useFr'):showFilled?t('showEmpty'):t('showFilled');$('#mPrev').hidden=$('#mNext').hidden=items.length<2;
   $('#modal').classList.add('show');$('#mX').focus()}
 document.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;
   if(c.id==='sheetBtn'){const s=SETS[setI];items=[];$('#mBig').innerHTML=`<img src="${esc(s.sheet)}" alt="">`;$('#mT').textContent=L(s.name)+' · '+t('a4');$('#mD').textContent=L(s.info);$('#mTog').hidden=true;$('#mPrev').hidden=$('#mNext').hidden=true;$('#modal').classList.add('show');$('#mX').focus();return}
@@ -2351,7 +2353,7 @@ document.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)re
   if(modalKind==='f'){items=SETS[setI].frames.map(f=>({...f,set:SETS[setI]}));openItem(+c.dataset.i)}
   else{items=sampList();openItem(items.findIndex(f=>f.id===c.dataset.id))}});
 const closeM=()=>{$('#modal').classList.remove('show');$('#saveM').classList.remove('show');try{$('#saveVid').pause()}catch(e){}};
-$('#mX').onclick=closeM;$('#sX').onclick=closeM;$('#mTog').onclick=()=>{showFilled=!showFilled;openItem(cur,true)};
+$('#mX').onclick=closeM;$('#sX').onclick=closeM;$('#mTog').onclick=()=>{const f=items[cur];if(f&&isFr(f.id)){closeM();try{setTheme(f.id)}catch(e){}const b=document.querySelector('#booth');if(b)b.scrollIntoView({behavior:'smooth',block:'start'});return}showFilled=!showFilled;openItem(cur,true)};
 $('#mPrev').onclick=()=>openItem(cur-1,true);$('#mNext').onclick=()=>openItem(cur+1,true);
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeM()}));
 document.addEventListener('keydown',e=>{const open=$('#modal').classList.contains('show');if(!open&&!$('#saveM').classList.contains('show'))return;if(e.key==='Escape')closeM();if(open&&items.length>1){if(e.key==='ArrowLeft')openItem(cur-1,true);if(e.key==='ArrowRight')openItem(cur+1,true)}});
