@@ -427,6 +427,7 @@ body.fs{overflow:hidden}body.fs .shut{display:none}
 .fDots i{width:6px;height:6px;border-radius:4px;background:rgba(245,241,234,.28);transition:width .25s}.fDots i.on{background:#F5F1EA;width:20px}
 .fGo{align-self:center;margin:0 16px 18px;min-width:min(340px,88vw);padding:17px 28px;border:0;border-radius:999px;background:#A8322A;color:#fff;font:800 14px var(--disp);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;box-shadow:0 12px 30px -8px rgba(168,50,42,.75)}
 .fGo:hover{background:#B93B32}
+.fGo.wait{background:#6B4A2A;opacity:.85}
 .fMain{flex:1;min-height:0;display:flex;gap:28px;align-items:center;justify-content:center;padding:8px 16px;width:100%;max-width:1180px;margin:0 auto}
 .fVW{flex:1;min-width:0;min-height:0;align-self:stretch;display:grid;place-items:center;container-type:size}
 .fView{position:relative;width:min(88vw,50svh);aspect-ratio:1;border-radius:4px;overflow:hidden;background:#0B0A09;box-shadow:0 0 0 7px #2B231D,0 0 0 8px rgba(221,187,117,.55),0 30px 60px -20px rgba(0,0,0,.9)}
@@ -589,7 +590,8 @@ body.fs #snowFx{display:none}
 .fvT{position:absolute;top:-10px;bottom:-10px;left:50%;width:min(calc(var(--iw) + 2*var(--pk)),calc(100vw - 8px));transform:translateX(-50%);display:flex;overflow-x:auto;overflow-y:visible;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y;outline:0;cursor:grab;perspective:900px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%)}
 .fvT::before{content:"";flex:0 0 calc((100% - var(--iiw,var(--iw)))/2)}.fvT::after{content:"";flex:0 0 calc((100% - var(--iiw,var(--iw)))/2 + var(--iiw,var(--iw))*.2)}
 .fvT::-webkit-scrollbar{display:none}.fvT.drag{scroll-snap-type:none;cursor:grabbing;scroll-behavior:auto}
-.fvI{flex:0 0 var(--iiw,var(--iw));width:var(--iiw,var(--iw));margin-right:calc(var(--iiw,var(--iw))*-.2);scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;padding:10px 14px;box-sizing:border-box;transform-origin:50% 100%;will-change:transform,opacity;cursor:pointer}
+.fvL{position:absolute;pointer-events:none;border-radius:3px}
+.fvI{position:relative;flex:0 0 var(--iiw,var(--iw));width:var(--iiw,var(--iw));margin-right:calc(var(--iiw,var(--iw))*-.2);scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;padding:10px 14px;box-sizing:border-box;transform-origin:50% 100%;will-change:transform,opacity;cursor:pointer}
 .fvI canvas{display:block;max-width:100%;max-height:100%;width:auto;height:auto;border-radius:3px;box-shadow:0 24px 50px -18px rgba(0,0,0,.85);pointer-events:none;-webkit-user-drag:none}
 .fvA{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid rgba(221,187,117,.55);background:rgba(13,23,17,.78);color:#F5F1EA;font:400 24px/1 sans-serif;cursor:pointer;z-index:3;display:grid;place-items:center;padding:0 0 3px;backdrop-filter:blur(4px)}
 .fvA:hover{background:rgba(13,23,17,.95);border-color:#DDBB75}.fvA:disabled{opacity:.25;cursor:default}
@@ -897,7 +899,7 @@ footer.pc .fwrap b{color:var(--gold3)}footer.pc .fine{border-color:var(--line);c
     <div><b data-t="fOpen"></b><span id="vOpen"></span></div>
     <div><b data-t="fContact"></b><span id="vContact"></span><div class="fsoc" id="footSoc"></div></div>
   </div>
-  <div class="fine"><span>© 2026 TUNIA Film &amp; Frame · Sài Gòn · <i id="bld">v37</i></span><span data-t="fine"></span></div>
+  <div class="fine"><span>© 2026 TUNIA Film &amp; Frame · Sài Gòn · <i id="bld">v39</i></span><span data-t="fine"></span></div>
   <div class="fine prv"><span data-t="prvT"></span><button type="button" class="btn" id="wipeB" data-t="prvB"></button></div>
 </div></footer>
 
@@ -2220,7 +2222,7 @@ const I={vi:{
  lNoRoom:'Không có phòng nào với mã này. Nhờ người ấy bấm Tạo phòng trước, rồi nhập đúng mã nhé.',shNoRoom:'Chưa vào phòng',lErr:'Chưa kết nối được. Thử đổi mạng (Wi-Fi hoặc 4G) rồi tạo phòng mới.',lNoLib:'Không tải được phần kết nối. Kiểm tra mạng rồi thử lại.',
  lNeed:'Tạo phòng hoặc vào phòng, chờ người ấy kết nối rồi bấm nút chụp.',lHostOnly:'Người tạo phòng sẽ bấm Bắt đầu. Bạn chỉ cần chuẩn bị tạo dáng.',lJoinHint:'Bạn được mời vào phòng chụp. Bấm Vào phòng để bắt đầu.',
  poseLive:'Tạo phòng hoặc nhập mã để chụp cùng lúc.',oTimer:'Hẹn giờ',oFilter:'Chọn style',
- fl_goc:'Gốc',fl_film:'Film ấm',fl_bw:'Đen trắng',fl_hk:'HK xưa',fl_noel:'Noel đỏ',fl_mo:'Mờ mộng',fsTabC:'Màu',fsTabE:'Hiệu ứng',fsTabS:'Nhãn dán',fxSnow:'Tuyết rơi',fxLights:'Đèn dây',fxBokeh:'Bokeh',fxSpark:'Lấp lánh',fxFilm:'Phim cũ',onT:'Khi chụp',onFlash:'Chớp sáng',onSnow:'Tuyết bay',onHeart:'Tim bay',onStar:'Sao lấp lánh',lblHint:'Chạm để thêm · kéo để đặt chỗ · nhãn sẽ in vào ảnh',lblClr:'Xoá hết',fsFrameH:'Chọn frame',fsFrameP:'Vuốt để xem · chạm để chọn',fsPick:'Chọn frame này',fvHint:'Vuốt trái / phải để chọn frame',fsFrame:'Frame',fsPhoto:(a,b)=>`ẢNH ${a}/${b}`,fsLast:'Tấm cuối!',fsDone:'XONG ♥',fsPrint:'In ảnh ♥',fsNice:['Đẹp quá!','Xinh ghê!','Tuyệt!'],th_fr1:'Hàn Quốc · You are pretty',th_fr2:'How Lucky · dải dọc',th_fr3:'Merry Lace · ghép ảnh',th_fr4:'Tuyết đỏ · 4 ô',th_fr5:'Sọc kẹo · 4 ô',th_fr6:'How Lucky · ngang 4 ô',th_fr7:'How Lucky · bậc thang',th_fr8:'Merry Christmas · 3 ô',th_tuyet:'Đỏ Noel',th_thong:'Xanh thông',th_noir:'Đen',th_kem:'Kem',th_giay:'Trắng',th_caro:'Caro',th_beo:'Da báo',
+ fl_goc:'Gốc',fl_film:'Film ấm',fl_bw:'Đen trắng',fl_hk:'HK xưa',fl_noel:'Noel đỏ',fl_mo:'Mờ mộng',fsTabC:'Màu',fsTabE:'Hiệu ứng',fsTabS:'Nhãn dán',fxSnow:'Tuyết rơi',fxLights:'Đèn dây',fxBokeh:'Bokeh',fxSpark:'Lấp lánh',fxFilm:'Phim cũ',onT:'Khi chụp',onFlash:'Chớp sáng',onSnow:'Tuyết bay',onHeart:'Tim bay',onStar:'Sao lấp lánh',lblHint:'Chạm để thêm · kéo để đặt chỗ · nhãn sẽ in vào ảnh',lblClr:'Xoá hết',fsFrameH:'Chọn frame',fsFrameP:'Vuốt để xem · chạm để chọn',fsPick:'Chọn frame này',fvHint:'Vuốt trái / phải để chọn frame',fvWait:'Đang chờ bạn ấy đồng ý…',fvAgree:'Đồng ý frame này',fsFrame:'Frame',fsPhoto:(a,b)=>`ẢNH ${a}/${b}`,fsLast:'Tấm cuối!',fsDone:'XONG ♥',fsPrint:'In ảnh ♥',fsNice:['Đẹp quá!','Xinh ghê!','Tuyệt!'],th_fr1:'Hàn Quốc · You are pretty',th_fr2:'How Lucky · dải dọc',th_fr3:'Merry Lace · ghép ảnh',th_fr4:'Tuyết đỏ · 4 ô',th_fr5:'Sọc kẹo · 4 ô',th_fr6:'How Lucky · ngang 4 ô',th_fr7:'How Lucky · bậc thang',th_fr8:'Merry Christmas · 3 ô',th_tuyet:'Đỏ Noel',th_thong:'Xanh thông',th_noir:'Đen',th_kem:'Kem',th_giay:'Trắng',th_caro:'Caro',th_beo:'Da báo',
  impBtn:'Chọn ảnh người ấy gửi',impNote:'Ảnh có tên dạng TUNIA-nua-cua-ban.jpg',impBad:'Ảnh này không phải nửa ảnh của TUNIA. Chọn đúng ảnh người ấy vừa gửi nhé.',impOk:'Đã nhận nửa của người ấy. Bấm Bắt đầu để chụp phần còn lại.',
  start:'Bắt đầu chụp',sFlipT:'Lật hình (cả 2 máy)',you:'Bạn',them:'Người ấy',stWait:'Đang chờ người ấy vào phòng…',cancel:'Hủy',shView:'Xem dải ảnh ♥',shOpen:'Mở camera',shNth:(a,b)=>`Chụp tấm ${a}/${b}`,shBusy:'Chuẩn bị…',shHint:'Chạm vào ảnh đã chụp để chụp lại tấm đó.',tOff:'Tắt',lWaitPhoto:'Đang chờ ảnh của người ấy…',oMir:'Ảnh lưu',mir0:'Đúng chiều thật',mir1:'Soi gương',mirNote:'Khung xem trước và ảnh lưu luôn cùng một chiều.',fsFlip:'Lật',fsBlur:'Nền',blL:'Nền',bl0:'Tắt',bl1:'Mờ nhẹ',bl2:'Mờ vừa',bl3:'Mờ mạnh',bl4:'Xóa nền · Noel',bl5:'Xóa nền · Trắng',lN1:'Tên bạn',lN2:'Tên người ấy',lN2b:'Tên người thứ hai',lC1:'Bạn đang ở',lC2:'Người ấy ở',pN1:'Minh',pN2:'An',pC1:'Sài Gòn',pC2:'Hà Nội',
  noCam:'Không mở được camera?',noCamP:'Chọn tối đa 4 ảnh có sẵn của bạn, web sẽ ghép vào dải như bình thường.',yourPics:'Ảnh của bạn',
@@ -2271,7 +2273,7 @@ const I={vi:{
  lNoRoom:'No room exists with this code. Ask them to tap Create a room first, then enter the exact code.',shNoRoom:'Not in a room',lErr:'Could not connect. Try another network (Wi-Fi or mobile data) and create a new room.',lNoLib:'Could not load the connection module. Check your network and retry.',
  lNeed:'Create or join a room, wait until they connect, then press the shutter.',lHostOnly:'The room creator presses Start. You just get ready to pose.',lJoinHint:'You are invited to a booth room. Tap Join to begin.',
  poseLive:'Create a room or enter a code to shoot together.',oTimer:'Timer',oFilter:'Pick a style',
- fl_goc:'Natural',fl_film:'Warm film',fl_bw:'B&W',fl_hk:'Old HK',fl_noel:'Noel red',fl_mo:'Dreamy',fsTabC:'Color',fsTabE:'Effects',fsTabS:'Stickers',fxSnow:'Snowfall',fxLights:'Fairy lights',fxBokeh:'Bokeh',fxSpark:'Sparkle',fxFilm:'Old film',onT:'On shot',onFlash:'Flash',onSnow:'Snow burst',onHeart:'Hearts',onStar:'Sparkles',lblHint:'Tap to add · drag to place · stickers print onto your photo',lblClr:'Clear all',fsFrameH:'Choose your frame',fsFrameP:'Swipe to browse · tap to pick',fsPick:'Use this frame',fvHint:'Swipe left / right to pick a frame',fsFrame:'Frame',fsPhoto:(a,b)=>`PHOTO ${a} OF ${b}`,fsLast:'Last one!',fsDone:'DONE ♥',fsPrint:'Print ♥',fsNice:['Gorgeous!','So cute!','Love it!'],th_fr1:'Korean · You are pretty',th_fr2:'How Lucky · strip',th_fr3:'Merry Lace · collage',th_fr4:'Red snow · 4 shots',th_fr5:'Candy stripe · 4 shots',th_fr6:'How Lucky · wide 4',th_fr7:'How Lucky · stairs',th_fr8:'Merry Christmas · 3 shots',th_tuyet:'Noel red',th_thong:'Pine',th_noir:'Noir',th_kem:'Cream',th_giay:'White',th_caro:'Gingham',th_beo:'Leopard',
+ fl_goc:'Natural',fl_film:'Warm film',fl_bw:'B&W',fl_hk:'Old HK',fl_noel:'Noel red',fl_mo:'Dreamy',fsTabC:'Color',fsTabE:'Effects',fsTabS:'Stickers',fxSnow:'Snowfall',fxLights:'Fairy lights',fxBokeh:'Bokeh',fxSpark:'Sparkle',fxFilm:'Old film',onT:'On shot',onFlash:'Flash',onSnow:'Snow burst',onHeart:'Hearts',onStar:'Sparkles',lblHint:'Tap to add · drag to place · stickers print onto your photo',lblClr:'Clear all',fsFrameH:'Choose your frame',fsFrameP:'Swipe to browse · tap to pick',fsPick:'Use this frame',fvHint:'Swipe left / right to pick a frame',fvWait:'Waiting for them to agree…',fvAgree:'Agree on this frame',fsFrame:'Frame',fsPhoto:(a,b)=>`PHOTO ${a} OF ${b}`,fsLast:'Last one!',fsDone:'DONE ♥',fsPrint:'Print ♥',fsNice:['Gorgeous!','So cute!','Love it!'],th_fr1:'Korean · You are pretty',th_fr2:'How Lucky · strip',th_fr3:'Merry Lace · collage',th_fr4:'Red snow · 4 shots',th_fr5:'Candy stripe · 4 shots',th_fr6:'How Lucky · wide 4',th_fr7:'How Lucky · stairs',th_fr8:'Merry Christmas · 3 shots',th_tuyet:'Noel red',th_thong:'Pine',th_noir:'Noir',th_kem:'Cream',th_giay:'White',th_caro:'Gingham',th_beo:'Leopard',
  impBtn:'Choose the photo they sent',impNote:'It is named like TUNIA-nua-cua-ban.jpg',impBad:'That is not a TUNIA half-strip. Pick the photo they just sent you.',impOk:'Got their half. Press Start to shoot yours.',
  start:'Start',sFlipT:'Flip view (both phones)',you:'You',them:'Them',stWait:'Waiting for them to join…',cancel:'Cancel',shView:'View strip ♥',shOpen:'Open camera',shNth:(a,b)=>`Shoot ${a}/${b}`,shBusy:'Get ready…',shHint:'Tap a finished photo to retake it.',tOff:'Off',lWaitPhoto:'Waiting for their photo…',oMir:'Saved photo',mir0:'True view',mir1:'Mirror',mirNote:'The preview and the saved photo always match.',fsFlip:'Flip',fsBlur:'Background',blL:'Background',bl0:'Off',bl1:'Soft blur',bl2:'Blur',bl3:'Strong blur',bl4:'Remove · Noel',bl5:'Remove · White',lN1:'Your name',lN2:'Their name',lN2b:'Second name',lC1:'You are in',lC2:'They are in',pN1:'Minh',pN2:'Alex',pC1:'Saigon',pC2:'London',
  noCam:'Camera not working?',noCamP:'Pick up to 4 photos you already have and we will place them in the strip.',yourPics:'Your photos',
@@ -2528,9 +2530,9 @@ async function netTick(){const call=netCall;if(!call||!call.peerConnection)retur
   const lvl=(loss>.12||rtt>700)?2:(loss>.04||rtt>300)?1:0;
   const n=$('#lNet');n.hidden=false;n.className='note '+['good','mid','bad'][lvl];n.textContent=[t('nGood'),t('nMid'),t('nBad')][lvl]+' · '+(relay?t('nRelay'):t('nDirect'))+(rtt?' · '+Math.round(rtt)+' ms':'');
   if(lvl!==netLvl){netLvl=lvl;try{call.peerConnection.getSenders().forEach(sn=>{if(!sn.track||sn.track.kind!=='video')return;const pr=sn.getParameters();if(!pr.encodings||!pr.encodings.length)pr.encodings=[{}];pr.encodings[0].maxBitrate=lvl===2?200000:lvl===1?600000:2500000;pr.encodings[0].scaleResolutionDownBy=lvl===2?2:lvl===1?1.4:1;sn.setParameters(pr).catch(()=>{})})}catch(e){}}}
-function closeLive(){netStop();clearTimeout(window.__rtT);apPend=null;liveOk=false;clearTimeout(window.__slow);try{$('#apM').classList.remove('show');$('#lReq').hidden=true}catch(e){}try{if(conn){conn.__bye=1;conn.close()}}catch(e){}try{peer&&peer.destroy()}catch(e){}conn=peer=null;rstream=null;role=null;vOther.srcObject=null;$('#lBox').hidden=true;setLiveMsg('');strip.dataset.my=mode==='second'?'r':mode==='both'?'s':'l'}
-function gotRemote(s,call){window.__rt=0;showFb(false);netStart(call);rstream=s;vOther.srcObject=s;place(sc<0?0:sc);setLiveMsg('lOn',true);updateLiveUi()}
-function bindConn(c,noData){conn=c;const opened=()=>{send({t:'hello',n:$('#n1').value.trim(),c:$('#c1').value.trim()});send({t:'filter',k:curFilter});if(role==='host'){send({t:'flip',v:flip});send({t:'th',k:theme})}send({t:'fx',v:fx});setLiveMsg(rstream?'lOn':role==='guest'&&!liveOk?'lAsk':'lConn',!!rstream)};
+function closeLive(){frameAgreed=myRdy=thRdy=false;rItems=[];outMode='cam';netStop();clearTimeout(window.__rtT);apPend=null;liveOk=false;clearTimeout(window.__slow);try{$('#apM').classList.remove('show');$('#lReq').hidden=true}catch(e){}try{if(conn){conn.__bye=1;conn.close()}}catch(e){}try{peer&&peer.destroy()}catch(e){}conn=peer=null;rstream=null;role=null;vOther.srcObject=null;$('#lBox').hidden=true;setLiveMsg('');strip.dataset.my=mode==='second'?'r':mode==='both'?'s':'l'}
+function gotRemote(s,call){window.__rt=0;showFb(false);netStart(call);outMode='cam';setTimeout(outSync,300);rstream=s;vOther.srcObject=s;place(sc<0?0:sc);setLiveMsg('lOn',true);updateLiveUi()}
+function bindConn(c,noData){conn=c;const opened=()=>{itSig='';send({t:'hello',n:$('#n1').value.trim(),c:$('#c1').value.trim()});send({t:'filter',k:curFilter});if(role==='host'){send({t:'flip',v:flip});send({t:'th',k:theme})}send({t:'fx',v:fx});setLiveMsg(rstream?'lOn':role==='guest'&&!liveOk?'lAsk':'lConn',!!rstream)};
   if(c.open)opened();else c.on('open',opened);
   if(!noData)c.on('data',onMsg);c.on('close',()=>{if(c.__bye)return;const wasOk=liveOk,code=liveCode;conn=null;rstream=null;netStop();if(role==='guest'){closeLive();if(wasOk&&code&&(window.__rt|0)<3){window.__rt=(window.__rt|0)+1;setLiveMsg('lRetry');updateLiveUi();updShut();clearTimeout(window.__rtT);window.__rtT=setTimeout(()=>{if(!role)liveStart('guest',code)},2500+1500*window.__rt);return}setLiveMsg('lLost',false,true);showFb(true)}else setLiveMsg('lLost');updateLiveUi();updShut()});c.on('error',()=>setLiveMsg('lErr'))}
 function onMsg(m){if(!m||typeof m!=='object')return;
@@ -2539,6 +2541,13 @@ function onMsg(m){if(!m||typeof m!=='object')return;
   if(m.t==='hello'){if(m.n&&!$('#n2').value)$('#n2').value=m.n;if(m.c&&!$('#c2').value)$('#c2').value=m.c}
   else if(m.t==='th'&&typeof m.k==='string'&&THEMES[m.k]){if(m.k!==theme){const go=()=>{if(m.k!==theme)setTheme(m.k,1)};if(!busy)go();else setTimeout(go,1500)}}
   else if(m.t==='fx'&&m.v&&typeof m.v==='object'){rfx={snow:!!m.v.snow,lights:!!m.v.lights,bokeh:!!m.v.bokeh,spark:!!m.v.spark,vint:!!m.v.vint}}
+  else if(m.t==='cur'&&THEMES[m.k]){myRdy=false;thRdy=false;frameAgreed=false;
+    if(fsOn&&fsStep===1)fFollow(m.k);else if(mode==='live'&&stream&&!fsOn&&!busy){openFs(1);setTimeout(()=>fFollow(m.k),700)}}
+  else if(m.t==='rdy'&&THEMES[m.k]){thRdy=!!m.v;thK=m.k;
+    const chk=()=>{if(fCur!==m.k)fFollow(m.k);updPick();if(thRdy&&myRdy&&fCur===m.k)agreeGo()};
+    if(!thRdy)updPick();else if(fsOn&&fsStep===1)chk();else if(mode==='live'&&stream&&!fsOn&&!busy){openFs(1);setTimeout(chk,700)}}
+  else if(m.t==='back'){if(fsOn&&fsStep===2&&!busy)fBack(true)}
+  else if(m.t==='it'){rItems=Array.isArray(m.v)?m.v.slice(0,24).filter(a=>Array.isArray(a)&&typeof a[0]==='string'&&itemDraw(a[0])).map(a=>({k:a[0],x:+a[1]||0,y:+a[2]||0,r:+a[3]||0,s:Math.max(.3,Math.min(3,+a[4]||1))})):[]}
   else if(m.t==='flip'){if(!busy)setFlip(m.v,true);else setTimeout(()=>setFlip(m.v,true),1500)}
   else if(m.t==='filter'){rFilterCss=cssOf(FILTERS.find(f=>f.k===m.k)||FILTERS[0]);document.documentElement.style.setProperty('--vfr',rFilterCss)}
   else if(m.t==='shot'&&m.i>=0&&m.i<N){(async()=>{if(busy){if(role==='host')return;abortTok&&(abortTok.c=true);for(let w=0;w<30&&busy;w++)await sleep(100)}
@@ -2707,11 +2716,28 @@ async function renderFrames(){const car=$('#fCar');car.classList.toggle('card',l
   requestAnimationFrame(()=>{const c=car.querySelector('.fCard.on');if(c)car.scrollLeft=c.offsetLeft+c.offsetWidth/2-car.clientWidth/2});
   const cs=[...car.querySelectorAll('canvas')];for(let j=0;j<TK.length;j++){if(!fsOn||fsStep!==1)return;await draw(cs[j],.3,{th:TK[j],demo:1})}
   const c=car.querySelector('.fCard.on');if(c)car.scrollLeft=c.offsetLeft+c.offsetWidth/2-car.clientWidth/2}
-function setCur(k){fCur=k;[...$('#fCar').children].forEach(c=>c.classList.toggle('cur',c.dataset.k===k));[...$('#fDots').children].forEach((d,i)=>d.classList.toggle('on',TK[i]===k));$('#fPick').textContent=t('fsPick')+' · '+t('th_'+k)}
+function setCur(k){fCur=k;[...$('#fCar').children].forEach(c=>c.classList.toggle('cur',c.dataset.k===k));[...$('#fDots').children].forEach((d,i)=>d.classList.toggle('on',TK[i]===k));if(liveOn()&&!fRemote&&k!==lastCurSent){lastCurSent=k;myRdy=false;thRdy=false;frameAgreed=false;send({t:'cur',k})}updPick()}
 function stepCar(d){const i=Math.max(0,Math.min(TK.length-1,TK.indexOf(fCur)+d)),c=$('#fCar').querySelector(`[data-k="${TK[i]}"]`);setCur(TK[i]);if(c)c.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}
 $('#fCar').addEventListener('scroll',()=>{cancelAnimationFrame(fRaf);fRaf=requestAnimationFrame(()=>{const car=$('#fCar'),mid=car.scrollLeft+car.clientWidth/2;let best=null,bd=1e9;car.querySelectorAll('.fCard').forEach(c=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;best=c}});if(best&&best.dataset.k!==fCur)setCur(best.dataset.k)})},{passive:true});
 $('#fCar').addEventListener('click',e=>{const b=e.target.closest('.fCard');if(!b)return;if(b.dataset.k!==fCur){setCur(b.dataset.k);b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}else pickFrame()});
-function pickFrame(){setTheme(fCur);goCam()}
+var frameAgreed=false,myRdy=false,thRdy=false,thK='',fRemote=0,lastCurSent='',rItems=[],itSig='',itLast=0,outMode='cam',procStream=null,outBusy=false;
+function liveOn(){return mode==='live'&&!!conn&&conn.open}
+function updPick(){const b=$('#fPick');if(!b)return;const nm=t('th_'+fCur);
+  if(liveOn()&&!frameAgreed){b.textContent=myRdy?t('fvWait'):(thRdy&&thK===fCur?t('fvAgree')+' · '+nm:t('fsPick')+' · '+nm);b.classList.toggle('wait',myRdy)}else{b.textContent=t('fsPick')+' · '+nm;b.classList.remove('wait')}}
+function agreeGo(){frameAgreed=true;myRdy=false;thRdy=false;if(fsOn&&fsStep===1)goCam()}
+function fFollow(k){fRemote=1;try{setCur(k);const c=$('#fCar').querySelector(`[data-k="${k}"]`);if(c)c.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}catch(e){}setTimeout(()=>{fRemote=0;lastCurSent=fCur},800);updPick()}
+function pickFrame(){
+  if(liveOn()&&!frameAgreed){
+    if(myRdy){myRdy=false;send({t:'rdy',v:false,k:fCur});updPick();return}
+    setTheme(fCur);myRdy=true;send({t:'rdy',v:true,k:fCur});updPick();
+    if(thRdy&&thK===fCur)agreeGo();return}
+  setTheme(fCur);goCam()}
+function fBack(remote){fsStep=1;$('#fS1').hidden=false;$('#fS2').hidden=true;frameAgreed=false;myRdy=false;thRdy=false;lastCurSent='';if(!remote&&liveOn())send({t:'back'});renderFrames()}
+function outSync(){try{const pc=netCall&&netCall.peerConnection;if(!pc||!stream||outBusy)return;
+  const want=(blurLvl>0&&fsOn&&fsStep===2&&$('#fView').classList.contains('bl')&&$('#vBlur').width>0)?'proc':'cam';if(want===outMode)return;
+  const snd=pc.getSenders().find(x=>x.track&&x.track.kind==='video');if(!snd)return;
+  let tr;if(want==='proc'){if(!procStream)procStream=$('#vBlur').captureStream(30);tr=procStream.getVideoTracks()[0]}else tr=stream.getVideoTracks()[0];if(!tr)return;
+  outBusy=true;snd.replaceTrack(tr).then(()=>{outMode=want}).catch(()=>{}).finally(()=>{outBusy=false})}catch(e){outBusy=false}}
 $('#fPick').onclick=pickFrame;
 /* ===== chọn frame ngay trên khung booth (v31) ===== */
 var fvI=-1,fvLock=0,fvBuilt=0;
@@ -2728,7 +2754,7 @@ async function fvBuild(){if(fvBuilt===mode||!TK.length)return;fvBuilt=mode;const
   fvGo(c0<0?0:c0,0);setTimeout(fvFx,50);
   for(const i of order){try{await draw(cs[i],.4,THEMES[TK[i]].fr?{th:TK[i],empty:1}:{th:TK[i],demo:1})}catch(e){}}}
 function syncFv(){const fv=$('#fv');if(!fv)return;
-  const on=!fsOn&&!mine.some(Boolean)&&!theirs.some(Boolean)&&mode!=='live'&&!$('#result').classList.contains('show');
+  const on=!fsOn&&!mine.some(Boolean)&&!theirs.some(Boolean)&&!$('#result').classList.contains('show');
   const was=!fv.hidden;fv.hidden=!on;$('#fvB').hidden=!on;const pp=document.querySelector('.paper');if(pp)pp.style.display=on?'none':'';
   if(on&&fvBuilt!==mode)fvBuild();else if(on&&!was)fvGo(Math.max(0,TK.indexOf(theme)),0);
   if(on)fvName()}
@@ -2745,8 +2771,30 @@ function syncFv(){const fv=$('#fv');if(!fv)return;
   window.addEventListener('resize',()=>{if(!$('#fv').hidden)fvGo(Math.max(0,fvI),0)});
 })();
 try{syncFv()}catch(e){}
+/* live view trong frame (v39): ảnh camera của mình / người ấy hiện thẳng vào các ô */
+var fvLt=0;
+function covV(x,v,dx,dy,dw,dh,m,fl){const vw=v.videoWidth,vh=v.videoHeight,k=Math.max(dw/vw,dh/vh),w=vw*k,h=vh*k;x.save();x.beginPath();x.rect(dx,dy,dw,dh);x.clip();x.translate(dx+dw/2,dy+dh/2);if(m<0)x.scale(-1,1);try{if('filter' in x)x.filter=fl||'none'}catch(e){}x.drawImage(v,-w/2,-h/2,w,h);x.restore()}
+function fvLive(ts){requestAnimationFrame(fvLive);if(ts-fvLt<60)return;fvLt=ts;
+  try{const fv=$('#fv'),T=THEMES[theme],ovs=document.querySelectorAll('.fvL');
+    if(!fv||fv.hidden||!stream||!T||!T.fr){ovs.forEach(o=>o.style.display='none');return}
+    const F=T.fr,it=$('#fvT').querySelector(`.fvI[data-k="${theme}"]`);if(!it)return;
+    const cv=it.querySelector('canvas:not(.fvL)');if(!cv||!cv.offsetWidth)return;
+    let ov=it.querySelector('.fvL');if(!ov){ov=document.createElement('canvas');ov.className='fvL';it.appendChild(ov)}
+    ovs.forEach(o=>{o.style.display=o===ov?'':'none'});
+    ov.style.left=cv.offsetLeft+'px';ov.style.top=cv.offsetTop+'px';ov.style.width=cv.offsetWidth+'px';ov.style.height=cv.offsetHeight+'px';
+    const W=Math.round(F.W*.3),H=Math.round(F.H*.3);if(ov.width!==W||ov.height!==H){ov.width=W;ov.height=H}
+    if(!F._im&&!F._imL){F._imL=1;frImg(F).then(i=>{F._im=i})}
+    const x=ov.getContext('2d'),k=W/F.W;x.clearRect(0,0,W,H);
+    const okMe=vMe.readyState>=2&&vMe.videoWidth>0,okOt=mode==='live'&&!!rstream&&vOther.readyState>=2&&vOther.videoWidth>0,m=flip?-1:1;
+    const fm=cssOf(FILTERS.find(f=>f.k===curFilter)||FILTERS[0]),fo=rFilterCss||'none';
+    const ord=F.slots.map((_,i)=>i).sort((a,b)=>(F.slots[a][4]||0)-(F.slots[b][4]||0));
+    for(const r of ord){const[X,Y,Wd,Hh]=F.slots[r],sx=X*k,sy=Y*k,sw=Wd*k,sh=Hh*k;
+      if(okOt){const h=sw/2,lm=myHalf()==='hl';covV(x,vMe,lm?sx:sx+h,sy,h,sh,m,fm);covV(x,vOther,lm?sx+h:sx,sy,h,sh,m,fo)}
+      else if(okMe)covV(x,vMe,sx,sy,sw,sh,m,fm)}
+    try{x.filter='none'}catch(e){}if(F._im)x.drawImage(F._im,0,0,W,H)}catch(e){}}
+requestAnimationFrame(fvLive);
 
-function openFs(step){if(busy&&!fsOn)return;
+function openFs(step){if(busy&&!fsOn)return;if(mode==='live'&&!frameAgreed&&step===2&&!mine.some(Boolean))step=1;if(step===1){myRdy=false;thRdy=false}
   if(mode==='second'&&!theirs.every(Boolean)){setStatus('needHalf');$('#impBox').scrollIntoView({block:'center',behavior:'smooth'});return}
   if(mode==='live'&&!(conn&&conn.open&&rstream)){setStatus('lNeed');$('#livePanel').scrollIntoView({block:'center',behavior:'smooth'});return}
   if(sndOn)ac();
@@ -2772,7 +2820,7 @@ function closeFs(fromPop){document.querySelectorAll('.fPop').forEach(e=>e.remove
   if(stream)place(sc);updShut()}
 window.addEventListener('popstate',()=>{if(fsOn){cancelShot();closeFs(1)}});
 $('#fX').onclick=()=>{cancelShot();closeFs();$('#booth').scrollIntoView({block:'start'})};
-$('#fFr').onclick=()=>{if(busy)return;fsStep=1;$('#fS1').hidden=false;$('#fS2').hidden=true;renderFrames()};
+$('#fFr').onclick=()=>{if(busy)return;fBack()};
 $('#fShot').onclick=()=>{if(busy){cancelShot();return}onShutter()};
 $('#fTm').onclick=()=>{if(busy)return;const L=[0,3,5,10];setTimer(L[(L.indexOf(tsec)+1)%L.length])};
 $('#fSnd').onclick=()=>{sndOn=!sndOn;store.set('tunia-snd',sndOn?1:0);renderSnd()};
@@ -2856,8 +2904,10 @@ function fxLoop(ts){if(!fsOn||fsStep!==2){fRaf2=0;return}const dt=Math.min(.05,(
   const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,r.width,r.height);
   if(r.width>0){if(mode==='live'&&$('#fView').classList.contains('duo')){const hw=r.width/2,mx=myHalf()==='hr'?hw:0,tx=mx?0:hw;
     x.save();x.beginPath();x.rect(mx,0,hw,r.height);x.clip();x.translate(mx,0);paintFx(x,hw,r.height,{live:true,t:fFxT});x.restore();
-    const kf=fx;fx=rfx;x.save();x.beginPath();x.rect(tx,0,hw,r.height);x.clip();x.translate(tx,0);paintFx(x,hw,r.height,{live:true,t:fFxT,noItems:true});x.restore();fx=kf}
-  else paintFx(x,r.width,r.height,{live:true,t:fFxT})}fRaf2=requestAnimationFrame(fxLoop)}
+    const kf=fx,ki=fItems,ks=fSelI;fx=rfx;fItems=rItems;fSelI=-1;x.save();x.beginPath();x.rect(tx,0,hw,r.height);x.clip();x.translate(tx,0);paintFx(x,hw,r.height,{live:true,t:fFxT});x.restore();fx=kf;fItems=ki;fSelI=ks}
+  else paintFx(x,r.width,r.height,{live:true,t:fFxT})}
+  if(liveOn()){const sg=JSON.stringify(fItems.map(i=>[i.k,+i.x.toFixed(3),+i.y.toFixed(3),+i.r.toFixed(2),+i.s.toFixed(2)]));if(sg!==itSig&&ts-itLast>120){itSig=sg;itLast=ts;send({t:'it',v:JSON.parse(sg)})}}
+  fRaf2=requestAnimationFrame(fxLoop)}
 function startFx(){if(!fRaf2){fLast=performance.now();fRaf2=requestAnimationFrame(fxLoop)}}
 {const cv=$('#fFxC'),pt=e=>{const r=cv.getBoundingClientRect();if(mode==='live'&&$('#fView').classList.contains('duo')){const hw=r.width/2;return[e.clientX-r.left-(myHalf()==='hr'?hw:0),e.clientY-r.top,hw,r.height]}return[e.clientX-r.left,e.clientY-r.top,r.width,r.height]};
  cv.addEventListener('pointerdown',e=>{const[px,py,w,h]=pt(e);let hk=fxHandle(px,py,w,h);
@@ -2891,15 +2941,15 @@ function paintBlur(mask){const w=vMe.videoWidth,h=vMe.videoHeight;if(!w||!h||!bl
   if(!bpc)bpc=document.createElement('canvas');if(bpc.width!==w||bpc.height!==h){bpc.width=w;bpc.height=h}
   const px=bpc.getContext('2d');px.globalCompositeOperation='source-over';px.clearRect(0,0,w,h);px.drawImage(mask||softM(w,h),0,0,w,h);px.globalCompositeOperation='source-in';px.drawImage(vMe,0,0,w,h);
   const x=cv.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.clearRect(0,0,w,h);if(blurLvl>=4)x.drawImage(bgPlate(w,h,blurLvl),0,0);else x.drawImage(bsm,0,0,w,h);x.drawImage(bpc,0,0);
-  if(!$('#fView').classList.contains('bl'))setBl(true)}
+  if(!$('#fView').classList.contains('bl'))setBl(true);outSync()}
 function loadSeg(){if(segState)return;segState='load';const B='https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/',sc=document.createElement('script');sc.src=B+'selfie_segmentation.js';sc.crossOrigin='anonymous';
   sc.onload=()=>{try{seg=new SelfieSegmentation({locateFile:f=>B+f});seg.setOptions({modelSelection:1});seg.onResults(r=>{if(blurLvl&&fsOn)paintBlur(r.segmentationMask)});seg.initialize().then(()=>{segState='ok'}).catch(()=>{segState='fail'})}catch(e){segState='fail'}};
   sc.onerror=()=>{segState='fail'};document.head.appendChild(sc)}
-async function blurLoop(){if(!fsOn||fsStep!==2||!blurLvl){blurRaf=0;setBl(false);return}
+async function blurLoop(){if(!fsOn||fsStep!==2||!blurLvl){blurRaf=0;setBl(false);outSync();return}
   if(vMe.readyState>=2&&vMe.videoWidth){if(segState==='ok'){if(!blurBusy){blurBusy=true;try{await seg.send({image:vMe})}catch(e){segState='fail'}blurBusy=false}}else paintBlur(null)}
   blurRaf=requestAnimationFrame(blurLoop)}
 function startBlur(){if(blurLvl&&!blurRaf){loadSeg();blurRaf=requestAnimationFrame(blurLoop)}}
-function setBlur(n){blurLvl=n;if(n)blurLast=n;store.set('tunia-blur',n);renderBlB();if(n)startBlur();else setBl(false)}
+function setBlur(n){blurLvl=n;if(n)blurLast=n;store.set('tunia-blur',n);renderBlB();if(n)startBlur();else{setBl(false);outSync()}}
 function renderBlB(){const f=$('#fBlB');if(f)f.innerHTML=`<span class="fLb">${esc(t('blL'))}</span>`+[0,1,2,3,4,5].map(i=>`<button type="button" data-k="${i}" aria-pressed="${i===blurLvl}"${i>=4?' class="rm"':''}>${esc(t('bl'+i))}</button>`).join('');const b=$('#fBl');if(b)b.setAttribute('aria-pressed',blurLvl>0)}
 $('#fBlB').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!busy)setBlur(+b.dataset.k)});
 $('#fBl').onclick=()=>{if(!busy)setBlur(blurLvl?0:blurLast)};
