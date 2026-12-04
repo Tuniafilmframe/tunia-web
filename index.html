@@ -896,7 +896,7 @@ footer.pc .fwrap b{color:var(--gold3)}footer.pc .fine{border-color:var(--line);c
     <div><b data-t="fOpen"></b><span id="vOpen"></span></div>
     <div><b data-t="fContact"></b><span id="vContact"></span><div class="fsoc" id="footSoc"></div></div>
   </div>
-  <div class="fine"><span>© 2026 TUNIA Film &amp; Frame · Sài Gòn · <i id="bld">v32</i></span><span data-t="fine"></span></div>
+  <div class="fine"><span>© 2026 TUNIA Film &amp; Frame · Sài Gòn · <i id="bld">v34</i></span><span data-t="fine"></span></div>
   <div class="fine prv"><span data-t="prvT"></span><button type="button" class="btn" id="wipeB" data-t="prvB"></button></div>
 </div></footer>
 
@@ -2529,13 +2529,14 @@ async function netTick(){const call=netCall;if(!call||!call.peerConnection)retur
   if(lvl!==netLvl){netLvl=lvl;try{call.peerConnection.getSenders().forEach(sn=>{if(!sn.track||sn.track.kind!=='video')return;const pr=sn.getParameters();if(!pr.encodings||!pr.encodings.length)pr.encodings=[{}];pr.encodings[0].maxBitrate=lvl===2?200000:lvl===1?600000:2500000;pr.encodings[0].scaleResolutionDownBy=lvl===2?2:lvl===1?1.4:1;sn.setParameters(pr).catch(()=>{})})}catch(e){}}}
 function closeLive(){netStop();clearTimeout(window.__rtT);apPend=null;liveOk=false;clearTimeout(window.__slow);try{$('#apM').classList.remove('show');$('#lReq').hidden=true}catch(e){}try{if(conn){conn.__bye=1;conn.close()}}catch(e){}try{peer&&peer.destroy()}catch(e){}conn=peer=null;rstream=null;role=null;vOther.srcObject=null;$('#lBox').hidden=true;setLiveMsg('');strip.dataset.my=mode==='second'?'r':mode==='both'?'s':'l'}
 function gotRemote(s,call){window.__rt=0;showFb(false);netStart(call);rstream=s;vOther.srcObject=s;place(sc<0?0:sc);setLiveMsg('lOn',true);updateLiveUi()}
-function bindConn(c,noData){conn=c;const opened=()=>{send({t:'hello',n:$('#n1').value.trim(),c:$('#c1').value.trim()});send({t:'filter',k:curFilter});if(role==='host')send({t:'flip',v:flip});send({t:'fx',v:fx});setLiveMsg(rstream?'lOn':role==='guest'&&!liveOk?'lAsk':'lConn',!!rstream)};
+function bindConn(c,noData){conn=c;const opened=()=>{send({t:'hello',n:$('#n1').value.trim(),c:$('#c1').value.trim()});send({t:'filter',k:curFilter});if(role==='host'){send({t:'flip',v:flip});send({t:'th',k:theme})}send({t:'fx',v:fx});setLiveMsg(rstream?'lOn':role==='guest'&&!liveOk?'lAsk':'lConn',!!rstream)};
   if(c.open)opened();else c.on('open',opened);
   if(!noData)c.on('data',onMsg);c.on('close',()=>{if(c.__bye)return;const wasOk=liveOk,code=liveCode;conn=null;rstream=null;netStop();if(role==='guest'){closeLive();if(wasOk&&code&&(window.__rt|0)<3){window.__rt=(window.__rt|0)+1;setLiveMsg('lRetry');updateLiveUi();updShut();clearTimeout(window.__rtT);window.__rtT=setTimeout(()=>{if(!role)liveStart('guest',code)},2500+1500*window.__rt);return}setLiveMsg('lLost',false,true);showFb(true)}else setLiveMsg('lLost');updateLiveUi();updShut()});c.on('error',()=>setLiveMsg('lErr'))}
 function onMsg(m){if(!m||typeof m!=='object')return;
   if(m.t==='ok'){if(role==='guest'&&!liveOk){liveOk=true;clearTimeout(window.__slow);setLiveMsg('lConn');try{const call=peer.call(PFX+liveCode,stream);call.on('stream',s=>gotRemote(s,call))}catch(e){setLiveMsg('lErr')}send({t:'filter',k:curFilter});send({t:'fx',v:fx})}return}
   if(m.t==='no'||m.t==='full'){if(role==='guest'){const k=m.t==='no'?'lDenied':'lFull';setTimeout(()=>{closeLive();setLiveMsg(k,false,true);updateLiveUi();updShut()},50)}return}
   if(m.t==='hello'){if(m.n&&!$('#n2').value)$('#n2').value=m.n;if(m.c&&!$('#c2').value)$('#c2').value=m.c}
+  else if(m.t==='th'&&typeof m.k==='string'&&THEMES[m.k]){if(m.k!==theme){const go=()=>{if(m.k!==theme)setTheme(m.k,1)};if(!busy)go();else setTimeout(go,1500)}}
   else if(m.t==='fx'&&m.v&&typeof m.v==='object'){rfx={snow:!!m.v.snow,lights:!!m.v.lights,bokeh:!!m.v.bokeh,spark:!!m.v.spark,vint:!!m.v.vint}}
   else if(m.t==='flip'){if(!busy)setFlip(m.v,true);else setTimeout(()=>setFlip(m.v,true),1500)}
   else if(m.t==='filter'){rFilterCss=cssOf(FILTERS.find(f=>f.k===m.k)||FILTERS[0]);document.documentElement.style.setProperty('--vfr',rFilterCss)}
@@ -2589,7 +2590,7 @@ const THEMES={tuyet:{bg:'#7E1F1B',ink:'#F3DDB0',sub:'#F1D9C9',line:'#C9A25B',slo
  caro:{bg:'#F6EEE6',ink:'#8E1F1A',sub:'#3D4530',line:'#8E1F1A',slot:'#E8D9CC',lt:1,pat:'caro'},beo:{bg:'#D4A56A',ink:'#2A1A10',sub:'#3A2416',line:'#2A1A10',slot:'#3A2416',lt:1,pat:'beo'},fr1:{bg:'#8B3438',ink:'#F3DDB0',sub:'#F1D9C9',line:'#C9A25B',slot:'#3a0d0b',fr:FRDATA.fr1},fr2:{bg:'#6B1410',ink:'#F3DDB0',sub:'#F1D9C9',line:'#C9A25B',slot:'#3a0d0b',fr:FRDATA.fr2},fr3:{bg:'#4A1B1B',ink:'#F3DDB0',sub:'#F1D9C9',line:'#C9A25B',slot:'#3a0d0b',fr:FRDATA.fr3},fr4:{bg:'#6B1F19',ink:'#F3DDB0',sub:'#F1D9C9',line:'#C9A25B',slot:'#3a0d0b',fr:FRDATA.fr4},fr5:{bg:'#F3E4D2',ink:'#F3DDB0',sub:'#F1D9C9',line:'#C9A25B',slot:'#3a0d0b',fr:FRDATA.fr5},fr6:{bg:'#6B1410',ink:'#F3DDB0',sub:'#F1D9C9',line:'#C9A25B',slot:'#3a0d0b',fr:FRDATA.fr6},fr7:{bg:'#6B1410',ink:'#F3DDB0',sub:'#F1D9C9',line:'#C9A25B',slot:'#3a0d0b',fr:FRDATA.fr7},fr8:{bg:'#5A0E16',ink:'#F3DDB0',sub:'#F1D9C9',line:'#C9A25B',slot:'#3a0d0b',fr:FRDATA.fr8}};
 Object.keys(THEMES).forEach(k=>{if(THEMES[k].fr)THEMES[k].fr.k=k});
 function geo(th){const T=THEMES[th||theme];if(T&&T.fr){const F=T.fr;return{W:F.W,H:F.H,rects:F.slots,n:F.slots.length,fr:F,ls:F.W>F.H}}const{W,H}=LAY[layout];return{W,H,rects:slotRects(W),n:N,ls:layout==='card'}}
-const FRI={};const frImg=F=>FRI[F.k]||(FRI[F.k]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=F.img}));
+let CHK=null;const chk=x=>{if(!CHK){const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d');g.fillStyle='#FFFFFF';g.fillRect(0,0,48,48);g.fillStyle='#D9D9D9';g.fillRect(0,0,24,24);g.fillRect(24,24,24,24);CHK=c}return x.createPattern(CHK,'repeat')};const FRI={};const frImg=F=>FRI[F.k]||(FRI[F.k]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=F.img}));
 if(!THEMES[theme])theme='tuyet';
 const LAY={strip:{W:900,H:2040},card:{W:1500,H:1100}};
 let capIdx=store.get('tunia-cap')??0,capOwn='',capFont=store.get('tunia-capf')||'tay',layout=store.get('tunia-lay')==='card'?'card':'strip',
@@ -2641,12 +2642,12 @@ async function draw(cv,S,O){S=S||1;O=O||{};
   const As=O.empty?[]:O.demo?Array(N).fill(STY):sec?theirs:mine,Bs=O.empty?[]:O.demo?(mode==='both'?[]:Array(N).fill(STY)):mode==='second'?mine:mode==='live'?(sec?mine:theirs):[];
   const A=await Promise.all(As.map(loadImg)),B=await Promise.all(Bs.map(loadImg));
 
-  if(T.fr){const F=T.fr,FI=await frImg(F),gr=adj.g?noise():null,gp=8;x.setTransform(S,0,0,S,0,0);x.clearRect(0,0,W,H);if(!O.empty){x.fillStyle=T.bg;x.fillRect(0,0,W,H)}
+  if(T.fr){const F=T.fr,FI=await frImg(F),gr=adj.g?noise():null,gp=0;x.setTransform(S,0,0,S,0,0);x.clearRect(0,0,W,H);if(!O.empty){x.fillStyle=T.bg;x.fillRect(0,0,W,H)}
     const ord=F.slots.map((_,i)=>i).sort((a,b)=>(F.slots[a][4]||0)-(F.slots[b][4]||0));
-    for(const r of ord){const[X,Y,Wd,Hh]=F.slots[r],half=(Wd-gp)/2,slots=mode==='both'?[[X,Wd,A[r],As[r]]]:[[X,half,A[r],As[r]],[X+half+gp,half,B[r],Bs[r]]];
-      for(const[sx,w,img,src]of slots){x.save();x.beginPath();x.rect(sx,Y,w,Hh);if(!O.empty){x.fillStyle=T.slot;x.fill()}x.clip();if(img){cover(x,proc(img,src),sx,Y,w,Hh);if(gr){x.globalAlpha=adj.g/100*.32;x.globalCompositeOperation='overlay';x.fillStyle=x.createPattern(gr,'repeat');x.fillRect(sx,Y,w,Hh);x.globalCompositeOperation='source-over';x.globalAlpha=1}}x.restore()}}
+    for(const r of ord){const[X,Y,Wd,Hh]=F.slots[r],half=(Wd-gp)/2,slots=(mode==='both'||O.empty||!B[r])?[[X,Wd,A[r],As[r]]]:[[X,half,A[r],As[r]],[X+half+gp,half,B[r],Bs[r]]];
+      for(const[sx,w,img,src]of slots){x.save();x.beginPath();x.rect(sx,Y,w,Hh);if(!O.empty){x.fillStyle=T.slot;x.fill()}else{x.fillStyle=chk(x);x.fill()}x.clip();if(img){cover(x,proc(img,src),sx,Y,w,Hh);if(gr){x.globalAlpha=adj.g/100*.32;x.globalCompositeOperation='overlay';x.fillStyle=x.createPattern(gr,'repeat');x.fillRect(sx,Y,w,Hh);x.globalCompositeOperation='source-over';x.globalAlpha=1}}x.restore()}}
     if(FI)x.drawImage(FI,0,0,W,H);
-    if(mode!=='both'&&!O.empty)F.slots.forEach(([X,Y,Wd,Hh])=>{const hx=X+Wd/2,hy=Y+Hh/2;x.fillStyle='#FBF6EC';x.beginPath();x.arc(hx,hy,20,0,Math.PI*2);x.fill();x.fillStyle='#D2564C';x.beginPath();x.moveTo(hx,hy+9);x.bezierCurveTo(hx-20,hy-5,hx-9,hy-18,hx,hy-7);x.bezierCurveTo(hx+9,hy-18,hx+20,hy-5,hx,hy+9);x.fill()});
+    if(false)F.slots.forEach(([X,Y,Wd,Hh])=>{const hx=X+Wd/2,hy=Y+Hh/2;x.fillStyle='#FBF6EC';x.beginPath();x.arc(hx,hy,20,0,Math.PI*2);x.fill();x.fillStyle='#D2564C';x.beginPath();x.moveTo(hx,hy+9);x.bezierCurveTo(hx-20,hy-5,hx-9,hy-18,hx,hy-7);x.bezierCurveTo(hx+9,hy-18,hx+20,hy-5,hx,hy+9);x.fill()});
     stks.forEach((s,i)=>{x.save();x.translate(s.x*W,s.y*H);x.rotate(s.r);x.scale(s.s,s.s);x.shadowColor='rgba(0,0,0,.25)';x.shadowBlur=8;x.shadowOffsetY=3;STK[s.k](x);x.restore();
       if(!cv&&i===sel){x.save();x.setLineDash([10,8]);x.lineWidth=3;x.strokeStyle='#fff';x.beginPath();x.arc(s.x*W,s.y*H,62*s.s,0,7);x.stroke();x.restore()}});
     return}
@@ -2696,7 +2697,7 @@ $('#sw').addEventListener('click',e=>{const b=e.target.closest('button');if(b)se
 /* ===== màn chụp toàn màn hình (up18) ===== */
 var fsOn=false,fsStep=1,fCur=theme,fRaf=0,fDoneKey='';
 const TK=Object.keys(THEMES).sort((a,b)=>(THEMES[b].fr?1:0)-(THEMES[a].fr?1:0));
-function setTheme(k){if(!THEMES[k])return;theme=k;store.set('tunia-theme',k);document.querySelectorAll('#sw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));paintPaper();fDoneKey='';redraw();renderFs();try{const i=TK.indexOf(k);if(i>=0&&i!==fvI&&fvBuilt)fvGo(i,1)}catch(e){}}
+function setTheme(k,silent){if(!THEMES[k])return;const ch=k!==theme;theme=k;if(ch&&!silent){try{if(conn&&conn.open)send({t:'th',k})}catch(e){}}store.set('tunia-theme',k);document.querySelectorAll('#sw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));paintPaper();fDoneKey='';redraw();renderFs();try{const i=TK.indexOf(k);if(i>=0&&i!==fvI&&fvBuilt)fvGo(i,1)}catch(e){}}
 function paintPaper(){const T=THEMES[theme],p=document.querySelector('.paper');if(p){p.style.setProperty('--pbg',T.bg);p.style.setProperty('--pink',T.ink);p.style.setProperty('--psub',T.sub)}const i=$('#fFrI');i.style.background=T.bg;i.style.borderColor=T.lt?'#F5F1EA':T.line}
 function fMsg(s){const m=$('#fMsg');if(s)m.textContent=s;m.classList.toggle('on',!!s)}
 async function renderFrames(){const car=$('#fCar');car.classList.toggle('card',layout==='card');
@@ -2717,7 +2718,7 @@ function fvIdx(){const T=$('#fvT');return Math.max(0,Math.min(TK.length-1,Math.r
 function fvName(){const k=TK[fvI<0?TK.indexOf(theme):fvI];$('#fvName').textContent=t('th_'+k);$('#fvP').disabled=fvI<=0;$('#fvN').disabled=fvI>=TK.length-1}
 function fvGo(i,smooth){const T=$('#fvT');i=Math.max(0,Math.min(TK.length-1,i));fvLock=Date.now()+(smooth?600:80);T.scrollTo({left:i*T.clientWidth,behavior:smooth?'smooth':'auto'});fvMark(i)}
 function fvMark(i){fvI=i;[...$('#fvDots').children].forEach((d,j)=>d.classList.toggle('on',j===i));fvName()}
-async function fvBuild(){if(fvBuilt||!TK.length)return;fvBuilt=1;const T=$('#fvT');
+async function fvBuild(){if(fvBuilt===mode||!TK.length)return;fvBuilt=mode;const T=$('#fvT');
   T.innerHTML=TK.map(k=>`<div class="fvI" data-k="${k}" role="option"><canvas width="10" height="10"></canvas></div>`).join('');
   $('#fvDots').innerHTML=TK.map(()=>'<i></i>').join('');
   const cs=[...T.querySelectorAll('canvas')],c0=TK.indexOf(theme),order=[c0,...TK.map((_,i)=>i).filter(i=>i!==c0).sort((a,b)=>Math.abs(a-c0)-Math.abs(b-c0))];
@@ -2726,7 +2727,7 @@ async function fvBuild(){if(fvBuilt||!TK.length)return;fvBuilt=1;const T=$('#fvT
 function syncFv(){const fv=$('#fv');if(!fv)return;
   const on=!fsOn&&!mine.some(Boolean)&&!theirs.some(Boolean)&&mode!=='live'&&!$('#result').classList.contains('show');
   const was=!fv.hidden;fv.hidden=!on;$('#fvB').hidden=!on;const pp=document.querySelector('.paper');if(pp)pp.style.display=on?'none':'';
-  if(on&&!was){if(!fvBuilt)fvBuild();else fvGo(Math.max(0,TK.indexOf(theme)),0)}
+  if(on&&fvBuilt!==mode)fvBuild();else if(on&&!was)fvGo(Math.max(0,TK.indexOf(theme)),0);
   if(on)fvName()}
 (function(){const T=$('#fvT');let raf=0;
   T.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const i=fvIdx();if(i!==fvI)fvMark(i);if(Date.now()<fvLock)return;if(TK[i]!==theme)setTheme(TK[i])})},{passive:true});
