@@ -985,7 +985,7 @@ footer.pc .fwrap b{color:var(--gold3)}footer.pc .fine{border-color:var(--line);c
     <div><b data-t="fOpen"></b><span id="vOpen"></span></div>
     <div><b data-t="fContact"></b><span id="vContact"></span><div class="fsoc" id="footSoc"></div></div>
   </div>
-  <div class="fine"><span>© 2026 TUNIA Film &amp; Frame · Sài Gòn · <i id="bld">v46</i></span><span data-t="fine"></span></div>
+  <div class="fine"><span>© 2026 TUNIA Film &amp; Frame · Sài Gòn · <i id="bld">v47</i></span><span data-t="fine"></span></div>
   <div class="fine prv"><span data-t="prvT"></span><button type="button" class="btn" id="wipeB" data-t="prvB"></button></div>
 </div></footer>
 
@@ -3298,7 +3298,7 @@ function mergeOV(o){if(!o||typeof o!=='object')return;['vi','en'].forEach(l=>{co
   const sh=o.shop||{};for(const k in sh)if(k in SHOP0&&typeof sh[k]===typeof SHOP0[k]){SHOP[k]=sh[k];OV.shop[k]=sh[k]}}
 mergeOV(store.get('tunia-draft'));
 fetch('content.json?'+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;const d=store.get('tunia-draft')||{};const keep=OV;OV={vi:{},en:{},shop:{}};mergeOV(j);mergeOV(d);applyLang(lang)}).catch(()=>{});
-const ADMH='750da6929b7e2eb970f3c6d357bb49944df9b6c71613194572725118ea0fda71';
+const ADMH='8592563528ee79c1309eaed60a31ff98b298b0899aeb678c1e873b4251ea582e';
 const sha=async x=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(x)))].map(b=>b.toString(16).padStart(2,'0')).join('');
 const admP=$('#admP'),admBar=$('#adm');
 const saveDraft=()=>{store.set('tunia-draft',OV);admInfo()};
